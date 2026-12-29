@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798542387.6409469,
+ "maj": 1798547885.6556268,
  "moments": [
   {
    "id": "86b3b812",
@@ -50,9 +50,11 @@
     "h": 0.3881,
     "vus": 8
    },
+   "ambiance": "tension",
+   "sans_visage": [],
    "video": "1-dernier-en-vie-spike-au-milieu-vision-re.mp4",
    "duree": 16.27,
-   "rendu_le": 1798542159.4467123
+   "rendu_le": 1798547513.8362074
   },
   {
    "id": "95fe7787",
@@ -81,9 +83,11 @@
     "h": 0.3638,
     "vus": 8
    },
+   "ambiance": "drole",
+   "sans_visage": [],
    "video": "2-je-suis-en-5-12-j-appelle-un-marabout.mp4",
    "duree": 15.81,
-   "rendu_le": 1798542225.6946495
+   "rendu_le": 1798547575.5554726
   },
   {
    "id": "b3c65746",
@@ -118,9 +122,11 @@
     "l": 0.3203,
     "h": 0.3194
    },
+   "ambiance": "drole",
+   "sans_visage": [],
    "video": "3-un-chamber-niveau-1-dans-mon-equipe.mp4",
    "duree": 20.01,
-   "rendu_le": 1798542292.0903444
+   "rendu_le": 1798547636.73939
   },
   {
    "id": "5696059e",
@@ -149,9 +155,11 @@
     "h": 0.3377,
     "vus": 8
    },
+   "ambiance": "drole",
+   "sans_visage": [],
    "video": "4-j-ai-annonce-au-chat-que-j-allais-sur-la.mp4",
    "duree": 16.51,
-   "rendu_le": 1798542348.242369
+   "rendu_le": 1798547690.0476139
   },
   {
    "id": "3ef1ee03",
@@ -179,9 +187,70 @@
     "h": 0.3843,
     "vus": 7
    },
+   "ambiance": "drole",
+   "sans_visage": [],
    "video": "5-mes-coequipiers-ont-disparu.mp4",
    "duree": 7.39,
-   "rendu_le": 1798542387.6398103
+   "rendu_le": 1798547728.7501824
+  },
+  {
+   "id": "hmalade1",
+   "rang": 6,
+   "debut": 1354.0,
+   "fin": 250.95,
+   "titre": "Je suis sorti UNE fois, voilà le résultat",
+   "legende": "Je sors jamais. Le jour où je sors… 🤒 Chaque jour de la vie on survit.",
+   "hashtags": [
+    "#valorant",
+    "#twitch",
+    "#streamer",
+    "#malade",
+    "#fyp"
+   ],
+   "visage": {
+    "x": 0.4104,
+    "y": 0.5429,
+    "l": 0.2021,
+    "h": 0.3619,
+    "vus": 3
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": [
+    [
+     12.5,
+     16.5
+    ]
+   ],
+   "morceaux": [
+    [
+     1354.0,
+     1365.05
+    ],
+    [
+     1662.4,
+     1668.3
+    ],
+    [
+     2021.1,
+     2026.3
+    ],
+    [
+     2048.1,
+     2051.5
+    ],
+    [
+     3451.45,
+     3455.7
+    ],
+    [
+     245.6,
+     250.95
+    ]
+   ],
+   "video": "6-je-suis-sorti-une-fois-voila-le-resultat.mp4",
+   "duree": 29.48,
+   "rendu_le": 1798547885.6544433
   }
  ],
  "reserve": [
@@ -202,7 +271,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "afc789f6",
@@ -220,7 +290,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "64ecb347",
@@ -238,7 +309,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "1d234ca0",
@@ -258,7 +330,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "d8c17fe2",
@@ -278,7 +351,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "5781b92f",
@@ -297,7 +371,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "54a7b673",
@@ -317,7 +392,8 @@
     "#valortlive",
     "#twitch"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "29f226f4",
@@ -337,7 +413,8 @@
     "#streaming",
     "#twitch"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "7c3ef4a2",
@@ -355,7 +432,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "dd1fd7c3",
@@ -375,7 +453,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "20dc4e17",
@@ -393,7 +472,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "b7e6b63b",
@@ -412,7 +492,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   }
  ],
  "titres_claude": true
