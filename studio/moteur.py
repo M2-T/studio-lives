@@ -951,7 +951,9 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     masque = ""
     if ix1 - ix0 > 4 and iy1 - iy0 > 4:
         mx, my, mw, mh = (ix0 - jr[0]) // 2 * 2, (iy0 - jr[1]) // 2 * 2, (ix1 - ix0) // 2 * 2, (iy1 - iy0) // 2 * 2
-        masque = f"split=2[jx][jy];[jy]crop={mw}:{mh}:{mx}:{my},boxblur=30:3,eq=brightness=-0.1[jb];[jx][jb]overlay={mx}:{my},"
+        lr = max(1, min(30, min(mw, mh) // 2 - 1))
+        crr = max(0, min(15, min(mw, mh) // 4 - 1))
+        masque = f"split=2[jx][jy];[jy]crop={mw}:{mh}:{mx}:{my},boxblur=luma_radius={lr}:luma_power=3:chroma_radius={crr}:chroma_power=3,eq=brightness=-0.1[jb];[jx][jb]overlay={mx}:{my},"
     fc = [f"[0:v]split=3[s1][s2][s3]",
           f"[s1]crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},scale={W}:{camh}:flags=lanczos,unsharp=5:5:0.6,setsar=1[cam]",
           f"[s2]crop={jr[2]}:{jr[3]}:{jr[0]}:{jr[1]},{masque}scale={W}:{jeuh}:flags=lanczos,"
