@@ -1,0 +1,133 @@
+name: Studio Lives
+# Tout tourne ici, sur les serveurs de GitHub : rien sur le PC de M2.
+on:
+  schedule:
+    - cron: "15 0,2,4,6,9,13,18 * * *"   # heures UTC : surtout après ses lives du soir
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "veille (dernier live fini), lien (un lien envoyé), refaire (après une retouche)"
+        default: veille
+        type: choice
+        options: [veille, lien, refaire]
+      lien:
+        description: "Lien du live, du clip ou de la vidéo (action lien)"
+        required: false
+      live:
+        description: "Live à refaire (action refaire), ex. v2966028722"
+        required: false
+      moments:
+        description: "Moments à refaire, séparés par des virgules, ou tout"
+        required: false
+        default: tout
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio
+  cancel-in-progress: false
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      ACTION: ${{ inputs.action || 'veille' }}
+      LIEN: ${{ inputs.lien }}
+      LIVE: ${{ inputs.live }}
+      MOMENTS: ${{ inputs.moments || 'tout' }}
+      GH_TOKEN: ${{ github.token }}
+      PARAKEET: ${{ github.workspace }}/modeles/parakeet-tdt-0.6b-v3-int8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Nouveau live fini ?
+        id: tri
+        run: |
+          pip install -q yt-dlp
+          if [ "$ACTION" != "veille" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python - <<'EOF'
+          import json, os, time, yt_dlp
+          idx = json.load(open("data/index.json")) if os.path.exists("data/index.json") else {"lives": []}
+          faits = {x.get("vod") for x in idx["lives"]}
+          with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True, "playlistend": 4}) as y:
+              d = y.extract_info("https://www.twitch.tv/m2zoo/videos?filter=archives&sort=time", download=False)
+          neuf = [e for e in d.get("entries") or [] if str(e["id"]).lstrip("v") not in faits
+                  and (e.get("timestamp") or time.time()) > time.time() - 4 * 86400]
+          print("nouveaux :", [e.get("title") for e in neuf])
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={1 if neuf else 0}\n")
+          EOF
+
+      - name: Outils (ffmpeg, Python)
+        if: steps.tri.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+
+      - name: Modèle de transcription (gardé en cache)
+        if: steps.tri.outputs.go == '1'
+        uses: actions/cache@v4
+        with:
+          path: modeles
+          key: parakeet-v3-int8
+
+      - name: Télécharger les modèles et TwitchDownloader
+        if: steps.tri.outputs.go == '1'
+        run: |
+          mkdir -p modeles outils
+          if [ ! -f "$PARAKEET/encoder.int8.onnx" ]; then
+            curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2 | tar xj -C modeles
+            mv modeles/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 "$PARAKEET"
+          fi
+          ls "$PARAKEET"
+          u=$(gh api repos/lay295/TwitchDownloader/releases/latest --jq '.assets[] | select(.name | test("CLI.*Linux-x64")) | .browser_download_url' | head -1)
+          curl -sL -o td.zip "$u" && unzip -oq td.zip -d outils && chmod +x outils/TwitchDownloaderCLI && rm td.zip
+
+      - name: Titres (IA locale, gardée en cache)
+        if: steps.tri.outputs.go == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen2.5-3b
+
+      - name: Lancer l'IA des titres
+        if: steps.tri.outputs.go == '1'
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1 || true
+          sudo systemctl stop ollama 2>/dev/null || true
+          (OLLAMA_MODELS=$HOME/.ollama/models nohup ollama serve > ollama.log 2>&1 &)
+          sleep 5
+          OLLAMA_MODELS=$HOME/.ollama/models ollama pull qwen2.5:3b > /dev/null 2>&1
+          ollama list
+
+      - name: Studio
+        if: steps.tri.outputs.go == '1'
+        run: |
+          case "$ACTION" in
+            veille)  python studio/pipeline.py veille ;;
+            lien)    python studio/pipeline.py lien "$LIEN" ;;
+            refaire) python studio/pipeline.py refaire "$LIVE" "$MOMENTS" ;;
+          esac
+
+      - name: Mettre les TikTok en ligne (release du live)
+        if: always() && steps.tri.outputs.go == '1'
+        run: |
+          [ -f out/dernier.txt ] || exit 0
+          lid=$(cat out/dernier.txt)
+          ls out/*/*.mp4 2>/dev/null || exit 0
+          gh release view "live-$lid" > /dev/null 2>&1 || gh release create "live-$lid" --title "Live $lid" --notes "TikTok du live $lid" --latest=false
+          gh release upload "live-$lid" out/*/*.mp4 --clobber
+
+      - name: Enregistrer les données
+        if: always() && steps.tri.outputs.go == '1'
+        run: |
+          git config user.name "Studio Lives"
+          git config user.email "studio-lives@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -qm "Studio : $ACTION ${LIVE}${LIEN}" && git pull -q --rebase && git push -q)

@@ -1,0 +1,7 @@
+travail/
+out/
+modeles/
+outils/
+__pycache__/
+studio/journal.txt
+studio/reglages.json
