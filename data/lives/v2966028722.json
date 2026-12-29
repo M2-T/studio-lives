@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798508854.8181481,
+ "maj": 1798542387.6409469,
  "moments": [
   {
    "id": "86b3b812",
@@ -51,8 +51,8 @@
     "vus": 8
    },
    "video": "1-dernier-en-vie-spike-au-milieu-vision-re.mp4",
-   "duree": 14.97,
-   "rendu_le": 1798508710.8477461
+   "duree": 16.27,
+   "rendu_le": 1798542159.4467123
   },
   {
    "id": "95fe7787",
@@ -82,8 +82,8 @@
     "vus": 8
    },
    "video": "2-je-suis-en-5-12-j-appelle-un-marabout.mp4",
-   "duree": 14.43,
-   "rendu_le": 1798508752.0202107
+   "duree": 15.81,
+   "rendu_le": 1798542225.6946495
   },
   {
    "id": "b3c65746",
@@ -119,8 +119,8 @@
     "h": 0.3194
    },
    "video": "3-un-chamber-niveau-1-dans-mon-equipe.mp4",
-   "duree": 18.55,
-   "rendu_le": 1798508793.8649867
+   "duree": 20.01,
+   "rendu_le": 1798542292.0903444
   },
   {
    "id": "5696059e",
@@ -151,7 +151,7 @@
    },
    "video": "4-j-ai-annonce-au-chat-que-j-allais-sur-la.mp4",
    "duree": 16.51,
-   "rendu_le": 1798508831.9678924
+   "rendu_le": 1798542348.242369
   },
   {
    "id": "3ef1ee03",
@@ -180,8 +180,8 @@
     "vus": 7
    },
    "video": "5-mes-coequipiers-ont-disparu.mp4",
-   "duree": 5.45,
-   "rendu_le": 1798508854.816994
+   "duree": 7.39,
+   "rendu_le": 1798542387.6398103
   }
  ],
  "reserve": [
@@ -189,6 +189,7 @@
    "id": "29687a32",
    "debut": 5935.66,
    "fin": 5958.73,
+   "pic": null,
    "titre": "M2 : Jeux de Survie",
    "texte": "Soyez prêts. Bien et toi, on survit. On survit comme chaque jour de la semaine si tu savais. Vas-y j'aime pas être MVP, bah ouais frère.",
    "note_finale": 10.88,
@@ -207,6 +208,7 @@
    "id": "afc789f6",
    "debut": 2361.02,
    "fin": 2379.65,
+   "pic": null,
    "titre": "Je suis de retour avec une nouvelle stratégie",
    "texte": "En fait des fois il faut mieux s'aveugler. Les gars c'est ma faute encore. Salut je suis nouveau C'est vrai les gars escoup où les low en liquidation suitaire Je vais éclipser tout leur radiance Twitch offre des subgifts moins 35% sur les subs c'est vrai ça",
    "note_finale": 10.41,
@@ -224,6 +226,7 @@
    "id": "64ecb347",
    "debut": 5630.76,
    "fin": 5649.95,
+   "pic": null,
    "titre": "M2, en action!",
    "texte": "Merci Nasdas, je m'envoie des messages. Moment décisif. Je crois qu'un trop d'infos dans son CV. Nous combattons. Ouais M2 ça dit quoi? Les gars Amzaladon le un stage. Attendez, y'a un mec qui m'a parlé.",
    "note_finale": 10.39,
@@ -241,6 +244,7 @@
    "id": "1d234ca0",
    "debut": 942.28,
    "fin": 960.83,
+   "pic": null,
    "titre": "Une partie d'Valorant qui dérape",
    "texte": "C'est pas tant qu'il va laquelle le mélange de la pauvreté genre après de la psychiatrie On s'en va. Mais voilà le caillou au lieu de bac Au lieu de bac de faire un truc de tenter A mon tour de mal qu'on peut creuser",
    "note_finale": 10.28,
@@ -260,6 +264,7 @@
    "id": "d8c17fe2",
    "debut": 7874.52,
    "fin": 7893.07,
+   "pic": null,
    "titre": "Fais-moi gagner ou je te tue",
    "texte": "il existe pas faire Noël C'est un mec de sorcer, il m'a dit que c'était bon. Peut-être deux hommes la kill, j'ai demandé d'avancer elle a pas avancé. C'est de la folie de jouer comme ça. J'ai besoin d'une arme.",
    "note_finale": 9.92,
@@ -279,6 +284,7 @@
    "id": "5781b92f",
    "debut": 1081.68,
    "fin": 1102.47,
+   "pic": null,
    "titre": "Débloquons ensemble mon VALORANT!",
    "texte": "Coucou ton bouc de lapin, c'est une blague. Je crois que je suis bugs venu ou quoi gros? Tu me conseilles quel agent a débloqué? En vrai je supprime le jeu, c'est un conseil mental. Que je te donne frérot Ah je suis tellement malade Je reprends du ginger shot Y'a le bonnet surtout j'aime pas quand vous parlez comme ça",
    "note_finale": 9.72,
@@ -297,6 +303,7 @@
    "id": "54a7b673",
    "debut": 3482.08,
    "fin": 3507.39,
+   "pic": null,
    "titre": "Ne pas énerver avec les respiration",
    "texte": "Eh vous et c'est quand votre nez il est bouché que vous dites Eh quand on respire de base c'est trop bien ça veut dire profitez que votre nez soit pas bouché les gars pour respirer Je recharge hey de la Moi je regrette hein l'époque où j'étais pas me j'étais pas en bouche euh J'avais pas le nez bouché je regrette hein la tête de ma mère je regrette hein Je peux respirer tranquillement et tout là j'essaye de respirer les gars ce que les gars eh moi vu le pif que j'ai vous doutez bien Allez mouchoir euh",
    "note_finale": 8.93,
@@ -316,6 +323,7 @@
    "id": "29f226f4",
    "debut": 2941.26,
    "fin": 2966.13,
+   "pic": null,
    "titre": "Ennemis et stand-up",
    "texte": "Plus qu'un ennemi Hop là vite il a moi il a moi il a moi il a moi Il a moi il a moi Est-ce que j'étais dans le monde Il a moi il a moi il a moi C'était quelle heure ça les frire Je t'ai dit c'est faire c'est faire un ça. Donc Rossaire c'est comme un GPS sans connexion il ne trouve pas les ennemis. Oh la tête de ma mère tu lances pas dans le stand-up mais par contre t'as fait aucune faute dans ta phrase donc essaye de devenir écrivain",
    "note_finale": 8.38,
@@ -335,6 +343,7 @@
    "id": "7c3ef4a2",
    "debut": 2164.66,
    "fin": 2183.21,
+   "pic": null,
    "titre": "Ah bah les tous",
    "texte": "Ah bah les tous. Je recharge. J'ai pas été lâché. Explain middle. Ouais. 30 30 30. Magic frontant.",
    "note_finale": 7.99,
@@ -352,6 +361,7 @@
    "id": "dd1fd7c3",
    "debut": 3299.06,
    "fin": 3317.61,
+   "pic": null,
    "titre": "Tempe, pas de test aujourd'hui",
    "texte": "interdire la passerelle comme boussif Mam mais c'est la même en Italien c'est plus les mêmes C'est une tempe, c'est toi la tempe, s'il te plaît. Et j'ai pas de test pour toi désolé. J'",
    "note_finale": 7.66,
@@ -371,6 +381,7 @@
    "id": "20dc4e17",
    "debut": 7125.02,
    "fin": 7151.35,
+   "pic": null,
    "titre": "Juste là en fait des exemples Ils ont du",
    "texte": "juste là en fait des exemples Ils ont du courage mais personne n'est insensible à ça vraiment t'es d'homme Je recharge",
    "note_finale": 6.96,
@@ -388,6 +399,7 @@
    "id": "b7e6b63b",
    "debut": 40.02,
    "fin": 59.41,
+   "pic": null,
    "titre": "Wesh prend une instalox fils de Vas-y gros une",
    "texte": "Wesh prend une instalox fils de Vas-y gros une installogjet c'est un mère la pub Oh la installogjet il est niveau 4 mais c'est un mère de cheatment Bah dis quoi les gars wesh quelle bail Les gars je suis tellement malade Yo yo yo yo yo yo yo voy a quoi",
    "note_finale": 6.86,
@@ -402,5 +414,6 @@
    ],
    "jeu_nom": "VALORANT"
   }
- ]
+ ],
+ "titres_claude": true
 }
