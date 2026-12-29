@@ -33,7 +33,7 @@ for p in (BASE / "App" / "libs", BASE / "outils" / "opencv4"):
 REGLAGES = {
     "chaine_twitch": "m2zoo",
     "nb_moments": 5,
-    "duree_min": 18, "duree_max": 55,
+    "duree_min": 35, "duree_max": 100,
     "cam": {"x": 0.0, "y": 0.0, "l": 0.3203, "h": 0.3194},  # cadre de la cam dans l'image du live (fractions)
     "cam_part": 0.34,                                       # hauteur de la cam dans le TikTok
     "cam_zoom": 1.15,                                       # 1 = cam entière ; plus = resserré sur le visage
@@ -53,6 +53,9 @@ REGLAGES = {
     "parakeet": str(BASE / "modeles" / "parakeet-tdt-0.6b-v3-int8"),
     "twitchdownloader": str(BASE / "outils" / "twitchdownloader" / "TwitchDownloaderCLI.exe"),
     "son_photo": str(BASE / "sons" / "appareil-photo.wav"),
+    "sons_ouverture": str(ICI / "sons-ouverture"),          # sons au choix pour le début (appareil-photo, fah, ...)
+    "son_ouverture": "appareil-photo",
+    "fin_duree": 3.0,
     "fin_mov": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.mov"),
     "fin_wav": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.wav"),
     "musiques": str(ICI / "musiques"),                      # sous-dossiers par ambiance : drole, hype, chill, tension
@@ -459,19 +462,23 @@ def notes(duree, e, mots, chat):
 
 
 def fenetre(pic, ph, dmin, dmax, duree):
-    """Du début de la phrase qui prépare le moment (~10-15 s avant le pic) à la fin de la phrase qui suit (~4-8 s après)."""
-    avant = [p for p in ph if p["d"] <= pic - 6]
-    a = pic - 12
+    """Du début de la phrase qui installe la situation (~20-40 s avant le pic) à la fin des réactions (~8-25 s après).
+    M2 préfère des TikTok longs (30 s à 1 min 30) qui racontent quelque chose, plutôt que des bouts de 10 s."""
+    avant = [p for p in ph if p["d"] <= pic - 12]
+    a = pic - 25
     for p in reversed(avant):
-        if pic - p["d"] >= 9:
+        if pic - p["d"] >= 20:
             a = p["d"]
             break
-    a = max(a, pic - 22)
+    a = max(a, pic - 40)
     apres = [p for p in ph if p["f"] >= pic + 3]
-    b = apres[0]["f"] if apres else pic + 6
-    if b - pic < 4 and len(apres) > 1:
-        b = apres[1]["f"]
-    b = min(b, pic + 14)
+    b = pic + 8
+    for p in apres:                                          # on garde les réactions qui suivent, jusqu'à un vrai blanc
+        if p["f"] > pic + 25:
+            break
+        b = p["f"]
+        if p["f"] >= pic + 8 and (apres.index(p) + 1 >= len(apres) or apres[apres.index(p) + 1]["d"] - p["f"] > 2.5):
+            break
     if b - a < dmin:
         b = a + dmin
     if b - a > dmax:
@@ -487,7 +494,7 @@ def choisir(sc, mots, duree, nb, dmin=18, dmax=55, reserve=10):
     for i in ordre:
         if len(res) >= nb + reserve:
             break
-        if pris[max(0, i - 40):i + 40].any():
+        if pris[max(0, i - 60):i + 60].any():
             continue
         a, b = fenetre(int(i), ph, dmin, dmax, duree)
         if pris[int(a):int(b) + 1].any():
@@ -626,6 +633,9 @@ def segments(mo, mots):
             trous.append([prev + .12, b - .05])
         garde = moins(garde, trous)
     garde = moins(garde, mo.get("retraits", []))
+    reste = moins(garde, mo.get("sans_visage", []))         # M2 hors de la cam (scène pause, chaise vide) : on enlève
+    if sum(y - x for x, y in reste) >= 10:
+        garde = reste
     res = [[round(x, 3), round(y, 3)] for x, y in garde if y - x >= .12]
     acc = accroche(mo, mots)
     return ([acc] + res) if acc and res else res
@@ -754,6 +764,30 @@ def suivre_visage(fichier, t0, t1, cam, vw, vh, n=8):
         return None
     p = np.median(np.array(pts), axis=0)
     return {"x": round(float(p[0]), 4), "y": round(float(p[1]), 4), "l": round(float(p[2]), 4), "h": round(float(p[3]), 4), "vus": len(pts)}
+
+
+def sans_visage(fichier, t0, t1, cam, vw, vh, off=0.0, pas=1.0, mini=4.0):
+    """Passages (temps du live) où on ne voit pas M2 dans la cam pendant au moins `mini` secondes."""
+    cx, cy = int(cam["x"] * vw), int(cam["y"] * vh)
+    cw, ch = min(int(cam["l"] * vw), vw - cx) // 2 * 2, min(int(cam["h"] * vh), vh - cy) // 2 * 2
+    ts = list(np.arange(t0, t1, pas))
+    vu = []
+    for t in ts:
+        im = image(fichier, t, f"{cw}:{ch}:{cx}:{cy}", 320)
+        vu.append(bool(im is not None and visages(im)))
+    zones, i = [], 0
+    while i < len(ts):
+        if vu[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(ts) and not vu[j]:
+            j += 1
+        a, b = ts[i] - pas / 2, (ts[j - 1] + pas / 2) if j > i else ts[i]
+        if b - a >= mini:
+            zones.append([round(a + off, 2), round(min(b, t1) + off, 2)])
+        i = j
+    return zones
 
 
 def chercher_cam(fichier, t0, t1, vw, vh, cam):
@@ -900,6 +934,17 @@ def encodeur():
 
 
 AMBIANCES = ("drole", "hype", "chill", "tension")
+
+
+def son_ouverture(mo, r):
+    """Le petit son reconnaissable du début : celui choisi pour ce TikTok, sinon celui par défaut, sinon l'appareil photo."""
+    d = Path(r.get("sons_ouverture") or "")
+    for nom in (mo.get("son_ouverture"), r.get("son_ouverture")):
+        if nom and d.exists():
+            f = next((x for x in d.glob(nom + ".*")), None)
+            if f:
+                return str(f)
+    return r["son_photo"] if Path(r["son_photo"]).exists() else None
 
 
 def ambiance(mo):
@@ -1067,7 +1112,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         fc.append("[s3]nullsink")
         fc.append("[base]null[v1]")
     cur = "v1"
-    FIN_D = 3.0
+    FIN_D = float(r.get("fin_duree", 3.0))
     fin_prevu = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8
     if titre:
         entrees += ["-loop", "1", "-t", f"{D:.3f}", "-i", tmp / "bulle.png"]
@@ -1078,7 +1123,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         fc.append(f"[{cur}][bu]overlay=0:{yb}:enable='between(t,{tb0},{tb1 + .2})'[v2]")
         cur = "v2"; n_in += 1
     fin_ok = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8
-    FIN = 3.0
+    FIN = float(r.get("fin_duree", 3.0))
     if fin_ok:
         entrees += (["-c:v", "libvpx-vp9"] if str(r["fin_mov"]).endswith(".webm") else []) + ["-i", r["fin_mov"]]
         fc.append(f"[{n_in}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{D - FIN:.3f}/TB[fm]")
@@ -1090,8 +1135,9 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     # 4) son : voix du live, clic photo, musique douce qui s'efface sous la voix, carte de fin
     sons = ["[0:a]aresample=48000,asplit=2[voix][cle]"]
     mix = ["[voix]"]
-    if ouv and Path(r["son_photo"]).exists():
-        entrees += ["-i", r["son_photo"]]
+    son_ouv = son_ouverture(mo, r)
+    if ouv and son_ouv:
+        entrees += ["-i", son_ouv]
         sons.append(f"[{n_in}:a]aresample=48000,volume=0.9[clic]"); mix.append("[clic]"); n_in += 1
     mus = choisir_musique(mo, r) if mo.get("musique", r["musique"]) else None
     if mus:

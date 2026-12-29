@@ -65,6 +65,28 @@ label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4p
 .modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
 .boite{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:480px;display:flex;flex-direction:column;gap:12px}
+.ed{position:fixed;inset:0;background:var(--bg);z-index:8;overflow:auto;padding:16px}
+.ed[hidden]{display:none}
+.ed .haut{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 14px}
+.ed h3{margin:0;font-size:22px}
+.ecrans{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;max-width:1240px;margin:0 auto}
+.ecrans .tt{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}
+.ecrans .tt video{width:100%;height:100%;object-fit:cover}
+.ecrans .tw{background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;align-self:start}
+.ecrans .tw iframe{width:100%;height:100%;border:0}
+.leg-ecran{font-size:13px;color:var(--mute);margin:6px 0 0}
+.texte{max-width:1240px;margin:16px auto 0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.texte .outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.texte .outils span{color:var(--mute);font-size:14px;flex:1 1 220px}
+.mots{font-size:18px;line-height:2;user-select:text;max-height:46vh;overflow:auto;padding-right:6px}
+.mots i{font-style:normal;padding:2px 1px;border-radius:4px;cursor:text;color:#7d6f93}
+.mots i.in{color:var(--ink);background:#2c1d45}
+.mots i.out{color:#7d6f93;background:transparent;text-decoration:line-through}
+.mots i.pic{box-shadow:inset 0 -3px 0 var(--rose)}
+.mots .t{font-size:12px;color:var(--mute);margin:0 6px 0 10px;user-select:none}
+.reglages{max-width:1240px;margin:16px auto 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink);width:100%}
+@media(max-width:700px){.ecrans{grid-template-columns:minmax(0,1fr)}}
 .boite h3{margin:0;font-size:20px}.boite p,.boite ol{margin:0;color:#ddd2ee;font-size:15px}.boite a{color:#d9b8ff}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -85,6 +107,26 @@ label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4p
 </header>
 <main class="wrap" id="lives"><p class="vide-page">Chargement…</p></main>
 <div class="toast" id="toast"></div>
+<section class="ed" id="ed" hidden>
+ <div class="haut"><h3 id="ed-titre">Retoucher</h3><div class="acts"><button class="pri" id="ed-ok">Refaire ce TikTok</button><button id="ed-enlever">Enlever ce TikTok</button><button id="ed-fermer">Fermer</button></div></div>
+ <div class="ecrans">
+  <div><div class="tt" id="ed-tt"></div><p class="leg-ecran">Le TikTok monté</p></div>
+  <div><div class="tw" id="ed-tw"></div><p class="leg-ecran" id="ed-tw-leg">Le passage d'origine sur Twitch</p></div>
+ </div>
+ <div class="texte">
+  <div class="outils"><span id="ed-info">Sélectionne des mots à la souris, puis choisis :</span>
+   <button id="ed-garder" class="pri">Garder seulement ça</button><button id="ed-retirer">Enlever ça</button><button id="ed-remettre">Remettre ça</button><button id="ed-plus">+ 20 s autour</button><button id="ed-annuler">Annuler mes choix</button></div>
+  <div class="mots" id="ed-mots">Chargement du texte…</div>
+ </div>
+ <div class="reglages">
+  <label>Titre au milieu<input id="ed-t"></label>
+  <label>Légende TikTok<textarea id="ed-l"></textarea></label>
+  <label>Hashtags<input id="ed-h"></label>
+  <label>Musique<select id="ed-m"><option value="">Au choix du studio</option><option value="drole">Drôle</option><option value="hype">Hype</option><option value="chill">Chill</option><option value="tension">Tension</option><option value="aucune">Sans musique</option></select></label>
+  <label>Son du début<select id="ed-s"><option value="">Appareil photo (ta signature)</option><option value="fah">FAH</option><option value="aller-ftg">Aller…</option><option value="love-me">Love me</option></select></label>
+  <label>Ouverture sur le meilleur moment<select id="ed-a"><option value="oui">Oui (2 s du pic en premier)</option><option value="non">Non</option></select></label>
+ </div>
+</section>
 <div class="modal" id="cle" hidden><form id="f-cle" class="boite">
  <h3>Connecter ton GitHub (une seule fois)</h3>
  <p>Pour envoyer des liens, des clips et des retouches, le site a besoin d'une clé GitHub qui ne marche que pour studio-lives.</p>
@@ -107,7 +149,7 @@ const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('o
 const gh = (chemin, o = {}) => fetch(API + chemin, {...o, headers: {Accept: 'application/vnd.github+json', ...(cle() ? {Authorization: 'Bearer ' + cle()} : {}), ...(o.headers || {})}});
 
 function carte(lv, m) {
-  const k = lv.id + '/' + m.id, b = brouillons[k] || (brouillons[k] = {debut: m.debut, fin: m.fin});
+  const k = lv.id + '/' + m.id;
   const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
   const tags = (m.hashtags || []).join(' ');
   return `<article class="tk" data-k="${esc(k)}">
@@ -120,16 +162,6 @@ function carte(lv, m) {
      <button data-a="copier">Copier légende</button>
      ${src ? `<a class="btn" href="${esc(src)}">Télécharger</a>` : ''}
      <button data-a="ouvrir">Retoucher</button>
-    </div>
-    <div class="retouche">
-     <label>Titre au milieu<input data-c="titre" value="${esc(m.titre)}"></label>
-     <label>Légende TikTok<textarea data-c="legende">${esc(m.legende || '')}</textarea></label>
-     <label>Hashtags<input data-c="hashtags" value="${esc(tags)}"></label>
-     <div class="bornes">
-      <div>Début<b data-v="debut">${mmss(b.debut)}</b><span class="pm"><button data-a="d-2">−2 s</button><button data-a="d+2">+2 s</button></span></div>
-      <div>Fin<b data-v="fin">${mmss(b.fin)}</b><span class="pm"><button data-a="f-2">−2 s</button><button data-a="f+2">+2 s</button></span></div>
-     </div>
-     <div class="acts"><button class="pri" data-a="refaire">Refaire ce TikTok</button><button data-a="enlever">Enlever</button></div>
     </div>
    </div></article>`;
 }
@@ -184,17 +216,66 @@ document.addEventListener('click', async e => {
   const [lid, mid] = tk.dataset.k.split('/');
   const lv = LIVES.find(x => x.id === lid), m = lv.moments.find(x => x.id === mid), br = brouillons[tk.dataset.k];
   if (a === 'copier') { try { await navigator.clipboard.writeText([m.legende, (m.hashtags || []).join(' ')].filter(Boolean).join('\n\n')); toast('Légende et hashtags copiés'); } catch { toast('Copie refusée'); } }
-  else if (a === 'ouvrir') tk.classList.toggle('ouvert');
-  else if (/^[df][+-]2$/.test(a)) { const c = a[0] === 'd' ? 'debut' : 'fin'; br[c] = Math.max(0, br[c] + (a[1] === '+' ? 2 : -2)); tk.querySelector(`[data-v="${c}"]`).textContent = mmss(br[c]); }
-  else if (a === 'refaire' || a === 'enlever') {
-    if (besoinCle()) return;
-    const v = c => tk.querySelector(`[data-c="${c}"]`).value.trim();
-    const ch = a === 'enlever' ? {id: mid, enlever: true} : {id: mid, titre: v('titre'), legende: v('legende'), hashtags: v('hashtags').split(/\s+/).filter(Boolean).map(h => '#' + h.replace(/^#+/, '')), debut: br.debut, fin: br.fin};
-    b.disabled = true; b.textContent = 'Envoi…';
-    const ok = await demande(lid, d => { d.moments = d.moments.filter(x => x.id !== mid); d.moments.push(ch); }) && await lancer({action: 'refaire', live: lid, moments: a === 'enlever' ? 'aucun' : mid});
-    b.disabled = false; b.textContent = a === 'enlever' ? 'Enlever' : 'Refaire ce TikTok'; if (ok) tk.classList.remove('ouvert');
-  }
+  else if (a === 'ouvrir') ouvrirEditeur(lv, m);
 });
+
+
+const MOTS = {};
+let E = null;
+const hms = t => { t = Math.max(0, Math.floor(t)); return Math.floor(t / 3600) + 'h' + Math.floor(t % 3600 / 60) + 'm' + (t % 60) + 's'; };
+function fusion(z) { z = z.filter(x => x[1] - x[0] > .05).sort((a, b) => a[0] - b[0]); const r = []; for (const x of z) { const l = r[r.length - 1]; if (l && x[0] <= l[1] + .05) l[1] = Math.max(l[1], x[1]); else r.push([x[0], x[1]]); } return r; }
+function moinsZ(z, a, b) { const r = []; for (const [x, y] of z) { if (b <= x || a >= y) r.push([x, y]); else { if (a > x) r.push([x, a]); if (b < y) r.push([b, y]); } } return r; }
+async function ouvrirEditeur(lv, m) {
+  E = {lv, m, debut: m.debut, fin: m.fin, retraits: fusion((m.retraits || []).map(x => [...x])), vue: [m.debut - 25, m.fin + 25]};
+  $('ed-titre').textContent = '#' + m.rang + ' · ' + (m.titre || '');
+  const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
+  $('ed-tt').innerHTML = src ? `<video src="${esc(src)}" controls playsinline></video>` : '<div class="vide">Montage en cours…</div>';
+  if (lv.vod) { $('ed-tw').innerHTML = `<iframe src="https://player.twitch.tv/?video=v${esc(lv.vod)}&time=${esc(hms(m.debut))}&parent=${esc(location.hostname)}&autoplay=false" allowfullscreen></iframe>`; $('ed-tw-leg').textContent = 'Le passage d\'origine sur Twitch, à ' + mmss(m.debut); }
+  else { $('ed-tw').innerHTML = '<div class="vide">Clip déposé : pas de live Twitch à côté</div>'; $('ed-tw-leg').textContent = ''; }
+  $('ed-t').value = m.titre || ''; $('ed-l').value = m.legende || ''; $('ed-h').value = (m.hashtags || []).join(' ');
+  $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || '';
+  $('ed').hidden = false; document.body.style.overflow = 'hidden';
+  if (!MOTS[lv.id]) { $('ed-mots').textContent = 'Chargement du texte…'; try { MOTS[lv.id] = (await (await fetch(RAW + 'data/lives/' + lv.id + '-mots.json')).json()).mots || []; } catch { MOTS[lv.id] = []; } }
+  dessinerMots();
+}
+function garde(w) { if (E.m.morceaux && !E.m.morceaux.some(([a, b]) => w.d >= a - .05 && w.f <= b + .05)) return false; return w.d >= E.debut - .05 && w.f <= E.fin + .05 && !E.retraits.some(([a, b]) => w.d >= a - .02 && w.f <= b + .02); }
+function dessinerMots() {
+  const mg = (E.vue[1] - E.vue[0] - (E.m.fin - E.m.debut)) / 2 - 20;
+  const ws = E.m.morceaux ? E.m.morceaux.flatMap(([a, b]) => MOTS[E.lv.id].filter(w => w.d >= a - 3 - mg && w.d < b + 3 + mg))
+                          : MOTS[E.lv.id].filter(w => w.d >= E.vue[0] && w.d < E.vue[1]);
+  if (!ws.length) { $('ed-mots').textContent = 'Pas de texte pour ce passage.'; return; }
+  let h = '', der = -99;
+  ws.forEach((w, i) => { if (Math.abs(w.d - der) > 1.2) h += `<span class="t">${mmss(w.d)}</span>`; der = w.f;
+    h += `<i data-i="${i}" class="${garde(w) ? 'in' : 'out'}${E.m.pic && Math.abs(w.d - E.m.pic) < .8 ? ' pic' : ''}">${esc(w.m)}</i> `; });
+  $('ed-mots').innerHTML = h; E.ws = ws;
+  const tot = Math.max(0, E.fin - E.debut - E.retraits.reduce((s, [a, b]) => s + Math.max(0, Math.min(b, E.fin) - Math.max(a, E.debut)), 0));
+  $('ed-info').textContent = `Gardé : de ${mmss(E.debut)} à ${mmss(E.fin)}, environ ${Math.round(tot)} s avant la coupe des blancs. Sélectionne des mots à la souris, puis :`;
+}
+function selection() {
+  const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) { toast('Sélectionne d\'abord des mots à la souris'); return null; }
+  const ids = [...$('ed-mots').querySelectorAll('i')].filter(e => sel.containsNode(e, true)).map(e => +e.dataset.i);
+  if (!ids.length) return null; sel.removeAllRanges();
+  return [E.ws[Math.min(...ids)].d - .08, E.ws[Math.max(...ids)].f + .08];
+}
+$('ed-garder').addEventListener('click', () => { if (E.m.morceaux) { toast('Histoire : utilise « Enlever ça »'); return; } const z = selection(); if (!z) return; E.debut = z[0]; E.fin = z[1]; E.retraits = E.retraits.filter(([a, b]) => b > E.debut && a < E.fin); dessinerMots(); });
+$('ed-retirer').addEventListener('click', () => { const z = selection(); if (!z) return; E.retraits = fusion([...E.retraits, z]); dessinerMots(); });
+$('ed-remettre').addEventListener('click', () => { const z = selection(); if (!z) return; E.debut = Math.min(E.debut, z[0]); E.fin = Math.max(E.fin, z[1]); E.retraits = fusion(moinsZ(E.retraits, z[0], z[1])); dessinerMots(); });
+$('ed-plus').addEventListener('click', () => { E.vue = [E.vue[0] - 20, E.vue[1] + 20]; dessinerMots(); });
+$('ed-annuler').addEventListener('click', () => { E.debut = E.m.debut; E.fin = E.m.fin; E.retraits = fusion((E.m.retraits || []).map(x => [...x])); dessinerMots(); });
+const fermer = () => { $('ed').hidden = true; document.body.style.overflow = ''; $('ed-tw').innerHTML = ''; $('ed-tt').innerHTML = ''; };
+$('ed-fermer').addEventListener('click', fermer);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ed').hidden) fermer(); });
+async function envoyerEd(ch, quoi) {
+  if (besoinCle()) return;
+  const b = $('ed-ok'); b.disabled = true; b.textContent = 'Envoi…';
+  const ok = await demande(E.lv.id, d => { d.moments = d.moments.filter(x => x.id !== E.m.id); d.moments.push(ch); }) && await lancer({action: 'refaire', live: E.lv.id, moments: quoi});
+  b.disabled = false; b.textContent = 'Refaire ce TikTok'; if (ok) fermer();
+}
+$('ed-ok').addEventListener('click', () => { const amb = $('ed-m').value;
+  envoyerEd({id: E.m.id, titre: $('ed-t').value.trim(), legende: $('ed-l').value.trim(), hashtags: $('ed-h').value.split(/\s+/).filter(Boolean).map(h => '#' + h.replace(/^#+/, '')),
+    debut: +E.debut.toFixed(2), fin: +E.fin.toFixed(2), retraits: E.retraits.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]),
+    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null}, E.m.id); });
+$('ed-enlever').addEventListener('click', () => envoyerEd({id: E.m.id, enlever: true}, 'aucun'));
 
 $('f-lien').addEventListener('submit', async e => { e.preventDefault(); const u = $('lien').value.trim();
   if (!/^https:\/\//.test(u)) { toast('Colle un lien qui commence par https://'); return; }

@@ -267,6 +267,66 @@ def analyser(lid, _=None):
     etat(lid, "pret", 1, "Prêt : vérifie, retouche, puis exporte", None)
 
 
+def histoire_prete(m):
+    return bool(m.get("fichier") and Path(m["fichier"]).exists() and m.get("carte")
+                and [[c[0], c[1]] for c in m["carte"]] == [[round(a, 2), round(b, 2)] for a, b in m["morceaux"]])
+
+
+def preparer_histoire(lv, m, d, set_m):
+    """TikTok « histoire » : plusieurs passages du live mis bout à bout. On fabrique une seule vidéo (temps virtuel)."""
+    r = M.reglages()
+    parts, carte, o = [], [], 0.0
+    dos = d / "sections" / f"{m['id']}-histoire"
+    shutil.rmtree(dos, ignore_errors=True)
+    dos.mkdir(parents=True)
+    for i, (a, b) in enumerate(m["morceaux"]):
+        a, b = float(a), float(b)
+        set_m(etat=f"téléchargement du passage {i + 1}/{len(m['morceaux'])}")
+        f = M.telecharger_section(lv["vod"], max(0, a - 3), b + 3, dos / f"brut{i}.mp4")
+        dec = M.caler(f, d / "son.wav", float(int(max(0, a - 3)))) if (d / "son.wav").exists() else float(int(max(0, a - 3)))
+        p = dos / f"p{i}.mp4"
+        rr = M.lancer([M.ffmpeg(), "-v", "error", "-y", "-ss", f"{a - dec:.3f}", "-i", f, "-t", f"{b - a:.3f}", "-vf", "fps=60",
+                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-threads", str(r["coeurs"]),
+                  "-c:a", "aac", "-b:a", "256k", "-ar", "48000", p])
+        if rr.returncode or not p.exists():
+            raise RuntimeError("histoire : découpe ratée " + rr.stderr.decode(errors="ignore")[-300:])
+        f.unlink(missing_ok=True)
+        dur = M.info_video(p)["duree"]
+        parts.append(p)
+        carte.append([round(a, 2), round(b, 2), round(o, 3)])
+        o += dur
+    (dos / "liste.txt").write_text("".join(f"file '{x.name}'\n" for x in parts), encoding="utf-8")
+    h = dos / "histoire.mp4"
+    M.lancer([M.ffmpeg(), "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", dos / "liste.txt", "-c", "copy", h])
+    vi = M.info_video(h)
+    set_m(fichier=str(h), decalage=0.0, section=[0, round(vi["duree"], 2)], carte=carte)
+    if not lv.get("w"):
+        maj(lv["id"], lambda x: x.update(w=vi["w"], h=vi["h"], fps=vi["fps"]))
+
+
+def vue_histoire(m, ws):
+    """Le moment et ses mots en temps virtuel (celui de la vidéo assemblée)."""
+    carte = m["carte"]
+
+    def v(t):
+        for a, b, o in carte:
+            if a - .3 <= t <= b + .3:
+                return round(o + min(max(t - a, 0), b - a), 3)
+        return None
+    tot = carte[-1][2] + carte[-1][1] - carte[-1][0]
+    mm = dict(m, debut=0.0, fin=round(tot, 3), pic=v(m["pic"]) if m.get("pic") is not None else None,
+              retraits=[[v(x), v(y)] for x, y in m.get("retraits", []) if v(x) is not None and v(y) is not None],
+              accroche=m.get("accroche", None) if not isinstance(m.get("accroche"), list) else None)
+    if mm["pic"] is None:
+        mm.pop("pic")
+    if mm.get("accroche") is None:
+        mm.pop("accroche", None)
+    mv = []
+    for a, b, o in carte:
+        mv += [dict(w, d=round(o + w["d"] - a, 3), f=round(o + min(w["f"], b) - a, 3)) for w in ws if a - .05 <= w["d"] < b]
+    return mm, mv
+
+
 def preparer(lid, mid):
     """Récupère la vidéo du moment (live Twitch : seulement ce morceau) et suit le visage dans la cam."""
     lv = charger(lid)
@@ -280,7 +340,10 @@ def preparer(lid, mid):
             mm = moment(x, mid)
             if mm: mm.update(k)
         return maj(lid, f)
-    if lv["type"] == "twitch":
+    if m.get("morceaux") and lv["type"] == "twitch":
+        if not histoire_prete(m):
+            preparer_histoire(lv, m, d, set_m)
+    elif lv["type"] == "twitch":
         a, b = max(0, m["debut"] - 20), min(lv.get("duree") or 1e9, m["fin"] + 20)
         sec = m.get("section")
         if not (sec and sec[0] <= m["debut"] and sec[1] >= m["fin"] and m.get("fichier") and Path(m["fichier"]).exists()):
@@ -301,9 +364,15 @@ def preparer(lid, mid):
     vw, vh = lv.get("w", 1920), lv.get("h", 1080)
     cam = m.get("cam") or lv.get("cam") or M.reglages()["cam"]
     t0, t1 = m["debut"] - m.get("decalage", 0), m["fin"] - m.get("decalage", 0)
+    if m.get("morceaux") and m.get("carte"):
+        t0, t1 = 0.0, m["section"][1]
     cam2, vu = M.chercher_cam(m["fichier"], t0, t1, vw, vh, cam)
     vis = M.suivre_visage(m["fichier"], t0, t1, cam2, vw, vh)
     k = {"visage": vis, "etat": "prêt"}
+    try:
+        k["sans_visage"] = M.sans_visage(m["fichier"], t0, t1, cam2, vw, vh, m.get("decalage", 0)) if vis else []
+    except Exception:  # noqa
+        k["sans_visage"] = []
     if cam2 != cam:
         k["cam"] = cam2
     set_m(**k)
@@ -314,7 +383,7 @@ def rendre(lid, mid):
     m = moment(lv, mid)
     if not m:
         return
-    if not m.get("fichier") or not Path(m["fichier"]).exists() or (m.get("section") and (m["debut"] < m["section"][0] or m["fin"] > m["section"][1])):
+    if (not histoire_prete(m)) if m.get("morceaux") else (not m.get("fichier") or not Path(m["fichier"]).exists() or (m.get("section") and (m["debut"] < m["section"][0] or m["fin"] > m["section"][1]))):
         preparer(lid, mid)
         lv = charger(lid)
         m = moment(lv, mid)
@@ -332,7 +401,10 @@ def rendre(lid, mid):
     out.parent.mkdir(parents=True, exist_ok=True)
     mm = dict(m)
     mm.setdefault("cam", lv.get("cam"))
-    res = M.rendre(lv, mm, mots(lid), out, lambda a: set_m(etat=f"rendu {int(a * 100)} %"), attendre)
+    ws = mots(lid)
+    if m.get("morceaux"):
+        mm, ws = vue_histoire(mm, ws)
+    res = M.rendre(lv, mm, ws, out, lambda a: set_m(etat=f"rendu {int(a * 100)} %"), attendre)
     tags = " ".join(m.get("hashtags", []))
     out.with_suffix(".txt").write_text(f"TITRE (dans la vidéo) : {m.get('titre', '')}\n\nLÉGENDE TIKTOK :\n{m.get('legende', '')}\n\n{tags}\n",
                                        encoding="utf-8")

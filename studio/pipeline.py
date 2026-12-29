@@ -22,7 +22,7 @@ A = RACINE / "assets"
 M.REGLAGES.update({
     "parakeet": os.environ.get("PARAKEET", str(RACINE / "modeles" / "parakeet-tdt-0.6b-v3-int8")),
     "twitchdownloader": str(RACINE / "outils" / "TwitchDownloaderCLI"),
-    "son_photo": str(A / "appareil-photo.wav"),
+    "son_photo": str(A / "appareil-photo.wav"), "sons_ouverture": str(A / "sons-ouverture"),
     "fin_mov": str(A / "fin-live.webm"), "fin_wav": str(A / "fin-live.wav"),
     "musiques": str(A / "musiques"), "police": str(A / "polices" / "LuckiestGuy-Regular.ttf"),
     "visage_modele": str(A / "modeles" / "blaze_face_short_range.tflite"),
@@ -37,7 +37,7 @@ DATA = RACINE / "data" / "lives"
 DATA.mkdir(parents=True, exist_ok=True)
 CHAMPS = ("id", "rang", "debut", "fin", "pic", "note_finale", "titre", "legende", "hashtags", "jeu_nom", "texte", "retraits", "marqueurs",
           "corrections", "silences", "musique", "carte_fin", "ouverture", "sous_titres", "cam_zoom", "jeu_zoom", "jeu_x", "cam_part",
-          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier")
+          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier", "sans_visage", "son_ouverture", "morceaux")
 
 
 def publier(lid):
@@ -170,6 +170,14 @@ def refaire(lid, quoi):
             mo = next((x for x in lv["reserve"] if x["id"] == a["reserve"]), None)
             if mo:
                 lv["reserve"].remove(mo)
+        elif a.get("histoire"):                              # plusieurs passages du live mis bout à bout
+            mc = [[round(float(x), 2), round(float(y), 2)] for x, y in a["histoire"]]
+            mo = {"id": a.get("id") or "h" + os.urandom(3).hex(), "morceaux": mc, "debut": mc[0][0], "fin": mc[-1][1],
+                  "titre": a.get("titre") or "", "legende": a.get("legende") or "", "ambiance": a.get("ambiance"),
+                  "hashtags": a.get("hashtags") or M.hashtags("", ""), "accroche": False}
+            if a.get("pic") is not None:
+                mo["pic"] = float(a["pic"])
+                mo.pop("accroche")
         else:
             t = float(a["t"])
             mo = {"id": a.get("id") or os.urandom(4).hex(), "debut": round(max(0, t - 3), 2), "fin": round(t + 25, 2), "pic": t,
