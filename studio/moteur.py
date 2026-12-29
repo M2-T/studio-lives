@@ -619,18 +619,22 @@ def consigne_ia(txt, jeu, pers):
 
 # ------------------------------------------------------------------ segments (coupes) d'un moment
 def segments(mo, mots):
-    """Morceaux gardés, en secondes du live : [début, fin] moins les blancs > 0,45 s (option) et les morceaux retirés."""
+    """Morceaux gardés, en secondes du live : [début, fin] moins les blancs > 1,5 s (option) et les morceaux retirés."""
     a, b = mo["debut"], mo["fin"]
     garde = [[a, b]]
     if mo.get("silences", True):
         ws = [w for w in mots if w["f"] > a and w["d"] < b]
         trous, prev = [], a
+        # on ne coupe que les vrais blancs (> 1,5 s) : l'action du jeu sans parole (kill, clutch) reste
         for w in ws:
-            if w["d"] - prev > .45:
-                trous.append([prev + .12, w["d"] - .1])
+            if w["d"] - prev > 1.5:
+                trous.append([prev + .35, w["d"] - .25])
             prev = max(prev, w["f"])
-        if b - prev > .45:
-            trous.append([prev + .12, b - .05])
+        if b - prev > 1.5:
+            trous.append([prev + .35, b - .05])
+        pic = mo.get("pic")
+        if pic is not None:                                  # autour du pic, on laisse tout (c'est là que ça se passe)
+            trous = moins(trous, [[pic - 5, pic + 4]])
         garde = moins(garde, trous)
     garde = moins(garde, mo.get("retraits", []))
     reste = moins(garde, mo.get("sans_visage", []))         # M2 hors de la cam (scène pause, chaise vide) : on enlève
