@@ -134,6 +134,17 @@ jobs:
           ls out/*/*.mp4 2>/dev/null || exit 0
           gh release view "live-$lid" > /dev/null 2>&1 || gh release create "live-$lid" --title "Live $lid" --notes "TikTok du live $lid" --latest=false
           gh release upload "live-$lid" out/*/*.mp4 --clobber
+          # ménage : on enlève les vieilles versions qui ne sont plus sur le site
+          python - "$lid" <<'EOF'
+          import json, subprocess, sys
+          lid = sys.argv[1]
+          garde = {m.get("video") for m in json.load(open(f"data/lives/{lid}.json")).get("moments", [])}
+          rel = json.loads(subprocess.run(["gh", "api", f"repos/${{ github.repository }}/releases/tags/live-{lid}"], capture_output=True, text=True).stdout)
+          for a in rel.get("assets", []):
+              if a["name"] not in garde:
+                  subprocess.run(["gh", "api", "-X", "DELETE", f"repos/${{ github.repository }}/releases/assets/{a['id']}"])
+                  print("retiré", a["name"])
+          EOF
 
       - name: Enregistrer les données
         if: always() && steps.tri.outputs.go == '1'

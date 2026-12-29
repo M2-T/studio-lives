@@ -914,6 +914,16 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     vi = info_video(src)
     vw, vh, fps = vi["w"], vi["h"], (60 if vi["fps"] > 45 else 30)
     segs = segments(mo, mots)
+    if len(segs) > 1 and segs[0][0] > segs[1][0] and not isinstance(mo.get("accroche"), (list, tuple)):
+        cam = mo.get("cam") or r["cam"]                     # accroche seulement si on voit M2 dans la cam à ce moment-là
+        cx, cy = int(cam["x"] * vw), int(cam["y"] * vh)
+        cw, ch = min(int(cam["l"] * vw), vw - cx) // 2 * 2, min(int(cam["h"] * vh), vh - cy) // 2 * 2
+        vus = 0
+        for t in (segs[0][0] + .3, (segs[0][0] + segs[0][1]) / 2, segs[0][1] - .2):
+            im = image(src, t - off, f"{cw}:{ch}:{cx}:{cy}", 480)
+            vus += bool(im is not None and visages(im))
+        if vus < 2:
+            segs = segs[1:]
     if not segs:
         raise RuntimeError("Rien à garder dans ce moment.")
     D = sum(b - a for a, b in segs)
