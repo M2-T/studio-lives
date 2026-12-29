@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798556450.0618052,
+ "maj": 1798557957.7008677,
  "moments": [
   {
    "id": "e6768c1a",
@@ -66,7 +66,7 @@
    ],
    "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
    "duree": 27.99,
-   "rendu_le": 1798555912.6162558
+   "rendu_le": 1798557325.5008528
   },
   {
    "id": "be5b668a",
@@ -102,7 +102,7 @@
    "sans_visage": [],
    "video": "3-missile-lance-accrochez-les-crampons.mp4",
    "duree": 30.71,
-   "rendu_le": 1798556065.2460551
+   "rendu_le": 1798557484.539155
   },
   {
    "id": "8cb159c5",
@@ -143,7 +143,7 @@
    ],
    "video": "4-la-meilleure-equipe-de-l-histoire-ou-pas.mp4",
    "duree": 32.03,
-   "rendu_le": 1798556213.443344
+   "rendu_le": 1798557638.8758173
   },
   {
    "id": "4a0a336d",
@@ -184,7 +184,7 @@
    ],
    "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
    "duree": 27.42,
-   "rendu_le": 1798556341.6329727
+   "rendu_le": 1798557773.7932458
   },
   {
    "id": "802023c7",
@@ -217,7 +217,7 @@
    "sans_visage": [],
    "video": "6-dernier-en-vie-ultime-pret-je-vais-serre.mp4",
    "duree": 16.17,
-   "rendu_le": 1798556418.0244665
+   "rendu_le": 1798557854.8755586
   },
   {
    "id": "988d3fe8",
@@ -252,7 +252,36 @@
    ],
    "video": "7-deception-dans-valorant.mp4",
    "duree": 7.39,
-   "rendu_le": 1798556450.0603352
+   "rendu_le": 1798557889.1673353
+  },
+  {
+   "id": "0579512e",
+   "rang": 8,
+   "debut": 5279.88,
+   "fin": 5305.35,
+   "note_finale": 10.76,
+   "titre": "La chasse commence",
+   "legende": "La chasse commence 🏓",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Mais je vais péter les ponts les messages qu'elles sont de... J'ai le spike! Je vous trouverai. La chasse commence! Donnez-moi une cible.",
+   "visage": {
+    "x": 0.4729,
+    "y": 0.7425,
+    "l": 0.2042,
+    "h": 0.3657,
+    "vus": 7
+   },
+   "sans_visage": [],
+   "video": "8-la-chasse-commence.mp4",
+   "duree": 13.77,
+   "rendu_le": 1798557957.699746
   }
  ],
  "reserve": [
@@ -270,25 +299,6 @@
     "#valorant",
     "#valorantfr",
     "#rage",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": null
-  },
-  {
-   "id": "0579512e",
-   "debut": 5279.88,
-   "fin": 5305.35,
-   "pic": null,
-   "titre": "La chasse commence",
-   "texte": "Mais je vais péter les ponts les messages qu'elles sont de... J'ai le spike! Je vous trouverai. La chasse commence! Donnez-moi une cible.",
-   "note_finale": 10.76,
-   "legende": "La chasse commence 🏓",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
     "#twitch",
     "#pourtoi"
    ],
