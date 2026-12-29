@@ -54,7 +54,7 @@ REGLAGES = {
     "twitchdownloader": str(BASE / "outils" / "twitchdownloader" / "TwitchDownloaderCLI.exe"),
     "son_photo": str(BASE / "sons" / "appareil-photo.wav"),
     "sons_ouverture": str(ICI / "sons-ouverture"),          # sons au choix pour le début (appareil-photo, fah, ...)
-    "son_ouverture": "appareil-photo",
+    "son_ouverture": "rizz",
     "fin_duree": 3.0,
     "fin_mov": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.mov"),
     "fin_wav": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.wav"),
