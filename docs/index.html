@@ -218,7 +218,8 @@ async function charger() {
     LIVES = (await Promise.all((idx.lives || []).slice(0, 8).map(x => fetch(RAW + 'data/lives/' + x.id + '.json?t=' + Date.now()).then(r => r.ok ? r.json() : null)))).filter(Boolean);
   } catch { LIVES = []; }
   rendre();
-  try { runs = (await (await gh('/actions/runs?per_page=6')).json()).workflow_runs || []; } catch {}
+  document.querySelectorAll('video').forEach(v => v.addEventListener('error', () => { const d = document.createElement('div'); d.className = 'vide'; d.textContent = 'Montage en cours…'; v.replaceWith(d); }));
+  try { runs = ((await (await gh('/actions/runs?per_page=10')).json()).workflow_runs || []).filter(r => r.name === 'Studio Lives'); } catch {}
   etat();
 }
 charger(); setInterval(charger, 90000);
