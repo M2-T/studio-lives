@@ -1,0 +1,21 @@
+{
+ "live": {
+  "titres_claude": true
+ },
+ "moments": [
+  {
+   "id": "40bd0994",
+   "enlever": true
+  },
+  {
+   "id": "802023c7",
+   "titre": "Dernier en vie, ultime prêt, je vais serrer",
+   "legende": "Spike à terre, dernière chance 😤"
+  }
+ ],
+ "ajouts": [
+  {
+   "reserve": "802023c7"
+  }
+ ]
+}
