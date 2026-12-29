@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798542942.27305,
+ "maj": 1798546825.8239648,
  "moments": [
   {
    "id": "e6768c1a",
@@ -50,9 +50,10 @@
     "h": 0.3769,
     "vus": 3
    },
+   "ambiance": "tension",
    "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
    "duree": 14.67,
-   "rendu_le": 1798541679.7400746
+   "rendu_le": 1798546569.322361
   },
   {
    "id": "be5b668a",
@@ -81,9 +82,10 @@
     "h": 0.3414,
     "vus": 8
    },
+   "ambiance": "hype",
    "video": "3-missile-lance-accrochez-les-crampons.mp4",
    "duree": 8.37,
-   "rendu_le": 1798541779.744027
+   "rendu_le": 1798546618.1140752
   },
   {
    "id": "8cb159c5",
@@ -112,9 +114,10 @@
     "h": 0.3396,
     "vus": 6
    },
+   "ambiance": "drole",
    "video": "4-la-meilleure-equipe-de-l-histoire-ou-pas.mp4",
    "duree": 14.68,
-   "rendu_le": 1798541846.7597833
+   "rendu_le": 1798546691.6993227
   },
   {
    "id": "4a0a336d",
@@ -143,9 +146,10 @@
     "h": 0.3806,
     "vus": 4
    },
+   "ambiance": "tension",
    "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
    "duree": 16.67,
-   "rendu_le": 1798541915.5220976
+   "rendu_le": 1798546768.3920193
   },
   {
    "id": "802023c7",
@@ -172,9 +176,10 @@
     "h": 0.3769,
     "vus": 7
    },
+   "ambiance": "tension",
    "video": "6-dernier-en-vie-ultime-pret-je-vais-serre.mp4",
    "duree": 11.36,
-   "rendu_le": 1798542942.267766
+   "rendu_le": 1798546825.822967
   }
  ],
  "reserve": [
@@ -195,7 +200,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "0579512e",
@@ -213,7 +219,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "988d3fe8",
@@ -232,7 +239,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "2fe9a7b8",
@@ -251,7 +259,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "dca6184e",
@@ -270,7 +279,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "2aa93e80",
@@ -290,7 +300,8 @@
     "#rage",
     "#twitch"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "3bd14277",
@@ -309,7 +320,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "cb8516b6",
@@ -327,7 +339,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "45780bf8",
@@ -346,7 +359,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "8c6a0fee",
@@ -366,7 +380,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   },
   {
    "id": "6929c9ec",
@@ -385,7 +400,8 @@
     "#twitch",
     "#pourtoi"
    ],
-   "jeu_nom": "VALORANT"
+   "jeu_nom": "VALORANT",
+   "dialogue": null
   }
  ],
  "titres_claude": true
