@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798558615.3434842,
+ "maj": 1798560944.269709,
  "moments": [
   {
    "id": "86b3b812",
@@ -57,7 +57,7 @@
    "sans_visage": [],
    "video": "1-dernier-en-vie-spike-au-milieu-vision-re.mp4",
    "duree": 28.12,
-   "rendu_le": 1798557415.3957014
+   "rendu_le": 1798560125.0136058
   },
   {
    "id": "95fe7787",
@@ -98,7 +98,7 @@
    ],
    "video": "2-je-suis-en-5-12-j-appelle-un-marabout.mp4",
    "duree": 25.11,
-   "rendu_le": 1798557538.2102363
+   "rendu_le": 1798560220.2396708
   },
   {
    "id": "b3c65746",
@@ -140,7 +140,7 @@
    "sans_visage": [],
    "video": "3-un-chamber-niveau-1-dans-mon-equipe.mp4",
    "duree": 51.53,
-   "rendu_le": 1798557741.7941785
+   "rendu_le": 1798560379.9441864
   },
   {
    "id": "5696059e",
@@ -176,7 +176,7 @@
    "sans_visage": [],
    "video": "4-j-ai-annonce-au-chat-que-j-allais-sur-la.mp4",
    "duree": 36.63,
-   "rendu_le": 1798557895.4632862
+   "rendu_le": 1798560501.1066647
   },
   {
    "id": "3ef1ee03",
@@ -211,7 +211,7 @@
    "sans_visage": [],
    "video": "5-mes-coequipiers-ont-disparu.mp4",
    "duree": 32.97,
-   "rendu_le": 1798558068.6956723
+   "rendu_le": 1798560635.5689306
   },
   {
    "id": "hmalade1",
@@ -272,7 +272,7 @@
    ],
    "video": "6-je-suis-sorti-une-fois-voila-le-resultat.mp4",
    "duree": 33.45,
-   "rendu_le": 1798558277.0583096
+   "rendu_le": 1798560798.8569953
   },
   {
    "id": "64ecb347",
@@ -301,7 +301,38 @@
    "sans_visage": [],
    "video": "7-le-chat-me-harcele-en-pleine-game.mp4",
    "duree": 16.05,
-   "rendu_le": 1798558615.3425772
+   "rendu_le": 1798560854.320054
+  },
+  {
+   "id": "29f226f4",
+   "rang": 8,
+   "debut": 2941.26,
+   "fin": 2966.13,
+   "note_finale": 8.38,
+   "titre": "Ennemis et stand-up",
+   "legende": "T'es pas mal",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#tiktoklive",
+    "#valortant",
+    "#streaming",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Plus qu'un ennemi Hop là vite il a moi il a moi il a moi il a moi Il a moi il a moi Est-ce que j'étais dans le monde Il a moi il a moi il a moi C'était quelle heure ça les frire Je t'ai dit c'est faire c'est faire un ça. Donc Rossaire c'est comme un GPS sans connexion il ne trouve pas les ennemis. Oh la tête de ma mère tu lances pas dans le stand-up mais par contre t'as fait aucune faute dans ta phrase donc essaye de devenir écrivain",
+   "visage": {
+    "x": 0.4302,
+    "y": 0.472,
+    "l": 0.2,
+    "h": 0.3582,
+    "vus": 7
+   },
+   "sans_visage": [],
+   "video": "8-ennemis-et-stand-up.mp4",
+   "duree": 22.21,
+   "rendu_le": 1798560944.2686727
   }
  ],
  "reserve": [
@@ -422,27 +453,6 @@
     "#livevalort",
     "#respirationvalort",
     "#valortlive",
-    "#twitch"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": null
-  },
-  {
-   "id": "29f226f4",
-   "debut": 2941.26,
-   "fin": 2966.13,
-   "pic": null,
-   "titre": "Ennemis et stand-up",
-   "texte": "Plus qu'un ennemi Hop là vite il a moi il a moi il a moi il a moi Il a moi il a moi Est-ce que j'étais dans le monde Il a moi il a moi il a moi C'était quelle heure ça les frire Je t'ai dit c'est faire c'est faire un ça. Donc Rossaire c'est comme un GPS sans connexion il ne trouve pas les ennemis. Oh la tête de ma mère tu lances pas dans le stand-up mais par contre t'as fait aucune faute dans ta phrase donc essaye de devenir écrivain",
-   "note_finale": 8.38,
-   "legende": "T'es pas mal",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#tiktoklive",
-    "#valortant",
-    "#streaming",
     "#twitch"
    ],
    "jeu_nom": "VALORANT",
