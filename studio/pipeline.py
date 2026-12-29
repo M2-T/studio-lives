@@ -37,7 +37,7 @@ DATA = RACINE / "data" / "lives"
 DATA.mkdir(parents=True, exist_ok=True)
 CHAMPS = ("id", "rang", "debut", "fin", "pic", "note_finale", "titre", "legende", "hashtags", "jeu_nom", "texte", "retraits", "marqueurs",
           "corrections", "silences", "musique", "carte_fin", "ouverture", "sous_titres", "cam_zoom", "jeu_zoom", "jeu_x", "cam_part",
-          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier", "sans_visage", "son_ouverture", "morceaux", "titre_x", "sous_y")
+          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier", "sans_visage", "son_ouverture", "morceaux", "titre_x", "sous_y", "sous_police", "sous_taille", "sous_maj", "sous_penche")
 
 
 def publier(lid):

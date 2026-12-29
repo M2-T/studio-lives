@@ -128,6 +128,9 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padd
   <label>Hashtags<input id="ed-h"></label>
   <label>Musique<select id="ed-m"><option value="">Au choix du studio</option><option value="drole">Drôle</option><option value="hype">Hype</option><option value="chill">Chill</option><option value="tension">Tension</option><option value="aucune">Sans musique</option></select></label>
   <label>Son du début<select id="ed-s"><option value="">Rizz (par défaut)</option><option value="appareil-photo">Appareil photo</option><option value="fah">FAH</option><option value="aller-ftg">Aller…</option><option value="love-me">Love me</option></select></label>
+  <label>Police des sous-titres<select id="ed-sp"><option value="inter-black">Carrée très grasse (par défaut)</option><option value="inter-extrabold">Carrée grasse</option><option value="inter-bold">Carrée normale</option><option value="arial">Arial gras</option><option value="cartoon">Cartoon (l'ancienne)</option></select></label>
+  <label>Taille des sous-titres : <b id="ed-sz-v">80</b><input id="ed-sz" type="range" min="50" max="130" step="2" value="80"></label>
+  <label>Sous-titres<select id="ed-sm"><option value="maj">EN MAJUSCULES</option><option value="min">En minuscules</option></select></label>
   <label>Ouverture sur le meilleur moment<select id="ed-a"><option value="oui">Oui (2 s du pic en premier)</option><option value="non">Non</option></select></label>
  </div>
 </section>
@@ -239,7 +242,7 @@ async function ouvrirEditeur(lv, m) {
   E.tx = m.titre_x ?? .5; E.ty = m.titre_y ?? .5; E.sy = m.sous_y ?? .64; E.bouge = false;
   for (const [c, n] of [['ti', 'Titre'], ['st', 'Sous-titres']]) { const p = document.createElement('div'); p.className = 'poignee ' + c; p.textContent = n; $('ed-tt').appendChild(p); poignee(p, c); }
   $('ed-t').value = m.titre || ''; $('ed-l').value = m.legende || ''; $('ed-h').value = (m.hashtags || []).join(' ');
-  $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || '';
+  $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || ''; $('ed-sp').value = m.sous_police || 'inter-black'; $('ed-sz').value = m.sous_taille || 80; $('ed-sz-v').textContent = $('ed-sz').value; $('ed-sm').value = m.sous_maj === false ? 'min' : 'maj';
   $('ed').hidden = false; document.body.style.overflow = 'hidden';
   if (!MOTS[lv.id]) { $('ed-mots').textContent = 'Chargement du texte…'; try { MOTS[lv.id] = (await (await fetch(RAW + 'data/lives/' + lv.id + '-mots.json')).json()).mots || []; } catch { MOTS[lv.id] = []; } }
   dessinerMots();
@@ -277,6 +280,7 @@ function poignee(p, c) {
     const fin = () => { p.removeEventListener('pointermove', mv); p.removeEventListener('pointerup', fin); };
     p.addEventListener('pointermove', mv); p.addEventListener('pointerup', fin); });
 }
+$('ed-sz').addEventListener('input', () => { $('ed-sz-v').textContent = $('ed-sz').value; });
 const fermer = () => { $('ed').hidden = true; document.body.style.overflow = ''; $('ed-tw').innerHTML = ''; $('ed-tt').innerHTML = ''; };
 $('ed-fermer').addEventListener('click', fermer);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ed').hidden) fermer(); });
@@ -289,7 +293,7 @@ async function envoyerEd(ch, quoi) {
 $('ed-ok').addEventListener('click', () => { const amb = $('ed-m').value;
   envoyerEd({id: E.m.id, titre: $('ed-t').value.trim(), legende: $('ed-l').value.trim(), hashtags: $('ed-h').value.split(/\s+/).filter(Boolean).map(h => '#' + h.replace(/^#+/, '')),
     debut: +E.debut.toFixed(2), fin: +E.fin.toFixed(2), retraits: E.retraits.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]),
-    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null, ...(E.bouge ? {titre_x: +E.tx.toFixed(3), titre_y: +E.ty.toFixed(3), sous_y: +E.sy.toFixed(3)} : {})}, E.m.id); });
+    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null, sous_police: $('ed-sp').value, sous_taille: +$('ed-sz').value, sous_maj: $('ed-sm').value === 'maj', ...(E.bouge ? {titre_x: +E.tx.toFixed(3), titre_y: +E.ty.toFixed(3), sous_y: +E.sy.toFixed(3)} : {})}, E.m.id); });
 $('ed-enlever').addEventListener('click', () => envoyerEd({id: E.m.id, enlever: true}, 'aucun'));
 
 $('f-lien').addEventListener('submit', async e => { e.preventDefault(); const u = $('lien').value.trim();

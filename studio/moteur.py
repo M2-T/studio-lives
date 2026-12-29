@@ -859,7 +859,7 @@ def ass_temps(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def groupes_sous_titres(mots, segs, corrections=None):
+def groupes_sous_titres(mots, segs, corrections=None, maj=True):
     """Mots -> groupes de 1-2 mots, en temps du TikTok. corrections : {"temps": "nouveau texte"}."""
     corr = {round(float(k), 2): v for k, v in (corrections or {}).items()}
 
@@ -891,12 +891,16 @@ def groupes_sous_titres(mots, segs, corrections=None):
         b = gr[k + 1][0][0] if k + 1 < len(gr) else g[-1][1] + .4
         b = min(b, g[-1][1] + .45, total)
         if b > a:
-            t = " ".join(x[2] for x in g).upper()
+            t = " ".join(x[2] for x in g)
+            t = t.upper() if maj else t
             t = re.sub(r"\s+([?!])", "\u00a0\\1", t)
             res.append({"d": round(a, 3), "f": round(b, 3), "t": t})
     return res
 
 
+POLICES_SOUS = {  # clé -> (nom pour les sous-titres, gras)
+    "inter-black": ("Inter Black", 0), "inter-extrabold": ("Inter ExtraBold", 0), "inter-bold": ("Inter", 1),
+    "arial": ("Liberation Sans", 1), "cartoon": ("Luckiest Guy", 0)}
 EMOJI_POLICES = ("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", "C:/Windows/Fonts/seguiemj.ttf")
 
 
@@ -1104,10 +1108,15 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     # 2) sous-titres + bulle
     ouv = .7 if mo.get("ouverture", r["ouverture"]) else 0
     pol = Path(r["police"])
+    sp_cle = mo.get("sous_police", r.get("sous_police", "inter-black"))
+    sp_nom, sp_gras = POLICES_SOUS.get(sp_cle, POLICES_SOUS["inter-black"])
+    sp_taille = int(min(150, max(40, float(mo.get("sous_taille", r.get("sous_taille", 80))))))
+    sp_maj = mo.get("sous_maj", r.get("sous_maj", True))
+    sp_penche = mo.get("sous_penche", r.get("sous_penche", sp_cle == "cartoon"))
     ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "", "[V4+ Styles]",
            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
            "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-           "Style: Sub,Luckiest Guy,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,1,0,1,8,4,5,60,60,0,1",
+           f"Style: Sub,{sp_nom},{sp_taille},&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,{sp_gras},0,0,0,100,100,1,0,1,{max(4, round(sp_taille * .075))},{3 if sp_cle != 'cartoon' else 4},5,60,60,0,1",
            "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     titre_tout = mo.get("titre_tout", r["titre_tout"])
     ty = float(mo.get("titre_y", r["titre_y"]))
@@ -1115,11 +1124,11 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     if mo.get("sous_y") is not None:                        # placé à la main dans la retouche
         suby = int(H * min(.95, max(.05, float(mo["sous_y"]))))
     if mo.get("sous_titres", r["sous_titres"]):
-        for k, g in enumerate(groupes_sous_titres(mots, segs, mo.get("corrections"))):
+        for k, g in enumerate(groupes_sous_titres(mots, segs, mo.get("corrections"), sp_maj)):
             a = max(g["d"], ouv + .05)
             if g["f"] <= a:
                 continue
-            rot = 3 if k % 2 == 0 else -2
+            rot = (3 if k % 2 == 0 else -2) if sp_penche else 0
             ass.append(f"Dialogue: 1,{ass_temps(a)},{ass_temps(g['f'])},Sub,,0,0,0,,"
                        f"{{\\pos({W // 2},{suby})\\frz{rot}\\fscx116\\fscy116\\t(0,80,\\fscx100\\fscy100)}}{g['t']}")
     (tmp / "s.ass").write_text("\n".join(ass) + "\n", encoding="utf-8")
