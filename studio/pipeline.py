@@ -166,6 +166,9 @@ def refaire(lid, quoi):
     dem = M.lire_json(RACINE / "data" / "demandes" / f"{lid}.json", {}) or {}
     lv.update({k: v for k, v in (dem.get("live") or {}).items() if k in ("titres_claude", "titre")})
     for a in dem.get("ajouts", []):
+        mo = None
+        if a.get("id") and any(x["id"] == a["id"] for x in lv["moments"]):
+            continue                                         # déjà ajouté à un passage précédent
         if a.get("reserve"):
             mo = next((x for x in lv["reserve"] if x["id"] == a["reserve"]), None)
             if mo:
