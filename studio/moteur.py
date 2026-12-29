@@ -42,7 +42,7 @@ REGLAGES = {
     "silences": True, "musique": True, "musique_db": -21, "carte_fin": True, "ouverture": True, "sous_titres": True,
     "accroche": True,                                       # le TikTok s'ouvre sur 2 s du pic, puis reprend depuis le début
     "titre_tout": False,                                     # titre affiché pendant tout le TikTok
-    "titre_y": 0.42,                                        # centre de la bulle (fraction de la hauteur)
+    "titre_y": 0.50,                                        # centre de la bulle (fraction de la hauteur)
     "auto": True,                                           # dès qu'un live Twitch est fini : analyse + export tout seuls
     "auto_jours": 4,
     "personne": "je",                                       # "je" (son compte) ou "il" (compte de clips : « M2 ... »)
@@ -896,32 +896,72 @@ def groupes_sous_titres(mots, segs, corrections=None):
     return res
 
 
+EMOJI_POLICES = ("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", "C:/Windows/Fonts/seguiemj.ttf")
+
+
+def _est_emoji(c):
+    o = ord(c)
+    return o >= 0x1F000 or 0x2600 <= o <= 0x27BF or 0x2B00 <= o <= 0x2BFF
+
+
 def bulle(texte, sortie, police):
-    """Titre dans une bulle blanche arrondie, contour noir, pointe vers le bas (validé par M2 sur les Shorts Meteor)."""
+    """Titre façon texte natif de TikTok (modèle envoyé par M2 le 29/12) : noir sur bandes blanches arrondies,
+    une bande par ligne, minuscules, emoji en couleur."""
     from PIL import Image, ImageDraw, ImageFont
     import textwrap
-    font = ImageFont.truetype(police, 74)
-    lignes = texte.split("|") if "|" in texte else textwrap.wrap(texte.upper(), 20) or [""]
+    pt = Path(police).with_name("Inter-SemiBold.otf")
+    T = 60
+    font = ImageFont.truetype(str(pt if pt.exists() else police), T)
+    emo = next((f for f in EMOJI_POLICES if Path(f).exists()), None)
+    efont = None
+    if emo:
+        try:
+            efont = ImageFont.truetype(emo, 109)
+        except Exception:  # noqa
+            efont = None
+    texte = texte.replace("\ufe0f", "")
+    if not efont:
+        texte = "".join(c for c in texte if not _est_emoji(c)).strip()
+    lignes = texte.split("|") if "|" in texte else textwrap.wrap(texte, 25) or [""]
     d0 = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    bb = [d0.textbbox((0, 0), l, font=font) for l in lignes]
-    tw = max(b[2] - b[0] for b in bb)
-    lh = 86
-    bw, bh = min(tw + 90, 1010), lh * len(lignes) + 56
-    hh = bh + 90
+
+    def morceaux(l):
+        r, cur = [], ""
+        for c in l:
+            if _est_emoji(c):
+                if cur: r.append(("t", cur)); cur = ""
+                r.append(("e", c))
+            else:
+                cur += c
+        if cur: r.append(("t", cur))
+        return r
+
+    def larg(l):
+        return sum(d0.textlength(x, font=font) if k == "t" else T * 1.08 for k, x in morceaux(l))
+    lh, padx, ray = 86, 30, 24
+    ws = [larg(l) for l in lignes]
+    hh = lh * len(lignes) + 40
     img = Image.new("RGBA", (W, hh), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    x0, y0 = (W - bw) // 2, 20
-    d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=38, fill="white", outline="black", width=8)
-    cx, ty = W // 2, y0 + bh
-    d.polygon([(cx - 34, ty - 6), (cx + 34, ty - 6), (cx + 8, ty + 34)], fill="white")
-    d.line([(cx - 34, ty - 1), (cx + 8, ty + 34), (cx + 34, ty - 1)], fill="black", width=8, joint="curve")
-    y = y0 + 32
-    for l, b in zip(lignes, bb):
-        d.text(((W - (b[2] - b[0])) // 2 - b[0], y - b[1] + 2), l, font=font, fill="black")
-        y += lh
-    img = img.rotate(2.0, resample=Image.BICUBIC, center=(W // 2, hh // 2))
+    for i, w in enumerate(ws):
+        d.rounded_rectangle([W / 2 - w / 2 - padx, 20 + i * lh - (2 if i else 0), W / 2 + w / 2 + padx, 20 + (i + 1) * lh], radius=ray, fill="white")
+    asc = font.getbbox("Hg")
+    for i, (l, w) in enumerate(zip(lignes, ws)):
+        x, y = W / 2 - w / 2, 20 + i * lh + (lh - (asc[3] - asc[1])) / 2 - asc[1]
+        for k, t in morceaux(l):
+            if k == "t":
+                d.text((x, y), t, font=font, fill="black")
+                x += d0.textlength(t, font=font)
+            else:
+                g = Image.new("RGBA", (136, 128), (0, 0, 0, 0))
+                ImageDraw.Draw(g).text((0, 0), t, font=efont, embedded_color=True)
+                bb = g.getbbox()
+                if bb:
+                    g = g.crop(bb).resize((T, T), Image.LANCZOS)
+                    img.alpha_composite(g, (int(x + T * .04), int(20 + i * lh + (lh - T) / 2)))
+                x += T * 1.08
     img.save(sortie)
-    return hh
+    return hh + 50
 
 
 def encodeur():

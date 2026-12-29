@@ -1,0 +1,44 @@
+{
+ "live": {
+  "titres_claude": true
+ },
+ "moments": [
+  {
+   "id": "86b3b812",
+   "titre": "Dernier en vie, spike au milieu, vision réduite 😰",
+   "titre_tout": false,
+   "titre_y": 0.5
+  },
+  {
+   "id": "95fe7787",
+   "titre": "Je suis en 5-12, j'appelle un marabout 😭",
+   "titre_tout": false,
+   "titre_y": 0.5
+  },
+  {
+   "id": "b3c65746",
+   "titre": "Un Chamber niveau 1 dans mon équipe… 💀",
+   "titre_tout": false,
+   "titre_y": 0.5
+  },
+  {
+   "id": "5696059e",
+   "titre": "J'ai annoncé au chat que j'allais sur la Lune 🌙",
+   "titre_tout": false,
+   "titre_y": 0.5
+  },
+  {
+   "id": "3ef1ee03",
+   "titre": "Mes coéquipiers ont disparu 😭",
+   "titre_tout": false,
+   "titre_y": 0.5
+  },
+  {
+   "id": "hmalade1",
+   "titre": "Je suis sorti UNE fois, voilà le résultat 🤒",
+   "titre_tout": false,
+   "titre_y": 0.5
+  }
+ ],
+ "ajouts": []
+}
