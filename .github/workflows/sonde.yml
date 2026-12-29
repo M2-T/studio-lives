@@ -1,0 +1,13 @@
+name: sonde-twitch
+on: [push, workflow_dispatch]
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q yt-dlp && nproc && free -g
+      - run: yt-dlp --flat-playlist -J --playlist-end 3 "https://www.twitch.tv/m2zoo/videos?filter=archives&sort=time" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(e['id'],e.get('title'),e.get('duration')) for e in d['entries']]"
+      - run: yt-dlp -F https://www.twitch.tv/videos/2966028722 | tail -8
+      - run: yt-dlp -f worst --download-sections "*600-620" -o s.mp4 https://www.twitch.tv/videos/2966028722 && ls -la s.mp4
+      - run: |
+          curl -sL -o td.zip $(curl -s https://api.github.com/repos/lay295/TwitchDownloader/releases/latest | python3 -c "import json,sys;print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if 'CLI' in a['name'] and 'Linux-x64' in a['name']][0])")
+          unzip -o td.zip && chmod +x TwitchDownloaderCLI && ./TwitchDownloaderCLI chatdownload --id 2966028722 -o chat.json --compression None -b 0 -e 300 && ls -la chat.json
