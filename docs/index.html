@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Lives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120c1c;--bg2:#1c1429;--bg3:#271d38;--ink:#f4eefc;--mute:#a99bbf;--vio:#9b6bff;--rose:#ff5fa2;--ok:#4be3a0;--line:#33284a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--bg3);font-weight:600}
+button:hover{background:#33264a}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--vio),var(--rose));color:#fff}
+.pri:hover{filter:brightness(1.1);background:linear-gradient(135deg,var(--vio),var(--rose))}
+input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:70px}
+header{background:radial-gradient(120% 140% at 0% 0%,#3b1f63 0%,var(--bg) 60%);padding:28px 20px 24px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Luckiest Guy",Inter,sans-serif;margin:0;letter-spacing:.5px}
+h1 span{color:var(--rose)}
+.sous{color:var(--mute);margin:6px 0 18px}
+.barre{display:flex;flex-wrap:wrap;gap:10px}
+.barre input{flex:1 1 280px}
+.etat{margin-top:12px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px}
+.pil{background:var(--bg3);border-radius:99px;padding:4px 12px;font-size:13px}
+.pil.go{background:#2c1d45;color:#d9c6ff}
+main{padding:8px 20px 60px}
+.live{margin-top:34px}
+.live h2{font-size:clamp(22px,3vw,30px);margin:0;line-height:1.15}
+.live .t{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.rang{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.tk{flex:0 0 290px;scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.vid{position:relative;aspect-ratio:9/16;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .vide{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px;font-size:14px}
+.num{position:absolute;top:10px;left:10px;background:#000a;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.corps{padding:14px;display:flex;flex-direction:column;gap:10px}
+.titre{font-weight:700;font-size:17px;line-height:1.25}
+.leg{font-size:14px;color:#ddd2ee;white-space:pre-wrap}
+.tags{font-size:13px;color:#c9a8ff}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{flex:1 1 auto;font-size:14px;padding:0 12px}
+.retouche{display:none;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.tk.ouvert .retouche{display:flex}
+label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.bornes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.bornes div{background:var(--bg);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--mute)}
+.bornes b{display:block;color:var(--ink);font-size:15px}
+.bornes .pm{display:flex;gap:6px;margin-top:6px}
+.bornes .pm button{flex:1;min-height:36px;padding:0;font-size:13px}
+.reserve{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.reserve button{font-weight:500;font-size:14px;background:transparent;border:1px dashed var(--line);text-align:left;max-width:100%}
+.vide-page{margin:60px auto;max-width:520px;text-align:center;color:var(--mute)}
+.vide-page b{display:block;color:var(--ink);font-size:20px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b1f40;border:1px solid var(--vio);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.fait{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:12px;background:var(--bg3);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;flex:1 1 auto}
+.btn:hover{background:#33264a}
+.lien{min-height:28px;padding:4px 12px;font-weight:500}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.boite{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:480px;display:flex;flex-direction:column;gap:12px}
+.boite h3{margin:0;font-size:20px}.boite p,.boite ol{margin:0;color:#ddd2ee;font-size:15px}.boite a{color:#d9b8ff}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Studio <span>Lives</span></h1>
+  <p class="sous">Tes lives deviennent des TikTok tout seuls. Tu copies, tu télécharges, tu postes.</p>
+  <form class="barre" id="f-lien">
+   <input id="lien" type="url" placeholder="Colle le lien d'un live Twitch, d'un clip ou d'une vidéo" autocomplete="off">
+   <button class="pri" type="submit">Monter</button>
+   <button type="button" id="b-clip">Déposer un clip</button>
+   <input type="file" id="clip" accept="video/*" hidden>
+  </form>
+  <div class="etat" id="etat"></div>
+ </div>
+</header>
+<main class="wrap" id="lives"><p class="vide-page">Chargement…</p></main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="cle" hidden><form id="f-cle" class="boite">
+ <h3>Connecter ton GitHub (une seule fois)</h3>
+ <p>Pour envoyer des liens, des clips et des retouches, le site a besoin d'une clé GitHub qui ne marche que pour studio-lives.</p>
+ <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Studio%20Lives&amp;description=Site%20Studio%20Lives&amp;target_name=M2-T&amp;expires_in=none&amp;contents=write&amp;actions=write" target="_blank" rel="noopener">Ouvre cette page GitHub</a>, choisis « Only select repositories » puis studio-lives, et clique sur « Generate token ».</li><li>Copie la clé et colle-la ici. Elle reste dans ton Chrome.</li></ol>
+ <input id="k" type="password" placeholder="github_pat_…" autocomplete="off">
+ <div class="acts"><button class="pri" type="submit">Connecter</button><button type="button" data-a="fermer">Plus tard</button></div>
+</form></div>
+<script>
+{
+const REPO = 'M2-T/studio-lives', API = 'https://api.github.com/repos/' + REPO, RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = t => { t = Math.max(0, Math.round(t || 0)); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), s = t%60; return (h ? h + 'h' + String(m).padStart(2,'0') : m) + ':' + String(s).padStart(2,'0'); };
+const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const quand = ts => { if (!ts) return 'Live'; const d = new Date(ts * 1000); return 'Live du ' + JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; };
+let LIVES = [], runs = [], brouillons = {};
+const cle = () => { try { return localStorage.getItem('studio-cle') || ''; } catch { return ''; } };
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => e.classList.remove('on'), 3000); };
+const gh = (chemin, o = {}) => fetch(API + chemin, {...o, headers: {Accept: 'application/vnd.github+json', ...(cle() ? {Authorization: 'Bearer ' + cle()} : {}), ...(o.headers || {})}});
+
+function carte(lv, m) {
+  const k = lv.id + '/' + m.id, b = brouillons[k] || (brouillons[k] = {debut: m.debut, fin: m.fin});
+  const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
+  const tags = (m.hashtags || []).join(' ');
+  return `<article class="tk" data-k="${esc(k)}">
+   <div class="vid">${src ? `<video src="${esc(src)}" controls playsinline preload="metadata"></video>` : `<div class="vide">Montage en cours…</div>`}<span class="num">#${esc(m.rang)}</span></div>
+   <div class="corps">
+    <div class="titre">${esc(m.titre)}</div>
+    <div class="leg">${esc(m.legende || '')}</div>
+    <div class="tags">${esc(tags)}</div>
+    <div class="acts">
+     <button data-a="copier">Copier légende</button>
+     ${src ? `<a class="btn" href="${esc(src)}">Télécharger</a>` : ''}
+     <button data-a="ouvrir">Retoucher</button>
+    </div>
+    <div class="retouche">
+     <label>Titre au milieu<input data-c="titre" value="${esc(m.titre)}"></label>
+     <label>Légende TikTok<textarea data-c="legende">${esc(m.legende || '')}</textarea></label>
+     <label>Hashtags<input data-c="hashtags" value="${esc(tags)}"></label>
+     <div class="bornes">
+      <div>Début<b data-v="debut">${mmss(b.debut)}</b><span class="pm"><button data-a="d-2">−2 s</button><button data-a="d+2">+2 s</button></span></div>
+      <div>Fin<b data-v="fin">${mmss(b.fin)}</b><span class="pm"><button data-a="f-2">−2 s</button><button data-a="f+2">+2 s</button></span></div>
+     </div>
+     <div class="acts"><button class="pri" data-a="refaire">Refaire ce TikTok</button><button data-a="enlever">Enlever</button></div>
+    </div>
+   </div></article>`;
+}
+
+function rendre() {
+  const L = [...LIVES].sort((a, b) => (b.date || 0) - (a.date || 0));
+  if (!L.length) { $('lives').innerHTML = '<div class="vide-page"><b>Pas encore de TikTok</b>Dès que ton prochain live est fini, ses meilleurs moments arrivent ici, déjà montés.</div>'; return; }
+  $('lives').innerHTML = L.map(lv => `<section class="live">
+    <h2>${esc(quand(lv.date))}</h2>
+    <p class="t">${esc(lv.titre || '')}${lv.duree ? ' · ' + mmss(lv.duree) : ''}</p>
+    <div class="rang">${(lv.moments || []).slice().sort((a, b) => a.rang - b.rang).map(m => carte(lv, m)).join('')}</div>
+    ${(lv.reserve || []).length ? `<p class="t" style="margin-top:6px">Autres bons moments, un clic pour en faire un TikTok :</p><div class="reserve">${lv.reserve.slice(0, 8).map(r => `<button data-live="${esc(lv.id)}" data-res="${esc(r.id)}">+ ${esc(mmss(r.debut))} · ${esc(r.titre || 'moment')}</button>`).join('')}</div>` : ''}
+  </section>`).join('');
+}
+
+function etat() {
+  const actifs = runs.filter(r => r.status !== 'completed').slice(0, 3);
+  const dernier = runs.find(r => r.status === 'completed');
+  $('etat').innerHTML = actifs.map(r => `<span class="pil go">En montage depuis ${esc(Math.max(1, Math.round((Date.now() - new Date(r.run_started_at)) / 60000)))} min</span>`).join('') +
+    (dernier && !actifs.length ? `<span class="pil">Dernière vérif ${esc(new Date(dernier.updated_at).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'}))}${dernier.conclusion === 'failure' ? ' (souci, je regarde)' : ''}</span>` : '') +
+    (cle() ? '<button class="pil lien" data-a="cle">Clé GitHub OK</button>' : '<button class="pil go lien" data-a="cle">Connecter GitHub pour retoucher</button>');
+}
+
+async function lancer(inputs) {
+  const r = await gh('/actions/workflows/studio.yml/dispatches', {method: 'POST', body: JSON.stringify({ref: 'main', inputs})});
+  if (r.status === 204) { toast('C\'est parti, le TikTok arrive ici tout seul'); setTimeout(charger, 6000); return true; }
+  toast(r.status === 401 || r.status === 403 || r.status === 404 ? 'Connecte ton GitHub d\'abord (bouton en haut)' : 'Pas parti, réessaie'); return false;
+}
+const b64 = buf => { let s = '', u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
+async function ecrire(chemin, contenu, message) {
+  let sha; const g = await gh('/contents/' + chemin + '?ref=main'); if (g.ok) sha = (await g.json()).sha;
+  const r = await gh('/contents/' + chemin, {method: 'PUT', body: JSON.stringify({message, content: contenu, branch: 'main', ...(sha ? {sha} : {})})});
+  return r.ok;
+}
+async function demande(lid, f) {
+  let d = {moments: [], ajouts: []}; const g = await fetch(RAW + 'data/demandes/' + lid + '.json?t=' + Date.now()); if (g.ok) d = await g.json();
+  f(d);
+  return ecrire('data/demandes/' + lid + '.json', b64(new TextEncoder().encode(JSON.stringify(d, null, 1))), 'Retouche depuis le site');
+}
+const besoinCle = () => { if (cle()) return false; ouvrirCle(); return true; };
+function ouvrirCle() { $('cle').hidden = false; $('k').value = ''; $('k').focus(); }
+
+document.addEventListener('click', async e => {
+  const res = e.target.closest('[data-res]');
+  if (res) { if (besoinCle()) return; const lid = res.dataset.live; res.disabled = true;
+    if (await demande(lid, d => d.ajouts.push({reserve: res.dataset.res})) && await lancer({action: 'refaire', live: lid, moments: 'tout'})) return; res.disabled = false; return; }
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'cle') { ouvrirCle(); return; }
+  if (a === 'fermer') { $('cle').hidden = true; return; }
+  const tk = b.closest('.tk'); if (!tk) return;
+  const [lid, mid] = tk.dataset.k.split('/');
+  const lv = LIVES.find(x => x.id === lid), m = lv.moments.find(x => x.id === mid), br = brouillons[tk.dataset.k];
+  if (a === 'copier') { try { await navigator.clipboard.writeText([m.legende, (m.hashtags || []).join(' ')].filter(Boolean).join('\n\n')); toast('Légende et hashtags copiés'); } catch { toast('Copie refusée'); } }
+  else if (a === 'ouvrir') tk.classList.toggle('ouvert');
+  else if (/^[df][+-]2$/.test(a)) { const c = a[0] === 'd' ? 'debut' : 'fin'; br[c] = Math.max(0, br[c] + (a[1] === '+' ? 2 : -2)); tk.querySelector(`[data-v="${c}"]`).textContent = mmss(br[c]); }
+  else if (a === 'refaire' || a === 'enlever') {
+    if (besoinCle()) return;
+    const v = c => tk.querySelector(`[data-c="${c}"]`).value.trim();
+    const ch = a === 'enlever' ? {id: mid, enlever: true} : {id: mid, titre: v('titre'), legende: v('legende'), hashtags: v('hashtags').split(/\s+/).filter(Boolean).map(h => '#' + h.replace(/^#+/, '')), debut: br.debut, fin: br.fin};
+    b.disabled = true; b.textContent = 'Envoi…';
+    const ok = await demande(lid, d => { d.moments = d.moments.filter(x => x.id !== mid); d.moments.push(ch); }) && await lancer({action: 'refaire', live: lid, moments: a === 'enlever' ? 'aucun' : mid});
+    b.disabled = false; b.textContent = a === 'enlever' ? 'Enlever' : 'Refaire ce TikTok'; if (ok) tk.classList.remove('ouvert');
+  }
+});
+
+$('f-lien').addEventListener('submit', async e => { e.preventDefault(); const u = $('lien').value.trim();
+  if (!/^https:\/\//.test(u)) { toast('Colle un lien qui commence par https://'); return; }
+  if (besoinCle()) return;
+  if (await lancer({action: 'lien', lien: u})) $('lien').value = ''; });
+$('b-clip').addEventListener('click', () => { if (!besoinCle()) $('clip').click(); });
+$('clip').addEventListener('change', async () => { const f = $('clip').files[0]; if (!f) return; $('clip').value = '';
+  if (f.size > 70 * 1024 * 1024) { toast('Clip trop lourd (70 Mo max) : colle plutôt son lien'); return; }
+  toast('Envoi du clip…');
+  const nom = 'depot/' + Date.now() + '-' + f.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+  if (await ecrire(nom, b64(await f.arrayBuffer()), 'Clip déposé depuis le site')) await lancer({action: 'lien', lien: nom}); else toast("Le clip n'est pas passé"); });
+$('f-cle').addEventListener('submit', async e => { e.preventDefault(); const k = $('k').value.trim(); if (!k) return;
+  const r = await fetch(API, {headers: {Authorization: 'Bearer ' + k}}); const j = r.ok ? await r.json() : {};
+  if (!r.ok || !j.permissions?.push) { toast('Cette clé ne marche pas pour studio-lives'); return; }
+  try { localStorage.setItem('studio-cle', k); } catch {}
+  $('cle').hidden = true; toast('GitHub connecté'); etat(); });
+
+async function charger() {
+  try {
+    const idx = await (await fetch(RAW + 'data/index.json?t=' + Date.now())).json();
+    LIVES = (await Promise.all((idx.lives || []).slice(0, 8).map(x => fetch(RAW + 'data/lives/' + x.id + '.json?t=' + Date.now()).then(r => r.ok ? r.json() : null)))).filter(Boolean);
+  } catch { LIVES = []; }
+  rendre();
+  try { runs = (await (await gh('/actions/runs?per_page=6')).json()).workflow_runs || []; } catch {}
+  etat();
+}
+charger(); setInterval(charger, 90000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+yt-dlp
+sherpa-onnx
+mediapipe
+opencv-python-headless
+numpy
+pillow
+psutil

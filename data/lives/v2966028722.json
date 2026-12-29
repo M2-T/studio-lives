@@ -1,0 +1,394 @@
+{
+ "id": "v2966028722",
+ "vod": "2966028722",
+ "type": "twitch",
+ "titre": "- 300 RR clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/videos/2966028722",
+ "date": 1798506636.0689726,
+ "duree": 8265.0,
+ "chapitres": [
+  {
+   "debut": 0,
+   "fin": 8265,
+   "jeu": "VALORANT"
+  }
+ ],
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3203,
+  "h": 0.3194
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798508079.04941,
+ "moments": [
+  {
+   "id": "86b3b812",
+   "rang": 1,
+   "debut": 481.4,
+   "fin": 511.35,
+   "pic": 497,
+   "note_finale": 12.78,
+   "titre": "Erreur de configuration, mais c'est drôle!",
+   "legende": "Oh oh",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#streaming",
+    "#valortant",
+    "#rage",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Oh non c'est du full mythe là Spike à terre au milieu. Dernier joueur vision réduite. Arrête frère. T'es malade, j'ai jamais de la vie tu vas manger frère Eh des choses plus important in the stream Les gars j'ai pas réussi à mettre la cour d'ami j'ai oublié de la mettre voilà je vous dis",
+   "visage": {
+    "x": 0.3854,
+    "y": 0.5756,
+    "l": 0.2167,
+    "h": 0.3881,
+    "vus": 8
+   }
+  },
+  {
+   "id": "95fe7787",
+   "rang": 2,
+   "debut": 1246.72,
+   "fin": 1265.27,
+   "pic": 1257,
+   "note_finale": 12.64,
+   "titre": "Jouer en 5-12, c'est pas si simple...",
+   "legende": "Oh snap, c'est pas tous les jours on appelle un marabout dans VALORANT",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#valortant",
+    "#joueursfrançais",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Puis devant moi! Les gars je fais comment dans ce jeu, je vous jure, en fait faut faire un pact avec qui? Faut que j'appelle qui? Je crois que je vais appeler un marabout blague, je suis en 5-12. 1910 168 On peut le dire les gars on peut le dire au A Il y a un écart de niveau les gars Coucou mon lapin tu penses",
+   "visage": {
+    "x": 0.4224,
+    "y": 0.5168,
+    "l": 0.2031,
+    "h": 0.3638,
+    "vus": 8
+   }
+  },
+  {
+   "id": "b3c65746",
+   "rang": 3,
+   "debut": 1826.12,
+   "fin": 1844.67,
+   "pic": 1836,
+   "note_finale": 11.44,
+   "titre": "Chambre niveau 1, c'est foutu",
+   "legende": "🔥",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#tiktoklive",
+    "#rage",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Il y a un chamber dans mon équipe. Il y a une club niveau 1. Il y a une raise niveau 2. Chamber niveau 1, on est foutu. Les roues, la couleur de cheveux. Mais pourquoi t'as créé les roues ROE? Wesh moi je crois que tu me parlais d'un pneu. Non les roues, bah poil de carotte, c'est tout ce que j'en pense en vrai, pas plus. Ça va pas plus loin que",
+   "visage": {
+    "x": 0.5036,
+    "y": 0.5168,
+    "l": 0.2771,
+    "h": 0.4963,
+    "vus": 8
+   },
+   "cam": {
+    "x": 0.2893,
+    "y": 0.0597,
+    "l": 0.3203,
+    "h": 0.3194
+   },
+   "video": "3-chambre-niveau-1-c-est-foutu.mp4",
+   "duree": 18.55,
+   "rendu_le": 1798508061.9891925
+  },
+  {
+   "id": "5696059e",
+   "rang": 4,
+   "debut": 2843.38,
+   "fin": 2865.67,
+   "pic": 2853,
+   "note_finale": 11.26,
+   "titre": "M2 : Je me sens enceinte",
+   "legende": "Oh ?",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#stream",
+    "#valoran",
+    "#live",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "En fait moi je suis enceinte Mais c'est vrai ce que tu dis comme ça ce que je dis C'est quoi qui est vrai? Que je vais aller sur la lune? Mais les gars la tête dans le chat dites au modo que je vais aller dans la lune bientôt. Le chat dit clair hein, là j'ai recommencé à stream, à poster des vidéos. A chaque fois que tu fais un kill fais une célébration. Quelqu'",
+   "visage": {
+    "x": 0.4406,
+    "y": 0.5019,
+    "l": 0.1885,
+    "h": 0.3377,
+    "vus": 8
+   }
+  },
+  {
+   "id": "3ef1ee03",
+   "rang": 5,
+   "debut": 5264.44,
+   "fin": 5286.83,
+   "pic": 5276,
+   "note_finale": 11.8,
+   "titre": "Mystère dans Valorant",
+   "legende": "Où sont mes coéquipiers ? 🤔",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#armas",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Où est-ce que vous êtes? Armas gaïa jamais ça. C'est un échec critique de ta part.",
+   "visage": {
+    "x": 0.4437,
+    "y": 0.5504,
+    "l": 0.2146,
+    "h": 0.3843,
+    "vus": 7
+   }
+  }
+ ],
+ "reserve": [
+  {
+   "id": "29687a32",
+   "debut": 5935.66,
+   "fin": 5958.73,
+   "titre": "M2 : Jeux de Survie",
+   "texte": "Soyez prêts. Bien et toi, on survit. On survit comme chaque jour de la semaine si tu savais. Vas-y j'aime pas être MVP, bah ouais frère.",
+   "note_finale": 10.88,
+   "legende": "Même MVP, on survit !",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#survie",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "afc789f6",
+   "debut": 2361.02,
+   "fin": 2379.65,
+   "titre": "Je suis de retour avec une nouvelle stratégie",
+   "texte": "En fait des fois il faut mieux s'aveugler. Les gars c'est ma faute encore. Salut je suis nouveau C'est vrai les gars escoup où les low en liquidation suitaire Je vais éclipser tout leur radiance Twitch offre des subgifts moins 35% sur les subs c'est vrai ça",
+   "note_finale": 10.41,
+   "legende": "Nouveau chapitre",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "64ecb347",
+   "debut": 5630.76,
+   "fin": 5649.95,
+   "titre": "M2, en action!",
+   "texte": "Merci Nasdas, je m'envoie des messages. Moment décisif. Je crois qu'un trop d'infos dans son CV. Nous combattons. Ouais M2 ça dit quoi? Les gars Amzaladon le un stage. Attendez, y'a un mec qui m'a parlé.",
+   "note_finale": 10.39,
+   "legende": "Les infos ça crée du buzz?",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "1d234ca0",
+   "debut": 942.28,
+   "fin": 960.83,
+   "titre": "Une partie d'Valorant qui dérape",
+   "texte": "C'est pas tant qu'il va laquelle le mélange de la pauvreté genre après de la psychiatrie On s'en va. Mais voilà le caillou au lieu de bac Au lieu de bac de faire un truc de tenter A mon tour de mal qu'on peut creuser",
+   "note_finale": 10.28,
+   "legende": "Dérapage",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#stream",
+    "#live",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "d8c17fe2",
+   "debut": 7874.52,
+   "fin": 7893.07,
+   "titre": "Fais-moi gagner ou je te tue",
+   "texte": "il existe pas faire Noël C'est un mec de sorcer, il m'a dit que c'était bon. Peut-être deux hommes la kill, j'ai demandé d'avancer elle a pas avancé. C'est de la folie de jouer comme ça. J'ai besoin d'une arme.",
+   "note_finale": 9.92,
+   "legende": "🔥",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#streaming",
+    "#joueuse",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "5781b92f",
+   "debut": 1081.68,
+   "fin": 1102.47,
+   "titre": "Débloquons ensemble mon VALORANT!",
+   "texte": "Coucou ton bouc de lapin, c'est une blague. Je crois que je suis bugs venu ou quoi gros? Tu me conseilles quel agent a débloqué? En vrai je supprime le jeu, c'est un conseil mental. Que je te donne frérot Ah je suis tellement malade Je reprends du ginger shot Y'a le bonnet surtout j'aime pas quand vous parlez comme ça",
+   "note_finale": 9.72,
+   "legende": "Ah oui?",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#streaming",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "54a7b673",
+   "debut": 3482.08,
+   "fin": 3507.39,
+   "titre": "Ne pas énerver avec les respiration",
+   "texte": "Eh vous et c'est quand votre nez il est bouché que vous dites Eh quand on respire de base c'est trop bien ça veut dire profitez que votre nez soit pas bouché les gars pour respirer Je recharge hey de la Moi je regrette hein l'époque où j'étais pas me j'étais pas en bouche euh J'avais pas le nez bouché je regrette hein la tête de ma mère je regrette hein Je peux respirer tranquillement et tout là j'essaye de respirer les gars ce que les gars eh moi vu le pif que j'ai vous doutez bien Allez mouchoir euh",
+   "note_finale": 8.93,
+   "legende": "Respire...",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#livevalort",
+    "#respirationvalort",
+    "#valortlive",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "29f226f4",
+   "debut": 2941.26,
+   "fin": 2966.13,
+   "titre": "Ennemis et stand-up",
+   "texte": "Plus qu'un ennemi Hop là vite il a moi il a moi il a moi il a moi Il a moi il a moi Est-ce que j'étais dans le monde Il a moi il a moi il a moi C'était quelle heure ça les frire Je t'ai dit c'est faire c'est faire un ça. Donc Rossaire c'est comme un GPS sans connexion il ne trouve pas les ennemis. Oh la tête de ma mère tu lances pas dans le stand-up mais par contre t'as fait aucune faute dans ta phrase donc essaye de devenir écrivain",
+   "note_finale": 8.38,
+   "legende": "T'es pas mal",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#tiktoklive",
+    "#valortant",
+    "#streaming",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "7c3ef4a2",
+   "debut": 2164.66,
+   "fin": 2183.21,
+   "titre": "Ah bah les tous",
+   "texte": "Ah bah les tous. Je recharge. J'ai pas été lâché. Explain middle. Ouais. 30 30 30. Magic frontant.",
+   "note_finale": 7.99,
+   "legende": "Ah bah les tous",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "dd1fd7c3",
+   "debut": 3299.06,
+   "fin": 3317.61,
+   "titre": "Tempe, pas de test aujourd'hui",
+   "texte": "interdire la passerelle comme boussif Mam mais c'est la même en Italien c'est plus les mêmes C'est une tempe, c'est toi la tempe, s'il te plaît. Et j'ai pas de test pour toi désolé. J'",
+   "note_finale": 7.66,
+   "legende": "🔥",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#valontourant",
+    "#streamvalo",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "20dc4e17",
+   "debut": 7125.02,
+   "fin": 7151.35,
+   "titre": "Juste là en fait des exemples Ils ont du",
+   "texte": "juste là en fait des exemples Ils ont du courage mais personne n'est insensible à ça vraiment t'es d'homme Je recharge",
+   "note_finale": 6.96,
+   "legende": "Juste là en fait des exemples Ils ont du",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  },
+  {
+   "id": "b7e6b63b",
+   "debut": 40.02,
+   "fin": 59.41,
+   "titre": "Wesh prend une instalox fils de Vas-y gros une",
+   "texte": "Wesh prend une instalox fils de Vas-y gros une installogjet c'est un mère la pub Oh la installogjet il est niveau 4 mais c'est un mère de cheatment Bah dis quoi les gars wesh quelle bail Les gars je suis tellement malade Yo yo yo yo yo yo yo voy a quoi",
+   "note_finale": 6.86,
+   "legende": "Wesh prend une instalox fils de Vas-y gros une",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#rage",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT"
+  }
+ ]
+}
