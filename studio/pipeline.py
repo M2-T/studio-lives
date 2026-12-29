@@ -22,7 +22,7 @@ A = RACINE / "assets"
 M.REGLAGES.update({
     "parakeet": os.environ.get("PARAKEET", str(RACINE / "modeles" / "parakeet-tdt-0.6b-v3-int8")),
     "twitchdownloader": str(RACINE / "outils" / "TwitchDownloaderCLI"),
-    "son_photo": str(A / "appareil-photo.wav"), "sons_ouverture": str(A / "sons-ouverture"), "fin_apres": str(A / "fin-twitch.mp4"),
+    "son_photo": str(A / "appareil-photo.wav"), "sons_ouverture": str(A / "sons-ouverture"), "agents": str(RACINE / "modeles" / "agents"), "fin_apres": str(A / "fin-twitch.mp4"),
     "fin_mov": str(A / "fin-live.webm"), "fin_wav": str(A / "fin-live.wav"),
     "musiques": str(A / "musiques"), "police": str(A / "polices" / "LuckiestGuy-Regular.ttf"),
     "visage_modele": str(A / "modeles" / "blaze_face_short_range.tflite"),
@@ -37,7 +37,7 @@ DATA = RACINE / "data" / "lives"
 DATA.mkdir(parents=True, exist_ok=True)
 CHAMPS = ("id", "rang", "debut", "fin", "pic", "note_finale", "titre", "legende", "hashtags", "jeu_nom", "texte", "retraits", "marqueurs",
           "corrections", "silences", "musique", "carte_fin", "ouverture", "sous_titres", "cam_zoom", "jeu_zoom", "jeu_x", "cam_part",
-          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier", "sans_visage", "son_ouverture", "morceaux", "titre_x", "sous_y", "sous_police", "sous_taille", "sous_maj", "sous_penche")
+          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier", "sans_visage", "son_ouverture", "morceaux", "titre_x", "sous_y", "sous_police", "sous_taille", "sous_maj", "sous_penche", "tetes")
 
 
 def publier(lid):

@@ -131,6 +131,8 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padd
   <label>Police des sous-titres<select id="ed-sp"><option value="inter-black">Carrée très grasse (par défaut)</option><option value="inter-extrabold">Carrée grasse</option><option value="inter-bold">Carrée normale</option><option value="arial">Arial gras</option><option value="cartoon">Cartoon (l'ancienne)</option></select></label>
   <label>Taille des sous-titres : <b id="ed-sz-v">80</b><input id="ed-sz" type="range" min="50" max="130" step="2" value="80"></label>
   <label>Sous-titres<select id="ed-sm"><option value="maj">EN MAJUSCULES</option><option value="min">En minuscules</option></select></label>
+  <label>Tête affichée quand ton pote parle (voix 2)<select id="ed-v2"><option value="">Personne</option><option value="astra">Astra</option><option value="breach">Breach</option><option value="brimstone">Brimstone</option><option value="chamber">Chamber</option><option value="clove">Clove</option><option value="cypher">Cypher</option><option value="deadlock">Deadlock</option><option value="fade">Fade</option><option value="gekko">Gekko</option><option value="harbor">Harbor</option><option value="iso">Iso</option><option value="jett">Jett</option><option value="kay/o">KAY/O</option><option value="killjoy">Killjoy</option><option value="neon">Neon</option><option value="omen">Omen</option><option value="phoenix">Phoenix</option><option value="raze">Raze</option><option value="reyna">Reyna</option><option value="sage">Sage</option><option value="skye">Skye</option><option value="sova">Sova</option><option value="tejo">Tejo</option><option value="viper">Viper</option><option value="vyse">Vyse</option><option value="waylay">Waylay</option><option value="yoru">Yoru</option></select></label>
+  <label>Tête pour une 3e personne (voix 3)<select id="ed-v3"><option value="">Personne</option><option value="astra">Astra</option><option value="breach">Breach</option><option value="brimstone">Brimstone</option><option value="chamber">Chamber</option><option value="clove">Clove</option><option value="cypher">Cypher</option><option value="deadlock">Deadlock</option><option value="fade">Fade</option><option value="gekko">Gekko</option><option value="harbor">Harbor</option><option value="iso">Iso</option><option value="jett">Jett</option><option value="kay/o">KAY/O</option><option value="killjoy">Killjoy</option><option value="neon">Neon</option><option value="omen">Omen</option><option value="phoenix">Phoenix</option><option value="raze">Raze</option><option value="reyna">Reyna</option><option value="sage">Sage</option><option value="skye">Skye</option><option value="sova">Sova</option><option value="tejo">Tejo</option><option value="viper">Viper</option><option value="vyse">Vyse</option><option value="waylay">Waylay</option><option value="yoru">Yoru</option></select></label>
   <label>Ouverture sur le meilleur moment<select id="ed-a"><option value="oui">Oui (2 s du pic en premier)</option><option value="non">Non</option></select></label>
  </div>
 </section>
@@ -181,6 +183,7 @@ function rendre() {
     <p class="t">${esc(lv.titre || '')}${lv.duree ? ' · ' + mmss(lv.duree) : ''}</p>
     <div class="rang">${(lv.moments || []).slice().sort((a, b) => a.rang - b.rang).map(m => carte(lv, m)).join('')}</div>
     ${(lv.reserve || []).length ? `<p class="t" style="margin-top:6px">Autres bons moments, un clic pour en faire un TikTok :</p><div class="reserve">${lv.reserve.slice(0, 8).map(r => `<button data-live="${esc(lv.id)}" data-res="${esc(r.id)}">+ ${esc(mmss(r.debut))} · ${esc(r.titre || 'moment')}</button>`).join('')}</div>` : ''}
+    ${lv.vod ? `<form class="barre hist" data-hist="${esc(lv.id)}" style="margin-top:10px"><input placeholder="Une histoire à raconter ? Ex : ma discussion avec la Jett, vers 1h20" maxlength="300"><button>Demander une histoire</button></form>` : ''}
   </section>`).join('');
 }
 
@@ -211,6 +214,15 @@ async function demande(lid, f) {
 const besoinCle = () => { if (cle()) return false; ouvrirCle(); return true; };
 function ouvrirCle() { $('cle').hidden = false; $('k').value = ''; $('k').focus(); }
 
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('[data-hist]'); if (!f) return; e.preventDefault(); if (besoinCle()) return;
+  const t = f.querySelector('input').value.trim(); if (!t) { toast('Écris en une phrase l\'histoire que tu veux'); return; }
+  const lid = f.dataset.hist, ch = 'data/histoires/' + lid + '.json';
+  let d = {demandes: []}; const g = await fetch(RAW + ch + '?t=' + Date.now()); if (g.ok) d = await g.json();
+  d.demandes.push({texte: t, quand: new Date().toISOString(), fait: false});
+  if (await ecrire(ch, b64(new TextEncoder().encode(JSON.stringify(d, null, 1))), 'Histoire demandée depuis le site')) { f.querySelector('input').value = ''; toast('Demande notée : l\'histoire arrive ici dans la journée'); }
+  else toast('Pas enregistré, réessaie');
+});
 document.addEventListener('click', async e => {
   const res = e.target.closest('[data-res]');
   if (res) { if (besoinCle()) return; const lid = res.dataset.live; res.disabled = true;
@@ -242,7 +254,7 @@ async function ouvrirEditeur(lv, m) {
   E.tx = m.titre_x ?? .5; E.ty = m.titre_y ?? .5; E.sy = m.sous_y ?? .64; E.bouge = false;
   for (const [c, n] of [['ti', 'Titre'], ['st', 'Sous-titres']]) { const p = document.createElement('div'); p.className = 'poignee ' + c; p.textContent = n; $('ed-tt').appendChild(p); poignee(p, c); }
   $('ed-t').value = m.titre || ''; $('ed-l').value = m.legende || ''; $('ed-h').value = (m.hashtags || []).join(' ');
-  $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || ''; $('ed-sp').value = m.sous_police || 'inter-black'; $('ed-sz').value = m.sous_taille || 80; $('ed-sz-v').textContent = $('ed-sz').value; $('ed-sm').value = m.sous_maj === false ? 'min' : 'maj';
+  $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || ''; $('ed-v2').value = (m.tetes || {})['2'] || ''; $('ed-v3').value = (m.tetes || {})['3'] || ''; $('ed-sp').value = m.sous_police || 'inter-black'; $('ed-sz').value = m.sous_taille || 80; $('ed-sz-v').textContent = $('ed-sz').value; $('ed-sm').value = m.sous_maj === false ? 'min' : 'maj';
   $('ed').hidden = false; document.body.style.overflow = 'hidden';
   if (!MOTS[lv.id]) { $('ed-mots').textContent = 'Chargement du texte…'; try { MOTS[lv.id] = (await (await fetch(RAW + 'data/lives/' + lv.id + '-mots.json')).json()).mots || []; } catch { MOTS[lv.id] = []; } }
   dessinerMots();
@@ -293,7 +305,7 @@ async function envoyerEd(ch, quoi) {
 $('ed-ok').addEventListener('click', () => { const amb = $('ed-m').value;
   envoyerEd({id: E.m.id, titre: $('ed-t').value.trim(), legende: $('ed-l').value.trim(), hashtags: $('ed-h').value.split(/\s+/).filter(Boolean).map(h => '#' + h.replace(/^#+/, '')),
     debut: +E.debut.toFixed(2), fin: +E.fin.toFixed(2), retraits: E.retraits.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]),
-    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null, sous_police: $('ed-sp').value, sous_taille: +$('ed-sz').value, sous_maj: $('ed-sm').value === 'maj', ...(E.bouge ? {titre_x: +E.tx.toFixed(3), titre_y: +E.ty.toFixed(3), sous_y: +E.sy.toFixed(3)} : {})}, E.m.id); });
+    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null, sous_police: $('ed-sp').value, tetes: Object.fromEntries([['2', $('ed-v2').value], ['3', $('ed-v3').value]].filter(x => x[1])), sous_taille: +$('ed-sz').value, sous_maj: $('ed-sm').value === 'maj', ...(E.bouge ? {titre_x: +E.tx.toFixed(3), titre_y: +E.ty.toFixed(3), sous_y: +E.sy.toFixed(3)} : {})}, E.m.id); });
 $('ed-enlever').addEventListener('click', () => envoyerEd({id: E.m.id, enlever: true}, 'aucun'));
 
 $('f-lien').addEventListener('submit', async e => { e.preventDefault(); const u = $('lien').value.trim();

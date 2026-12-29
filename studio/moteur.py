@@ -898,6 +898,73 @@ def groupes_sous_titres(mots, segs, corrections=None, maj=True):
     return res
 
 
+def tete_agent(nom, dossier):
+    """Petite tête ronde d'un agent Valorant (icône officielle servie par valorant-api.com), gardée en cache. None si introuvable."""
+    import urllib.request
+    from PIL import Image, ImageDraw
+    cle = re.sub(r"[^a-z0-9]", "", str(nom).lower())
+    if not cle:
+        return None
+    dossier = Path(dossier); dossier.mkdir(parents=True, exist_ok=True)
+    f = dossier / f"{cle}.png"
+    if f.exists():
+        return str(f)
+    try:
+        liste = dossier / "agents.json"
+        if not liste.exists():
+            rq = urllib.request.Request("https://valorant-api.com/v1/agents?isPlayableCharacter=true", headers={"User-Agent": "studio"})
+            liste.write_bytes(urllib.request.urlopen(rq, timeout=30).read())
+        ag = next((x for x in json.loads(liste.read_text("utf-8"))["data"]
+                   if re.sub(r"[^a-z0-9]", "", x["displayName"].lower()) == cle), None)
+        if not ag:
+            return None
+        rq = urllib.request.Request(ag["displayIcon"], headers={"User-Agent": "studio"})
+        brut = dossier / f"{cle}-brut.png"
+        brut.write_bytes(urllib.request.urlopen(rq, timeout=30).read())
+        ic = Image.open(brut).convert("RGBA").resize((196, 196), Image.LANCZOS)
+        T = 220
+        img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.ellipse([4, 4, T - 4, T - 4], fill=(24, 20, 34, 255))
+        masque = Image.new("L", (T, T), 0)
+        ImageDraw.Draw(masque).ellipse([10, 10, T - 10, T - 10], fill=255)
+        calque = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+        calque.alpha_composite(ic, (12, 14))
+        img.paste(calque, (0, 0), Image.composite(calque.split()[3], Image.new("L", (T, T), 0), masque))
+        d.ellipse([4, 4, T - 4, T - 4], outline="white", width=7)
+        img.save(f)
+        return str(f)
+    except Exception as e:  # noqa
+        print("tête d'agent introuvable :", nom, e, file=sys.stderr)
+        return None
+
+
+def tours_voix(mo, segs):
+    """{rang de la voix (2, 3...): [[début, fin] en temps du TikTok]} ; la voix 1 = celle qui parle le plus (M2)."""
+    sg = (mo.get("dialogue") or {}).get("seg") or []
+    temps = {}
+    for a, b, k in sg:
+        temps[k] = temps.get(k, 0) + b - a
+    ordre = sorted(temps, key=lambda k: -temps[k])
+    res = {}
+    for rang, k in enumerate(ordre[1:], start=2):
+        iv, o = [], 0.0
+        for a, b in segs:
+            for x, y, kk in sg:
+                if kk == k and y > a and x < b:
+                    iv.append([o + max(x, a) - a, o + min(y, b) - a])
+            o += b - a
+        iv.sort()
+        fus = []
+        for x, y in iv:
+            if fus and x - fus[-1][1] < .45:
+                fus[-1][1] = max(fus[-1][1], y)
+            else:
+                fus.append([x, y])
+        res[rang] = [[round(x, 2), round(y + .15, 2)] for x, y in fus if y - x >= .3][:40]
+    return res
+
+
 POLICES_SOUS = {  # clé -> (nom pour les sous-titres, gras)
     "inter-black": ("Inter Black", 0), "inter-extrabold": ("Inter ExtraBold", 0), "inter-bold": ("Inter", 1),
     "arial": ("Liberation Sans", 1), "cartoon": ("Luckiest Guy", 0)}
@@ -1187,6 +1254,19 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         fc.append(f"[{n_in}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{D - FIN:.3f}/TB[fm]")
         fc.append(f"[{cur}][fm]overlay=0:0:eof_action=pass[v3]")
         cur = "v3"; n_fin = n_in; n_in += 1
+    tetes = mo.get("tetes") or {}                            # {"2": "jett"} : tête de l'agent quand cette voix parle
+    if tetes:
+        tv = tours_voix(mo, segs)
+        for rang, nom in tetes.items():
+            iv = tv.get(int(rang)) or []
+            png = tete_agent(nom, Path(r.get("agents") or (Path(tmp).parent / "agents"))) if iv and nom else None
+            if not png:
+                continue
+            entrees += ["-loop", "1", "-t", f"{D:.3f}", "-i", png]
+            quand = "+".join(f"between(t,{x},{y})" for x, y in iv)
+            fc.append(f"[{n_in}:v]format=rgba[tt{n_in}]")
+            fc.append(f"[{cur}][tt{n_in}]overlay=x={W - 260}:y='{camh + 150}+12*sin(2*PI*2.6*t)':enable='{quand}'[vt{n_in}]")
+            cur = f"vt{n_in}"; n_in += 1
     ass_chemin = str(tmp / "s.ass").replace("\\", "/").replace(":", "\\:")
     fdir = str(pol.parent).replace("\\", "/").replace(":", "\\:")
     fc.append(f"[{cur}]ass='{ass_chemin}':fontsdir='{fdir}',format=yuv420p[vout]")

@@ -375,6 +375,11 @@ def preparer(lid, mid):
         k["sans_visage"] = []
     if cam2 != cam:
         k["cam"] = cam2
+    if m.get("tetes") and not m.get("morceaux") and (d / "son.wav").exists():
+        try:                                                 # qui parle quand, pour afficher la tête de l'agent
+            k["dialogue"] = M.dialogue(d / "son.wav", m["debut"], m["fin"])
+        except Exception:  # noqa
+            pass
     set_m(**k)
 
 
