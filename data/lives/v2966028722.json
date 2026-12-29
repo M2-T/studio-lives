@@ -21,13 +21,13 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798547885.6556268,
+ "maj": 1798549388.684536,
  "moments": [
   {
    "id": "86b3b812",
    "rang": 1,
-   "debut": 481.4,
-   "fin": 511.35,
+   "debut": 472.06,
+   "fin": 514.61,
    "pic": 497,
    "note_finale": 12.78,
    "titre": "Dernier en vie, spike au milieu, vision réduite",
@@ -43,24 +43,25 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "Oh non c'est du full mythe là Spike à terre au milieu. Dernier joueur vision réduite. Arrête frère. T'es malade, j'ai jamais de la vie tu vas manger frère Eh des choses plus important in the stream Les gars j'ai pas réussi à mettre la cour d'ami j'ai oublié de la mettre voilà je vous dis",
+   "retraits": [],
    "visage": {
-    "x": 0.3854,
-    "y": 0.5756,
-    "l": 0.2167,
-    "h": 0.3881,
-    "vus": 8
+    "x": 0.4042,
+    "y": 0.597,
+    "l": 0.225,
+    "h": 0.403,
+    "vus": 7
    },
    "ambiance": "tension",
    "sans_visage": [],
    "video": "1-dernier-en-vie-spike-au-milieu-vision-re.mp4",
-   "duree": 16.27,
-   "rendu_le": 1798547513.8362074
+   "duree": 20.13,
+   "rendu_le": 1798548878.4028373
   },
   {
    "id": "95fe7787",
    "rang": 2,
-   "debut": 1246.72,
-   "fin": 1265.27,
+   "debut": 1233.28,
+   "fin": 1268.83,
    "pic": 1257,
    "note_finale": 12.64,
    "titre": "Je suis en 5-12, j'appelle un marabout",
@@ -76,24 +77,30 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "Puis devant moi! Les gars je fais comment dans ce jeu, je vous jure, en fait faut faire un pact avec qui? Faut que j'appelle qui? Je crois que je vais appeler un marabout blague, je suis en 5-12. 1910 168 On peut le dire les gars on peut le dire au A Il y a un écart de niveau les gars Coucou mon lapin tu penses",
+   "retraits": [],
    "visage": {
-    "x": 0.4224,
-    "y": 0.5168,
-    "l": 0.2031,
-    "h": 0.3638,
-    "vus": 8
+    "x": 0.4375,
+    "y": 0.5149,
+    "l": 0.2104,
+    "h": 0.3769,
+    "vus": 5
    },
    "ambiance": "drole",
-   "sans_visage": [],
+   "sans_visage": [
+    [
+     1232.78,
+     1245.78
+    ]
+   ],
    "video": "2-je-suis-en-5-12-j-appelle-un-marabout.mp4",
-   "duree": 15.81,
-   "rendu_le": 1798547575.5554726
+   "duree": 18.46,
+   "rendu_le": 1798548944.6826603
   },
   {
    "id": "b3c65746",
    "rang": 3,
-   "debut": 1826.12,
-   "fin": 1844.67,
+   "debut": 1813.18,
+   "fin": 1860.95,
    "pic": 1836,
    "note_finale": 11.44,
    "titre": "Un Chamber niveau 1 dans mon équipe…",
@@ -109,11 +116,12 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "Il y a un chamber dans mon équipe. Il y a une club niveau 1. Il y a une raise niveau 2. Chamber niveau 1, on est foutu. Les roues, la couleur de cheveux. Mais pourquoi t'as créé les roues ROE? Wesh moi je crois que tu me parlais d'un pneu. Non les roues, bah poil de carotte, c'est tout ce que j'en pense en vrai, pas plus. Ça va pas plus loin que",
+   "retraits": [],
    "visage": {
-    "x": 0.5036,
-    "y": 0.5168,
-    "l": 0.2771,
-    "h": 0.4963,
+    "x": 0.5156,
+    "y": 0.5177,
+    "l": 0.2833,
+    "h": 0.5075,
     "vus": 8
    },
    "cam": {
@@ -125,14 +133,14 @@
    "ambiance": "drole",
    "sans_visage": [],
    "video": "3-un-chamber-niveau-1-dans-mon-equipe.mp4",
-   "duree": 20.01,
-   "rendu_le": 1798547636.73939
+   "duree": 46.95,
+   "rendu_le": 1798549069.5269246
   },
   {
    "id": "5696059e",
    "rang": 4,
-   "debut": 2843.38,
-   "fin": 2865.67,
+   "debut": 2824.66,
+   "fin": 2872.23,
    "pic": 2853,
    "note_finale": 11.26,
    "titre": "J'ai annoncé au chat que j'allais sur la Lune",
@@ -148,24 +156,25 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "En fait moi je suis enceinte Mais c'est vrai ce que tu dis comme ça ce que je dis C'est quoi qui est vrai? Que je vais aller sur la lune? Mais les gars la tête dans le chat dites au modo que je vais aller dans la lune bientôt. Le chat dit clair hein, là j'ai recommencé à stream, à poster des vidéos. A chaque fois que tu fais un kill fais une célébration. Quelqu'",
+   "retraits": [],
    "visage": {
-    "x": 0.4406,
-    "y": 0.5019,
-    "l": 0.1885,
-    "h": 0.3377,
-    "vus": 8
+    "x": 0.4281,
+    "y": 0.5485,
+    "l": 0.1979,
+    "h": 0.3545,
+    "vus": 7
    },
    "ambiance": "drole",
    "sans_visage": [],
    "video": "4-j-ai-annonce-au-chat-que-j-allais-sur-la.mp4",
-   "duree": 16.51,
-   "rendu_le": 1798547690.0476139
+   "duree": 31.71,
+   "rendu_le": 1798549162.537322
   },
   {
    "id": "3ef1ee03",
    "rang": 5,
-   "debut": 5264.44,
-   "fin": 5286.83,
+   "debut": 5248.28,
+   "fin": 5295.09,
    "pic": 5276,
    "note_finale": 11.8,
    "titre": "Mes coéquipiers ont disparu",
@@ -180,18 +189,19 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "Où est-ce que vous êtes? Armas gaïa jamais ça. C'est un échec critique de ta part.",
+   "retraits": [],
    "visage": {
-    "x": 0.4437,
-    "y": 0.5504,
-    "l": 0.2146,
-    "h": 0.3843,
+    "x": 0.4448,
+    "y": 0.5373,
+    "l": 0.2125,
+    "h": 0.3806,
     "vus": 7
    },
    "ambiance": "drole",
    "sans_visage": [],
    "video": "5-mes-coequipiers-ont-disparu.mp4",
-   "duree": 7.39,
-   "rendu_le": 1798547728.7501824
+   "duree": 20.55,
+   "rendu_le": 1798549244.3992958
   },
   {
    "id": "hmalade1",
@@ -250,7 +260,7 @@
    ],
    "video": "6-je-suis-sorti-une-fois-voila-le-resultat.mp4",
    "duree": 29.48,
-   "rendu_le": 1798547885.6544433
+   "rendu_le": 1798549388.6834114
   }
  ],
  "reserve": [
