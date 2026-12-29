@@ -55,6 +55,7 @@ jobs:
           import json, os, time, yt_dlp
           idx = json.load(open("data/index.json")) if os.path.exists("data/index.json") else {"lives": []}
           faits = {x.get("vod") for x in idx["lives"]}
+          if os.path.exists("data/ignores.json"): faits |= set(json.load(open("data/ignores.json")))
           with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True, "playlistend": 4}) as y:
               d = y.extract_info("https://www.twitch.tv/m2zoo/videos?filter=archives&sort=time", download=False)
           neuf = [e for e in d.get("entries") or [] if str(e["id"]).lstrip("v") not in faits

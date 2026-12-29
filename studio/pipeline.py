@@ -212,11 +212,22 @@ def veille():
     faits = {x.get("vod") for x in idx["lives"]}
     vods = M.vods_recents(r["chaine_twitch"], 6)
     limite = time.time() - 86400 * float(r.get("auto_jours", 4))
+    f_ign = RACINE / "data" / "ignores.json"
+    ignores = set(M.lire_json(f_ign, []) or [])
     for i, v in enumerate(vods):
         if v["id"] in faits:
             continue
+        if v["id"] in ignores:
+            continue
         d = v.get("date")
+        if not isinstance(d, (int, float)) and i > 0:        # la liste Twitch ne donne pas toujours la date : on la demande
+            try:
+                d = M.infos_vod(v["id"]).get("date")
+            except Exception:  # noqa
+                d = None
         if isinstance(d, (int, float)) and d < limite:
+            ignores.add(v["id"])                             # vieux live : on ne le monte pas tout seul
+            M.ecrire_json(f_ign, sorted(ignores)) if hasattr(M, "ecrire_json") else f_ign.write_text(json.dumps(sorted(ignores)), encoding="utf-8")
             continue
         if i == 0 and S.en_live(r["chaine_twitch"]):
             print("live en cours, on attend la fin")
