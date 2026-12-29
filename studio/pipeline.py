@@ -43,7 +43,7 @@ def publier(lid):
     """Écrit le résumé du live (pour la page) et range les vidéos dans out/<live>/."""
     lv = S.charger(lid)
     res = {"id": lid, "vod": lv.get("vod"), "type": lv["type"], "titre": lv.get("titre") or lv.get("nom"), "url": lv.get("url"),
-           "date": lv.get("date_live") or lv.get("cree"), "duree": lv.get("duree"), "chapitres": lv.get("chapitres"), "cam": lv.get("cam"),
+           "date": lv.get("date_live") or lv.get("date") or lv.get("cree"), "duree": lv.get("duree"), "chapitres": lv.get("chapitres"), "cam": lv.get("cam"),
            "w": lv.get("w"), "h": lv.get("h"), "maj": time.time(), "moments": [], "reserve": [],
            "titres_claude": lv.get("titres_claude")}
     ancien = M.lire_json(DATA / f"{lid}.json", {}) or {}
