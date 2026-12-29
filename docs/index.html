@@ -70,10 +70,14 @@ label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4p
 .ed .haut{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 14px}
 .ed h3{margin:0;font-size:22px}
 .ecrans{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;max-width:1240px;margin:0 auto}
-.ecrans .tt{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}
+.ecrans .tt{position:relative;aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}
 .ecrans .tt video{width:100%;height:100%;object-fit:cover}
 .ecrans .tw{background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;align-self:start}
 .ecrans .tw iframe{width:100%;height:100%;border:0}
+.poignee{position:absolute;transform:translate(-50%,-50%);padding:5px 12px;border-radius:10px;font-size:13px;font-weight:700;cursor:grab;touch-action:none;user-select:none;white-space:nowrap;box-shadow:0 2px 10px #0009;z-index:2}
+.poignee.ti{background:#fff;color:#000}
+.poignee.st{background:#000c;color:#fff;border:2px solid #fff}
+.poignee:active{cursor:grabbing}
 .leg-ecran{font-size:13px;color:var(--mute);margin:6px 0 0}
 .texte{max-width:1240px;margin:16px auto 0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
 .texte .outils{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
@@ -110,7 +114,7 @@ select{background:var(--bg);border:1px solid var(--line);border-radius:12px;padd
 <section class="ed" id="ed" hidden>
  <div class="haut"><h3 id="ed-titre">Retoucher</h3><div class="acts"><button class="pri" id="ed-ok">Refaire ce TikTok</button><button id="ed-enlever">Enlever ce TikTok</button><button id="ed-fermer">Fermer</button></div></div>
  <div class="ecrans">
-  <div><div class="tt" id="ed-tt"></div><p class="leg-ecran">Le TikTok monté</p></div>
+  <div><div class="tt" id="ed-tt"></div><p class="leg-ecran">Le TikTok monté. Fais glisser « Titre » et « Sous-titres » là où tu les veux, puis clique sur Refaire.</p></div>
   <div><div class="tw" id="ed-tw"></div><p class="leg-ecran" id="ed-tw-leg">Le passage d'origine sur Twitch</p></div>
  </div>
  <div class="texte">
@@ -232,6 +236,8 @@ async function ouvrirEditeur(lv, m) {
   $('ed-tt').innerHTML = src ? `<video src="${esc(src)}" controls playsinline></video>` : '<div class="vide">Montage en cours…</div>';
   if (lv.vod) { $('ed-tw').innerHTML = `<iframe src="https://player.twitch.tv/?video=v${esc(lv.vod)}&time=${esc(hms(m.debut))}&parent=${esc(location.hostname)}&autoplay=false" allowfullscreen></iframe>`; $('ed-tw-leg').textContent = 'Le passage d\'origine sur Twitch, à ' + mmss(m.debut); }
   else { $('ed-tw').innerHTML = '<div class="vide">Clip déposé : pas de live Twitch à côté</div>'; $('ed-tw-leg').textContent = ''; }
+  E.tx = m.titre_x ?? .5; E.ty = m.titre_y ?? .5; E.sy = m.sous_y ?? .64; E.bouge = false;
+  for (const [c, n] of [['ti', 'Titre'], ['st', 'Sous-titres']]) { const p = document.createElement('div'); p.className = 'poignee ' + c; p.textContent = n; $('ed-tt').appendChild(p); poignee(p, c); }
   $('ed-t').value = m.titre || ''; $('ed-l').value = m.legende || ''; $('ed-h').value = (m.hashtags || []).join(' ');
   $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || '';
   $('ed').hidden = false; document.body.style.overflow = 'hidden';
@@ -262,6 +268,15 @@ $('ed-retirer').addEventListener('click', () => { const z = selection(); if (!z)
 $('ed-remettre').addEventListener('click', () => { const z = selection(); if (!z) return; E.debut = Math.min(E.debut, z[0]); E.fin = Math.max(E.fin, z[1]); E.retraits = fusion(moinsZ(E.retraits, z[0], z[1])); dessinerMots(); });
 $('ed-plus').addEventListener('click', () => { E.vue = [E.vue[0] - 20, E.vue[1] + 20]; dessinerMots(); });
 $('ed-annuler').addEventListener('click', () => { E.debut = E.m.debut; E.fin = E.m.fin; E.retraits = fusion((E.m.retraits || []).map(x => [...x])); dessinerMots(); });
+function poignee(p, c) {
+  const pose = () => { p.style.left = (c === 'ti' ? E.tx : .5) * 100 + '%'; p.style.top = (c === 'ti' ? E.ty : E.sy) * 100 + '%'; };
+  pose();
+  p.addEventListener('pointerdown', e => { e.preventDefault(); p.setPointerCapture(e.pointerId);
+    const mv = ev => { const r = $('ed-tt').getBoundingClientRect(); const x = Math.min(.85, Math.max(.15, (ev.clientX - r.left) / r.width)), y = Math.min(.93, Math.max(.06, (ev.clientY - r.top) / r.height));
+      if (c === 'ti') { E.tx = Math.abs(x - .5) < .04 ? .5 : x; E.ty = y; } else E.sy = y; E.bouge = true; pose(); };
+    const fin = () => { p.removeEventListener('pointermove', mv); p.removeEventListener('pointerup', fin); };
+    p.addEventListener('pointermove', mv); p.addEventListener('pointerup', fin); });
+}
 const fermer = () => { $('ed').hidden = true; document.body.style.overflow = ''; $('ed-tw').innerHTML = ''; $('ed-tt').innerHTML = ''; };
 $('ed-fermer').addEventListener('click', fermer);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ed').hidden) fermer(); });
@@ -274,7 +289,7 @@ async function envoyerEd(ch, quoi) {
 $('ed-ok').addEventListener('click', () => { const amb = $('ed-m').value;
   envoyerEd({id: E.m.id, titre: $('ed-t').value.trim(), legende: $('ed-l').value.trim(), hashtags: $('ed-h').value.split(/\s+/).filter(Boolean).map(h => '#' + h.replace(/^#+/, '')),
     debut: +E.debut.toFixed(2), fin: +E.fin.toFixed(2), retraits: E.retraits.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]),
-    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null}, E.m.id); });
+    ambiance: amb === 'aucune' ? null : amb || null, musique: amb !== 'aucune', accroche: $('ed-a').value === 'oui' ? null : false, son_ouverture: $('ed-s').value || null, ...(E.bouge ? {titre_x: +E.tx.toFixed(3), titre_y: +E.ty.toFixed(3), sous_y: +E.sy.toFixed(3)} : {})}, E.m.id); });
 $('ed-enlever').addEventListener('click', () => envoyerEd({id: E.m.id, enlever: true}, 'aucun'));
 
 $('f-lien').addEventListener('submit', async e => { e.preventDefault(); const u = $('lien').value.trim();

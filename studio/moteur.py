@@ -1110,6 +1110,8 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     titre_tout = mo.get("titre_tout", r["titre_tout"])
     ty = float(mo.get("titre_y", r["titre_y"]))
     suby = int(camh + jeuh * (.52 if titre_tout and ty < .55 else .40))
+    if mo.get("sous_y") is not None:                        # placé à la main dans la retouche
+        suby = int(H * min(.95, max(.05, float(mo["sous_y"]))))
     if mo.get("sous_titres", r["sous_titres"]):
         for k, g in enumerate(groupes_sous_titres(mots, segs, mo.get("corrections"))):
             a = max(g["d"], ouv + .05)
@@ -1164,7 +1166,8 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         tb1 = (D - (FIN_D if fin_prevu else 0) - .25) if titre_tout else ouv + 3.4
         fc.append(f"[{n_in}:v]format=rgba,fade=t=in:st={tb0}:d=0.12:alpha=1,fade=t=out:st={tb1}:d=0.2:alpha=1[bu]")
         yb = int(H * ty - (bh - 90) / 2 - 20)
-        fc.append(f"[{cur}][bu]overlay=0:{yb}:enable='between(t,{tb0},{tb1 + .2})'[v2]")
+        xb = int(W * (float(mo.get("titre_x", .5)) - .5))
+        fc.append(f"[{cur}][bu]overlay={xb}:{yb}:enable='between(t,{tb0},{tb1 + .2})'[v2]")
         cur = "v2"; n_in += 1
     fin_ok = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8
     FIN = float(r.get("fin_duree", 3.0))
