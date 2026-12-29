@@ -36,7 +36,7 @@ DATA = RACINE / "data" / "lives"
 DATA.mkdir(parents=True, exist_ok=True)
 CHAMPS = ("id", "rang", "debut", "fin", "pic", "note_finale", "titre", "legende", "hashtags", "jeu_nom", "texte", "retraits", "marqueurs",
           "corrections", "silences", "musique", "carte_fin", "ouverture", "sous_titres", "cam_zoom", "jeu_zoom", "jeu_x", "cam_part",
-          "titre_tout", "titre_y", "visage", "cam")
+          "titre_tout", "titre_y", "visage", "cam", "accroche")
 
 
 def publier(lid):
@@ -44,7 +44,8 @@ def publier(lid):
     lv = S.charger(lid)
     res = {"id": lid, "vod": lv.get("vod"), "type": lv["type"], "titre": lv.get("titre") or lv.get("nom"), "url": lv.get("url"),
            "date": lv.get("date_live") or lv.get("cree"), "duree": lv.get("duree"), "chapitres": lv.get("chapitres"), "cam": lv.get("cam"),
-           "w": lv.get("w"), "h": lv.get("h"), "maj": time.time(), "moments": [], "reserve": []}
+           "w": lv.get("w"), "h": lv.get("h"), "maj": time.time(), "moments": [], "reserve": [],
+           "titres_claude": lv.get("titres_claude")}
     ancien = M.lire_json(DATA / f"{lid}.json", {}) or {}
     anciens = {m["id"]: m for m in ancien.get("moments", [])}
     for m in lv.get("moments", []):
@@ -58,7 +59,7 @@ def publier(lid):
             for k in ("video", "duree", "rendu_le"):
                 if k in anciens[m["id"]]: d[k] = anciens[m["id"]][k]
         res["moments"].append(d)
-    res["reserve"] = [{k: m.get(k) for k in ("id", "debut", "fin", "titre", "texte", "note_finale", "legende", "hashtags", "jeu_nom")}
+    res["reserve"] = [{k: m.get(k) for k in ("id", "debut", "fin", "pic", "titre", "texte", "note_finale", "legende", "hashtags", "jeu_nom")}
                       for m in lv.get("reserve", [])]
     M.ecrire_json(DATA / f"{lid}.json", res)
     t = S.dossier(lid) / "transcription.json"
@@ -135,7 +136,8 @@ def restaurer(lid):
     lv = S.charger(lid) or {}
     lv.update({"id": lid, "type": d["type"], "vod": d.get("vod"), "titre": d.get("titre"), "nom": d.get("titre"), "url": d.get("url"),
                "duree": d.get("duree"), "chapitres": d.get("chapitres"), "cam": d.get("cam"), "w": d.get("w"), "h": d.get("h"),
-               "cree": d.get("date") or time.time(), "date_live": d.get("date"), "etat": {"etape": "pret"}})
+               "cree": d.get("date") or time.time(), "date_live": d.get("date"), "etat": {"etape": "pret"},
+               "titres_claude": d.get("titres_claude")})
     lv["moments"] = [dict(m) for m in d["moments"]]
     lv["reserve"] = d.get("reserve", [])
     if d["type"] == "fichier":
@@ -161,6 +163,7 @@ def refaire(lid, quoi):
     """Les modifs de la page arrivent dans data/demandes/<live>.json : {moments: [{id, ...champs}], ajouts: [{t}|{reserve}]}."""
     lv = restaurer(lid)
     dem = M.lire_json(RACINE / "data" / "demandes" / f"{lid}.json", {}) or {}
+    lv.update({k: v for k, v in (dem.get("live") or {}).items() if k in ("titres_claude", "titre")})
     for a in dem.get("ajouts", []):
         if a.get("reserve"):
             mo = next((x for x in lv["reserve"] if x["id"] == a["reserve"]), None)

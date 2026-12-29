@@ -40,6 +40,7 @@ REGLAGES = {
     "jeu": {"y": 0.0, "h": 0.86},                           # partie haute du jeu (le live incruste des sous-titres en bas)
     "jeu_zoom": 1.0,
     "silences": True, "musique": True, "musique_db": -21, "carte_fin": True, "ouverture": True, "sous_titres": True,
+    "accroche": True,                                       # le TikTok s'ouvre sur 2 s du pic, puis reprend depuis le début
     "titre_tout": True,                                     # titre affiché pendant tout le TikTok
     "titre_y": 0.42,                                        # centre de la bulle (fraction de la hauteur)
     "auto": True,                                           # dès qu'un live Twitch est fini : analyse + export tout seuls
@@ -624,7 +625,38 @@ def segments(mo, mots):
             trous.append([prev + .12, b - .05])
         garde = moins(garde, trous)
     garde = moins(garde, mo.get("retraits", []))
-    return [[round(x, 3), round(y, 3)] for x, y in garde if y - x >= .12]
+    res = [[round(x, 3), round(y, 3)] for x, y in garde if y - x >= .12]
+    acc = accroche(mo, mots)
+    return ([acc] + res) if acc and res else res
+
+
+def accroche(mo, mots):
+    """2 s du moment le plus fort, montrées tout au début (le spectateur sait pourquoi il reste), puis on reprend du début.
+    mo["accroche"] : False pour couper, ou [début, fin] choisis à la main."""
+    v = mo.get("accroche", reglages().get("accroche", True))
+    if not v:
+        return None
+    if isinstance(v, (list, tuple)) and len(v) == 2:
+        return [round(float(v[0]), 3), round(float(v[1]), 3)]
+    a, b, pic = mo["debut"], mo["fin"], mo.get("pic")
+    if pic is None or b - a < 14 or pic - a < 5:
+        return None
+    ws = [w for w in mots if a <= w["d"] and w["f"] <= b]
+    if not ws:
+        return None
+    ph = phrases(ws, blanc=.5, maxi=6)
+    # la phrase qui contient le pic (sinon celle qui le suit)
+    p = next((x for x in ph if x["d"] - .3 <= pic <= x["f"] + .3), None) or next((x for x in ph if x["d"] >= pic), None)
+    if not p or p["d"] - a < 4:
+        return None
+    d = p["d"] - .08
+    dedans = [w for w in ws if w["d"] >= p["d"] and w["f"] <= p["f"]]
+    f = d + 1.0
+    for w in dedans:                                        # on s'arrête sur une fin de mot, entre 1,2 et 2,6 s
+        if w["f"] - d <= 2.6:
+            f = w["f"]
+    f = max(f, d + 1.2)
+    return [round(d, 3), round(f + .1, 3)]
 
 
 def moins(garde, trous):
@@ -789,28 +821,19 @@ def groupes_sous_titres(mots, segs, corrections=None):
     """Mots -> groupes de 1-2 mots, en temps du TikTok. corrections : {"temps": "nouveau texte"}."""
     corr = {round(float(k), 2): v for k, v in (corrections or {}).items()}
 
-    def remap(t):
-        o = 0
-        for a, b in segs:
-            if a - .02 <= t <= b + .02:
-                return o + min(max(t - a, 0), b - a)
-            o += b - a
-        return None
-    items = []
-    for w in mots:
-        if not any(a - .05 <= w["d"] and w["f"] <= b + .15 for a, b in segs):
-            if not any(a <= w["d"] < b for a, b in segs):
+    items, o = [], 0.0
+    for a, b in segs:
+        for w in mots:
+            if not (a - .05 <= w["d"] < b):
                 continue
-        txt = corr.get(round(w["d"], 2), w["m"])
-        if not txt.strip():
-            continue
-        t0, t1 = remap(w["d"]), remap(min(w["f"], next((b for a, b in segs if a <= w["d"] < b), w["f"])))
-        if t0 is None:
-            continue
-        txt = txt.strip()
-        if items and (txt.startswith(("'", "’")) or items[-1][2].endswith(("'", "’"))):
-            items[-1][2] += txt; items[-1][1] = t1 or items[-1][1]; continue
-        items.append([t0, t1 if t1 is not None else t0 + .3, txt])
+            txt = corr.get(round(w["d"], 2), w["m"]).strip()
+            if not txt:
+                continue
+            t0, t1 = o + max(w["d"] - a, 0), o + min(w["f"], b) - a
+            if items and items[-1][0] >= o and (txt.startswith(("'", "’")) or items[-1][2].endswith(("'", "’"))):
+                items[-1][2] += txt; items[-1][1] = t1; continue
+            items.append([t0, max(t1, t0 + .12), txt])
+        o += b - a
     gr, i = [], 0
     while i < len(items):
         g = [items[i]]
@@ -901,7 +924,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     tmp.mkdir(parents=True)
     attendre()
     # 1) montage des morceaux gardés (coupe exacte)
-    a0 = max(0, segs[0][0] - off - 2)
+    a0 = max(0, min(x for x, _ in segs) - off - 2)
     parts, fc = [], []
     for i, (a, b) in enumerate(segs):
         fc.append(f"[0:v]trim={a - off - a0:.4f}:{b - off - a0:.4f},setpts=PTS-STARTPTS,fps={fps}[v{i}];"
@@ -909,7 +932,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         parts.append(f"[v{i}][a{i}]")
     fc.append("".join(parts) + f"concat=n={len(segs)}:v=1:a=1[v][a]")
     coupe = tmp / "coupe.mkv"
-    p = lancer([ffmpeg(), "-v", "error", "-y", "-ss", f"{a0:.3f}", "-t", f"{segs[-1][1] - off - a0 + .5:.3f}", "-i", src,
+    p = lancer([ffmpeg(), "-v", "error", "-y", "-ss", f"{a0:.3f}", "-t", f"{max(y for _, y in segs) - off - a0 + .5:.3f}", "-i", src,
                 "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12",
                 "-threads", str(r["coeurs"]), "-c:a", "pcm_s16le", "-ar", "48000", coupe])
     if not coupe.exists():
