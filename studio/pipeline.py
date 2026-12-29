@@ -22,7 +22,7 @@ A = RACINE / "assets"
 M.REGLAGES.update({
     "parakeet": os.environ.get("PARAKEET", str(RACINE / "modeles" / "parakeet-tdt-0.6b-v3-int8")),
     "twitchdownloader": str(RACINE / "outils" / "TwitchDownloaderCLI"),
-    "son_photo": str(A / "appareil-photo.wav"), "sons_ouverture": str(A / "sons-ouverture"),
+    "son_photo": str(A / "appareil-photo.wav"), "sons_ouverture": str(A / "sons-ouverture"), "fin_apres": str(A / "fin-twitch.mp4"),
     "fin_mov": str(A / "fin-live.webm"), "fin_wav": str(A / "fin-live.wav"),
     "musiques": str(A / "musiques"), "police": str(A / "polices" / "LuckiestGuy-Regular.ttf"),
     "visage_modele": str(A / "modeles" / "blaze_face_short_range.tflite"),

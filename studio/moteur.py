@@ -56,6 +56,7 @@ REGLAGES = {
     "sons_ouverture": str(ICI / "sons-ouverture"),          # sons au choix pour le début (appareil-photo, fah, ...)
     "son_ouverture": "rizz",
     "fin_duree": 3.0,
+    "fin_apres": "",                                        # écran de fin plein écran (mp4 avec son) collé APRÈS le TikTok ; remplace la carte slime
     "fin_mov": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.mov"),
     "fin_wav": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.wav"),
     "musiques": str(ICI / "musiques"),                      # sous-dossiers par ambiance : drole, hype, chill, tension
@@ -1077,6 +1078,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     if not segs:
         raise RuntimeError("Rien à garder dans ce moment.")
     D = sum(b - a for a, b in segs)
+    apres = r.get("fin_apres") if mo.get("carte_fin", r["carte_fin"]) and r.get("fin_apres") and Path(r["fin_apres"]).exists() and D > 8 else None
     c = cadres(mo, vw, vh, r)
     camh, jeuh = c["camh"], c["jeuh"]
     tmp = Path(sortie).with_suffix(".tmp")
@@ -1159,7 +1161,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         fc.append("[base]null[v1]")
     cur = "v1"
     FIN_D = float(r.get("fin_duree", 3.0))
-    fin_prevu = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8
+    fin_prevu = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8 and not apres
     if titre:
         entrees += ["-loop", "1", "-t", f"{D:.3f}", "-i", tmp / "bulle.png"]
         tb0 = ouv + .05
@@ -1169,7 +1171,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         xb = int(W * (float(mo.get("titre_x", .5)) - .5))
         fc.append(f"[{cur}][bu]overlay={xb}:{yb}:enable='between(t,{tb0},{tb1 + .2})'[v2]")
         cur = "v2"; n_in += 1
-    fin_ok = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8
+    fin_ok = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8 and not apres
     FIN = float(r.get("fin_duree", 3.0))
     if fin_ok:
         entrees += (["-c:v", "libvpx-vp9"] if str(r["fin_mov"]).endswith(".webm") else []) + ["-i", r["fin_mov"]]
@@ -1214,6 +1216,19 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         prem = [l for l in txt.splitlines() if re.search(r"error|invalid|no such|unable|failed|cannot|not found|mismatch", l, re.I)][:6]
         print("FFMPEG", " ".join(str(c) for c in cmd)[:4000], file=sys.stderr)
         raise RuntimeError("Rendu impossible : " + " | ".join(prem) + " ... " + txt[-400:])
+    if apres:                                                # on colle l'écran de fin (fond noir, Twitch, FAH) après la dernière image
+        p2 = Path(sortie).with_suffix(".fin.part.mp4")
+        c2 = [ffmpeg(), "-v", "error", "-y", "-i", part, "-i", apres, "-filter_complex",
+              f"[0:v]fps={fps},format=yuv420p,setsar=1[a];[1:v]scale={W}:{H},fps={fps},format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v];"
+              "[0:a]aresample=48000[x];[1:a]aresample=48000,volume=-9dB,aformat=channel_layouts=stereo[y];[x]aformat=channel_layouts=stereo[x2];[x2][y]concat=n=2:v=0:a=1[au]",
+              "-map", "[v]", "-map", "[au]", *encodeur(), "-r", str(fps), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", p2]
+        rr = lancer(c2)
+        if rr.returncode == 0 and p2.exists():
+            part.unlink(missing_ok=True)
+            part = p2
+            D += info_video(apres)["duree"]
+        else:
+            print("écran de fin non collé :", rr.stderr.decode("utf-8", "replace")[-300:], file=sys.stderr)
     Path(sortie).unlink(missing_ok=True)
     part.replace(sortie)
     shutil.rmtree(tmp, ignore_errors=True)
