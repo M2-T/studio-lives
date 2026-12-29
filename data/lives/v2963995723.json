@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798541915.5231922,
+ "maj": 1798542672.4780939,
  "moments": [
   {
    "id": "e6768c1a",
@@ -75,21 +75,21 @@
    "jeu_nom": "VALORANT",
    "texte": "Ah double! La vie de ma mère vous avez rien vu et c'est de la photo. Victoire des attaquants C'est pas moi les gars la vie de ma mère c'est pas moi La tête d'homme c'est pas moi attendez attendez attendez attendez La tête d'homme c'est pas moi c'est pas moi c'est pas moi c'est pas moi Putain qu'est ce qu'il vient de se cantalaya",
    "visage": {
-    "x": 0.3063,
-    "y": 0.6455,
-    "l": 0.25,
-    "h": 0.4478,
-    "vus": 1
+    "x": 0.4813,
+    "y": 0.5821,
+    "l": 0.2146,
+    "h": 0.3843,
+    "vus": 3
    },
    "cam": {
-    "x": 0.0211,
-    "y": 0.1773,
+    "x": 0.0,
+    "y": 0.0,
     "l": 0.3203,
     "h": 0.3194
    },
    "video": "2-je-vous-jure-que-c-est-pas-moi.mp4",
    "duree": 12.41,
-   "rendu_le": 1798541735.029973
+   "rendu_le": 1798542672.4772296
   },
   {
    "id": "be5b668a",
