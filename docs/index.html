@@ -248,7 +248,7 @@ async function ouvrirEditeur(lv, m) {
   E = {lv, m, debut: m.debut, fin: m.fin, retraits: fusion((m.retraits || []).map(x => [...x])), vue: [m.debut - 25, m.fin + 25]};
   $('ed-titre').textContent = '#' + m.rang + ' · ' + (m.titre || '');
   const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
-  $('ed-tt').innerHTML = src ? `<video src="${esc(src)}" controls playsinline></video>` : '<div class="vide">Montage en cours…</div>';
+  $('ed-tt').innerHTML = src ? `<video src="${esc(src)}#t=1.2" controls playsinline></video>` : '<div class="vide">Montage en cours…</div>';
   if (lv.vod) { $('ed-tw').innerHTML = `<iframe src="https://player.twitch.tv/?video=v${esc(lv.vod)}&time=${esc(hms(m.debut))}&parent=${esc(location.hostname)}&autoplay=false" allowfullscreen></iframe>`; $('ed-tw-leg').textContent = 'Le passage d\'origine sur Twitch, à ' + mmss(m.debut); }
   else { $('ed-tw').innerHTML = '<div class="vide">Clip déposé : pas de live Twitch à côté</div>'; $('ed-tw-leg').textContent = ''; }
   E.tx = m.titre_x ?? .5; E.ty = m.titre_y ?? .5; E.sy = m.sous_y ?? .64; E.bouge = false;
