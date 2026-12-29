@@ -24,5 +24,45 @@
    "ambiance": "drole"
   }
  ],
- "ajouts": []
+ "ajouts": [
+  {
+   "id": "hmalade1",
+   "histoire": [
+    [
+     1354.0,
+     1365.05
+    ],
+    [
+     1662.4,
+     1668.3
+    ],
+    [
+     2021.1,
+     2026.3
+    ],
+    [
+     2048.1,
+     2051.5
+    ],
+    [
+     3451.45,
+     3455.7
+    ],
+    [
+     245.6,
+     250.95
+    ]
+   ],
+   "titre": "Je suis sorti UNE fois, voilà le résultat",
+   "legende": "Je sors jamais. Le jour où je sors… 🤒 Chaque jour de la vie on survit.",
+   "hashtags": [
+    "#valorant",
+    "#twitch",
+    "#streamer",
+    "#malade",
+    "#fyp"
+   ],
+   "ambiance": "drole"
+  }
+ ]
 }
