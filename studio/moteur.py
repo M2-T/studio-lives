@@ -41,7 +41,7 @@ REGLAGES = {
     "jeu_zoom": 1.0,
     "silences": True, "musique": True, "musique_db": -21, "carte_fin": True, "ouverture": True, "sous_titres": True,
     "accroche": True,                                       # le TikTok s'ouvre sur 2 s du pic, puis reprend depuis le début
-    "titre_tout": True,                                     # titre affiché pendant tout le TikTok
+    "titre_tout": False,                                     # titre affiché pendant tout le TikTok
     "titre_y": 0.42,                                        # centre de la bulle (fraction de la hauteur)
     "auto": True,                                           # dès qu'un live Twitch est fini : analyse + export tout seuls
     "auto_jours": 4,
