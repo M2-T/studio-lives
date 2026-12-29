@@ -1220,7 +1220,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         p2 = Path(sortie).with_suffix(".fin.part.mp4")
         c2 = [ffmpeg(), "-v", "error", "-y", "-i", part, "-i", apres, "-filter_complex",
               f"[0:v]fps={fps},format=yuv420p,setsar=1[a];[1:v]scale={W}:{H},fps={fps},format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v];"
-              "[0:a]aresample=48000[x];[1:a]aresample=48000,volume=-9dB,aformat=channel_layouts=stereo[y];[x]aformat=channel_layouts=stereo[x2];[x2][y]concat=n=2:v=0:a=1[au]",
+              "[0:a]aresample=48000[x];[1:a]aresample=48000,volume=-5dB,aformat=channel_layouts=stereo[y];[x]aformat=channel_layouts=stereo[x2];[x2][y]concat=n=2:v=0:a=1[au]",
               "-map", "[v]", "-map", "[au]", *encodeur(), "-r", str(fps), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", p2]
         rr = lancer(c2)
         if rr.returncode == 0 and p2.exists():
