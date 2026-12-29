@@ -150,4 +150,4 @@ jobs:
           git config user.name "Studio Lives"
           git config user.email "studio-lives@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -qm "Studio : $ACTION ${LIVE}${LIEN}" && git pull -q --rebase -X theirs && git push -q)
+          git diff --cached --quiet || (git commit -qm "Studio : $ACTION ${LIVE}${LIEN}" && (git pull -q --rebase -X theirs || (git status --porcelain | awk '/^(DU|UD|AU|UA) /{print $2}' | xargs -r git add && GIT_EDITOR=true git rebase --continue)) && git push -q)
