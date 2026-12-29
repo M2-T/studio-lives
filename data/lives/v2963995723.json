@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798555507.6727962,
+ "maj": 1798556450.0618052,
  "moments": [
   {
    "id": "e6768c1a",
@@ -65,8 +65,8 @@
     ]
    ],
    "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
-   "duree": 25.69,
-   "rendu_le": 1798555166.4182894
+   "duree": 27.99,
+   "rendu_le": 1798555912.6162558
   },
   {
    "id": "be5b668a",
@@ -101,8 +101,8 @@
    "ambiance": "hype",
    "sans_visage": [],
    "video": "3-missile-lance-accrochez-les-crampons.mp4",
-   "duree": 28.41,
-   "rendu_le": 1798555267.7561612
+   "duree": 30.71,
+   "rendu_le": 1798556065.2460551
   },
   {
    "id": "8cb159c5",
@@ -142,8 +142,8 @@
     ]
    ],
    "video": "4-la-meilleure-equipe-de-l-histoire-ou-pas.mp4",
-   "duree": 29.73,
-   "rendu_le": 1798555367.0216353
+   "duree": 32.03,
+   "rendu_le": 1798556213.443344
   },
   {
    "id": "4a0a336d",
@@ -183,8 +183,8 @@
     ]
    ],
    "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
-   "duree": 25.12,
-   "rendu_le": 1798555454.8879135
+   "duree": 27.42,
+   "rendu_le": 1798556341.6329727
   },
   {
    "id": "802023c7",
@@ -216,8 +216,43 @@
    "ambiance": "tension",
    "sans_visage": [],
    "video": "6-dernier-en-vie-ultime-pret-je-vais-serre.mp4",
-   "duree": 13.87,
-   "rendu_le": 1798555507.6718605
+   "duree": 16.17,
+   "rendu_le": 1798556418.0244665
+  },
+  {
+   "id": "988d3fe8",
+   "rang": 7,
+   "debut": 7154.66,
+   "fin": 7173.21,
+   "note_finale": 9.5,
+   "titre": "Déception dans Valorant",
+   "legende": "Ahaha #déception",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#streaming",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Attendez Je sais pas j'ai pas la vision, grave la fin d'atteindre une rogue ou primordium qui vient jamais. Ah j'avoue c'est relou",
+   "visage": {
+    "x": 0.4667,
+    "y": 0.597,
+    "l": 0.1937,
+    "h": 0.347,
+    "vus": 2
+   },
+   "sans_visage": [
+    [
+     7154.16,
+     7168.16
+    ]
+   ],
+   "video": "7-deception-dans-valorant.mp4",
+   "duree": 7.39,
+   "rendu_le": 1798556450.0603352
   }
  ],
  "reserve": [
@@ -254,26 +289,6 @@
     "#m2zoo",
     "#valorant",
     "#valorantfr",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": null
-  },
-  {
-   "id": "988d3fe8",
-   "debut": 7154.66,
-   "fin": 7173.21,
-   "pic": null,
-   "titre": "Déception dans Valorant",
-   "texte": "Attendez Je sais pas j'ai pas la vision, grave la fin d'atteindre une rogue ou primordium qui vient jamais. Ah j'avoue c'est relou",
-   "note_finale": 9.5,
-   "legende": "Ahaha #déception",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#streaming",
     "#twitch",
     "#pourtoi"
    ],
