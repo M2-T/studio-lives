@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798538595.790811,
+ "maj": 1798540917.2031016,
  "moments": [
   {
    "id": "e6768c1a",
@@ -30,8 +30,8 @@
    "fin": 1720.09,
    "pic": 1715,
    "note_finale": 14.63,
-   "titre": "J'ai fait une faille grave",
-   "legende": "Oh lala... 😱",
+   "titre": "Ultime prêt, plus qu'un ennemi",
+   "legende": "Le moment où tu sais que c'est fini pour lui 🪑",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -50,9 +50,9 @@
     "h": 0.3769,
     "vus": 3
    },
-   "video": "1-j-ai-fait-une-faille-grave.mp4",
-   "duree": 13.21,
-   "rendu_le": 1798538409.0059004
+   "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
+   "duree": 14.67,
+   "rendu_le": 1798540731.537371
   },
   {
    "id": "40bd0994",
@@ -61,8 +61,8 @@
    "fin": 2157.09,
    "pic": 2150,
    "note_finale": 12.78,
-   "titre": "Victoire des attaquants, c'est pas moi",
-   "legende": "Le live continue... #Valorant #LiveStream #Streamers",
+   "titre": "Je vous jure que c'est pas moi",
+   "legende": "La vie de ma mère, vous avez rien vu 😭",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -87,9 +87,9 @@
     "l": 0.3203,
     "h": 0.3194
    },
-   "video": "2-victoire-des-attaquants-c-est-pas-moi.mp4",
-   "duree": 12.41,
-   "rendu_le": 1798538455.12434
+   "video": "2-je-vous-jure-que-c-est-pas-moi.mp4",
+   "duree": 15.07,
+   "rendu_le": 1798540778.599524
   },
   {
    "id": "be5b668a",
@@ -98,8 +98,8 @@
    "fin": 7312.65,
    "pic": 7301,
    "note_finale": 11.33,
-   "titre": "M2 envoie du gros job dans VALORANT",
-   "legende": "Ah oui ?",
+   "titre": "Missile lancé, accrochez les crampons",
+   "legende": "Quand l'équipe envoie enfin 🚀",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -118,9 +118,9 @@
     "h": 0.3414,
     "vus": 8
    },
-   "video": "3-m2-envoie-du-gros-job-dans-valorant.mp4",
-   "duree": 7.07,
-   "rendu_le": 1798538484.2270844
+   "video": "3-missile-lance-accrochez-les-crampons.mp4",
+   "duree": 8.37,
+   "rendu_le": 1798540811.304055
   },
   {
    "id": "8cb159c5",
@@ -129,8 +129,8 @@
    "fin": 7668.47,
    "pic": 7661,
    "note_finale": 12.36,
-   "titre": "Début d'un live déraille",
-   "legende": "🔥",
+   "titre": "La meilleure équipe de l'histoire… ou pas",
+   "legende": "Personne ne rentre, PERSONNE 💀",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -149,9 +149,9 @@
     "h": 0.3396,
     "vus": 6
    },
-   "video": "4-debut-d-un-live-deraille.mp4",
-   "duree": 12.98,
-   "rendu_le": 1798538535.7164505
+   "video": "4-la-meilleure-equipe-de-l-histoire-ou-pas.mp4",
+   "duree": 14.68,
+   "rendu_le": 1798540860.761615
   },
   {
    "id": "4a0a336d",
@@ -160,8 +160,8 @@
    "fin": 8412.41,
    "pic": 8403,
    "note_finale": 13.59,
-   "titre": "Coup de cœur en live Valorteam",
-   "legende": "Coup de cœur en live Valorteam 🤚",
+   "titre": "Dernier en vie, mon PC va exploser",
+   "legende": "Moment décisif, je vous le dis gentiment 😤",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -180,9 +180,9 @@
     "h": 0.3806,
     "vus": 4
    },
-   "video": "5-coup-de-c-ur-en-live-valorteam.mp4",
-   "duree": 16.67,
-   "rendu_le": 1798538595.7896621
+   "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
+   "duree": 18.97,
+   "rendu_le": 1798540917.2024372
   }
  ],
  "reserve": [
@@ -190,6 +190,7 @@
    "id": "eae725d9",
    "debut": 7057.92,
    "fin": 7078.15,
+   "pic": null,
    "titre": "Je suis fou de VALORANT",
    "texte": "Les gars. Dans tous les corée d'ailleurs. Non. Ah putain je m'en joue la langue. Moi vraiment je la kiffe trop. Je",
    "note_finale": 10.98,
@@ -208,6 +209,7 @@
    "id": "802023c7",
    "debut": 872.32,
    "fin": 890.87,
+   "pic": null,
    "titre": "Spike à terre, dernière occasion pour serrer",
    "texte": "Spike à terre au a mon ultime est prêt. Dernier joueur en vie Vas-y je vais serrer au nom de jeu je vais serrer je me suis fait de jouer bandit frère Bien joué ça, bien joué Nice avec un dame",
    "note_finale": 10.85,
@@ -226,6 +228,7 @@
    "id": "0579512e",
    "debut": 5279.88,
    "fin": 5305.35,
+   "pic": null,
    "titre": "La chasse commence",
    "texte": "Mais je vais péter les ponts les messages qu'elles sont de... J'ai le spike! Je vous trouverai. La chasse commence! Donnez-moi une cible.",
    "note_finale": 10.76,
@@ -243,6 +246,7 @@
    "id": "988d3fe8",
    "debut": 7154.66,
    "fin": 7173.21,
+   "pic": null,
    "titre": "Déception dans Valorant",
    "texte": "Attendez Je sais pas j'ai pas la vision, grave la fin d'atteindre une rogue ou primordium qui vient jamais. Ah j'avoue c'est relou",
    "note_finale": 9.5,
@@ -261,6 +265,7 @@
    "id": "2fe9a7b8",
    "debut": 7766.22,
    "fin": 7784.77,
+   "pic": null,
    "titre": "Soigneuse abattue, je suis en moi",
    "texte": "Oui, ça fera l'affaire. Soigneuse abattu. Y'a quelqu'un en moi.",
    "note_finale": 9.46,
@@ -279,6 +284,7 @@
    "id": "dca6184e",
    "debut": 243.68,
    "fin": 267.35,
+   "pic": null,
    "titre": "Gars, on est complètement foutus",
    "texte": "On side. A lie. A lie. Ok les gars on est foutu les gars on est foutu on est foutu Oh là qu'est-ce qu'il y a Attendez j'ai un petit problème Attendez faut que je limite un truc Attendez attendez paniquez pas C'est après un game paniquez pas Je me limite à 300 FPS Je t'es vomi dessus Non mais les gars les gars les gars les gars les gars Les gars commencez",
    "note_finale": 8.97,
@@ -297,6 +303,7 @@
    "id": "2aa93e80",
    "debut": 62.36,
    "fin": 86.73,
+   "pic": null,
    "titre": "Petit Live en Détente",
    "texte": "vous avez pas commencé ça fait autant je pas stream ça fait autant stream ça dit quoi les gars wesh quel bail attendez juste je regarde un truc vite fait wesh mais pourquoi il bug même mon téléphone il bug ce babier Petit live en détente. Non, je",
    "note_finale": 8.7,
@@ -316,6 +323,7 @@
    "id": "3bd14277",
    "debut": 5645.54,
    "fin": 5671.91,
+   "pic": null,
    "titre": "Recharge et défie mon ennemi",
    "texte": "Et je cherche pas plus qu'un ennemi. Je recharge. Tu bugs je sais frère mais vas-y gros. La vie de la merde, oh la besoin des gommes,",
    "note_finale": 8.68,
@@ -334,6 +342,7 @@
    "id": "cb8516b6",
    "debut": 5803.8,
    "fin": 5830.53,
+   "pic": null,
    "titre": "Si vous me le permettez, je vais passer devant",
    "texte": "Si vous me le permettez, je vais passer devant et réduire leur nombre.",
    "note_finale": 8.17,
@@ -351,6 +360,7 @@
    "id": "45780bf8",
    "debut": 3051.24,
    "fin": 3069.79,
+   "pic": null,
    "titre": "Arrête, c'était deux, wesh vas-y, je peux plus jouer",
    "texte": "Vision réduite Spike Vision réduite. Arrête, c'était deux, wesh vas-y, je peux plus jouer de merde. Ok, mon ultime est prêt. La golam terrain! T'as vu ça du quoi les gars? T'as un glucide Wallah?",
    "note_finale": 8.05,
@@ -369,6 +379,7 @@
    "id": "8c6a0fee",
    "debut": 8781.78,
    "fin": 8805.57,
+   "pic": null,
    "titre": "M2, le cryptomane de VALORANT",
    "texte": "fodis. What cipher, what you never call bro.",
    "note_finale": 8.01,
@@ -388,6 +399,7 @@
    "id": "6929c9ec",
    "debut": 655.4,
    "fin": 674.83,
+   "pic": null,
    "titre": "Wesh mais c'est quoi cette chaîne de merde?",
    "texte": "Tu te vomites fum, jette les mots par terre hein, t'inquiète pas, on va essayer de les trier pour comprendre ce que je suis mis depuis tout à l'heure sage. Les gars la vie de ma mère je suis en 06. Mais c'est quoi qui va pas dans ma vie aujourd'hui? Je suis valuz ou valorant M2. Ah non mais attendez là, par là. Wesh mais c'est quoi cette chaîne de merde?",
    "note_finale": 7.65,
@@ -402,5 +414,6 @@
    ],
    "jeu_nom": "VALORANT"
   }
- ]
+ ],
+ "titres_claude": true
 }
