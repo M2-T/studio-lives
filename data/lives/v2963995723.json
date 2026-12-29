@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798558753.3280206,
+ "maj": 1798561006.600142,
  "moments": [
   {
    "id": "e6768c1a",
@@ -66,7 +66,7 @@
    ],
    "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
    "duree": 27.99,
-   "rendu_le": 1798557325.5008528
+   "rendu_le": 1798560185.966181
   },
   {
    "id": "be5b668a",
@@ -102,7 +102,7 @@
    "sans_visage": [],
    "video": "3-missile-lance-accrochez-les-crampons.mp4",
    "duree": 30.71,
-   "rendu_le": 1798557484.539155
+   "rendu_le": 1798560388.9857793
   },
   {
    "id": "8cb159c5",
@@ -143,7 +143,7 @@
    ],
    "video": "4-la-meilleure-equipe-de-l-histoire-ou-pas.mp4",
    "duree": 32.03,
-   "rendu_le": 1798557638.8758173
+   "rendu_le": 1798560585.4860597
   },
   {
    "id": "4a0a336d",
@@ -184,7 +184,7 @@
    ],
    "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
    "duree": 27.42,
-   "rendu_le": 1798557773.7932458
+   "rendu_le": 1798560756.2248619
   },
   {
    "id": "802023c7",
@@ -217,7 +217,7 @@
    "sans_visage": [],
    "video": "6-dernier-en-vie-ultime-pret-je-vais-serre.mp4",
    "duree": 16.17,
-   "rendu_le": 1798557854.8755586
+   "rendu_le": 1798560858.112927
   },
   {
    "id": "988d3fe8",
@@ -252,7 +252,7 @@
    ],
    "video": "7-le-retour-du-rpc-comme-a-l-epoque.mp4",
    "duree": 7.39,
-   "rendu_le": 1798558685.714277
+   "rendu_le": 1798560899.5591679
   },
   {
    "id": "0579512e",
@@ -281,7 +281,41 @@
    "sans_visage": [],
    "video": "8-je-me-suis-trompe-de-touche.mp4",
    "duree": 13.77,
-   "rendu_le": 1798558753.3272555
+   "rendu_le": 1798560986.3324907
+  },
+  {
+   "id": "cb8516b6",
+   "rang": 9,
+   "debut": 5803.8,
+   "fin": 5830.53,
+   "note_finale": 8.17,
+   "titre": "Si vous me le permettez, je vais passer devant",
+   "legende": "Si vous me le permettez, je vais passer devant",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Si vous me le permettez, je vais passer devant et réduire leur nombre.",
+   "visage": {
+    "x": 0.5031,
+    "y": 0.6866,
+    "l": 0.1958,
+    "h": 0.3507,
+    "vus": 2
+   },
+   "sans_visage": [
+    [
+     5806.3,
+     5826.3
+    ]
+   ],
+   "video": "9-si-vous-me-le-permettez-je-vais-passer-d.mp4",
+   "duree": 4.31,
+   "rendu_le": 1798561006.5988104
   }
  ],
  "reserve": [
@@ -380,25 +414,6 @@
     "#valorant",
     "#valorantfr",
     "#live",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": null
-  },
-  {
-   "id": "cb8516b6",
-   "debut": 5803.8,
-   "fin": 5830.53,
-   "pic": null,
-   "titre": "Si vous me le permettez, je vais passer devant",
-   "texte": "Si vous me le permettez, je vais passer devant et réduire leur nombre.",
-   "note_finale": 8.17,
-   "legende": "Si vous me le permettez, je vais passer devant",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
     "#twitch",
     "#pourtoi"
    ],
