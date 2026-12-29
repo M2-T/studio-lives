@@ -1,0 +1,32 @@
+{
+ "live": {
+  "titres_claude": true
+ },
+ "moments": [
+  {
+   "id": "e6768c1a",
+   "debut": 1693.84,
+   "fin": 1739.83,
+   "retraits": []
+  },
+  {
+   "id": "be5b668a",
+   "debut": 7276.74,
+   "fin": 7312.65,
+   "retraits": []
+  },
+  {
+   "id": "8cb159c5",
+   "debut": 7632.56,
+   "fin": 7684.49,
+   "retraits": []
+  },
+  {
+   "id": "4a0a336d",
+   "debut": 8382.14,
+   "fin": 8417.69,
+   "retraits": []
+  }
+ ],
+ "ajouts": []
+}
