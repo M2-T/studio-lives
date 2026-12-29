@@ -26,6 +26,7 @@ M.REGLAGES.update({
     "fin_mov": str(A / "fin-live.webm"), "fin_wav": str(A / "fin-live.wav"),
     "musiques": str(A / "musiques"), "police": str(A / "polices" / "LuckiestGuy-Regular.ttf"),
     "visage_modele": str(A / "modeles" / "blaze_face_short_range.tflite"),
+    "diarisation": str(RACINE / "modeles" / "diarisation"),
     "attendre_jeu": False, "coeurs": os.cpu_count() or 2,
 })
 import studio_lives as S  # noqa: E402
@@ -36,7 +37,7 @@ DATA = RACINE / "data" / "lives"
 DATA.mkdir(parents=True, exist_ok=True)
 CHAMPS = ("id", "rang", "debut", "fin", "pic", "note_finale", "titre", "legende", "hashtags", "jeu_nom", "texte", "retraits", "marqueurs",
           "corrections", "silences", "musique", "carte_fin", "ouverture", "sous_titres", "cam_zoom", "jeu_zoom", "jeu_x", "cam_part",
-          "titre_tout", "titre_y", "visage", "cam", "accroche")
+          "titre_tout", "titre_y", "visage", "cam", "accroche", "ambiance", "dialogue", "musique_fichier")
 
 
 def publier(lid):
@@ -59,7 +60,7 @@ def publier(lid):
             for k in ("video", "duree", "rendu_le"):
                 if k in anciens[m["id"]]: d[k] = anciens[m["id"]][k]
         res["moments"].append(d)
-    res["reserve"] = [{k: m.get(k) for k in ("id", "debut", "fin", "pic", "titre", "texte", "note_finale", "legende", "hashtags", "jeu_nom")}
+    res["reserve"] = [{k: m.get(k) for k in ("id", "debut", "fin", "pic", "titre", "texte", "note_finale", "legende", "hashtags", "jeu_nom", "dialogue")}
                       for m in lv.get("reserve", [])]
     M.ecrire_json(DATA / f"{lid}.json", res)
     t = S.dossier(lid) / "transcription.json"

@@ -55,7 +55,8 @@ REGLAGES = {
     "son_photo": str(BASE / "sons" / "appareil-photo.wav"),
     "fin_mov": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.mov"),
     "fin_wav": str(BASE / "ClipsTwitch" / "habillage" / "fin-live.wav"),
-    "musiques": str(ICI / "musiques"),
+    "musiques": str(ICI / "musiques"),                      # sous-dossiers par ambiance : drole, hype, chill, tension
+    "diarisation": str(BASE / "modeles" / "diarisation"),   # qui parle (M2 seul ou en discussion)
     "police": str(ICI / "ui" / "polices" / "LuckiestGuy-Regular.ttf"),
     "visage_modele": str(ICI / "modeles" / "blaze_face_short_range.tflite"),
 }
@@ -898,14 +899,72 @@ def encodeur():
     return _enc
 
 
+AMBIANCES = ("drole", "hype", "chill", "tension")
+
+
+def ambiance(mo):
+    """L'ambiance musicale d'un moment : choisie par Claude, sinon devinée à partir de ce qui est dit."""
+    a = mo.get("ambiance")
+    if a in AMBIANCES:
+        return a
+    t = mo.get("texte") or ""
+    n = {"drole": 2 * len(RIRE.findall(t)) + (1 if (mo.get("dialogue") or {}).get("discussion") else 0),
+         "hype": len(re.findall(r"\b(ace|clutch|one ?tap|kill|tu[eé]|abattu|gagn|victoire|missile|ultime|envoie)", t, re.I)),
+         "tension": len(re.findall(r"\b(dernier|derni[eè]re|seul|1 ?v ?[1-5]|spike|peur|attention|vite)", t, re.I)),
+         "chill": 0}
+    m = max(n, key=n.get)
+    return m if n[m] > 0 else "drole"
+
+
 def choisir_musique(mo, r):
     d = Path(r["musiques"])
     if mo.get("musique_fichier") and (d / mo["musique_fichier"]).exists():
         return d / mo["musique_fichier"]
-    ms = sorted([f for f in d.glob("*") if f.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg")]) if d.exists() else []
+    ext = (".mp3", ".wav", ".m4a", ".ogg")
+    ms = sorted(f for f in (d / ambiance(mo)).glob("*") if f.suffix.lower() in ext) if (d / ambiance(mo)).exists() else []
+    if not ms:
+        ms = sorted(f for f in d.rglob("*") if f.suffix.lower() in ext) if d.exists() else []
     if not ms:
         return None
-    return ms[hash(mo["id"]) % len(ms)]
+    return ms[sum(map(ord, mo["id"])) % len(ms)]                 # toujours la même pour un moment (hash() change à chaque lancement)
+
+
+_diar = None
+
+
+def dialogue(wav, a, b):
+    """Qui parle entre a et b (secondes du live) : nombre de voix, nombre d'échanges. {} si le modèle manque."""
+    global _diar
+    d = Path(reglages()["diarisation"])
+    if _diar is None:
+        _diar = False
+        try:
+            import sherpa_onnx as so
+            seg, emb = d / "segmentation.int8.onnx", d / "voix.onnx"
+            if seg.exists() and emb.exists():
+                n = int(reglages()["coeurs"])
+                cfg = so.OfflineSpeakerDiarizationConfig(
+                    segmentation=so.OfflineSpeakerSegmentationModelConfig(
+                        pyannote=so.OfflineSpeakerSegmentationPyannoteModelConfig(model=str(seg)), num_threads=n),
+                    embedding=so.SpeakerEmbeddingExtractorConfig(model=str(emb), num_threads=n),
+                    clustering=so.FastClusteringConfig(num_clusters=-1, threshold=0.6), min_duration_on=0.3, min_duration_off=0.5)
+                _diar = so.OfflineSpeakerDiarization(cfg)
+        except Exception:  # noqa
+            _diar = False
+    if not _diar:
+        return {}
+    x = lire_wav(wav)
+    y = np.asarray(x[int(a * HZ):int(b * HZ)], np.float32) / 32768
+    if len(y) < HZ * 3:
+        return {}
+    segs = [(s.start + a, s.end + a, s.speaker) for s in _diar.process(y).sort_by_start_time()]
+    temps = {}
+    for s0, s1, k in segs:
+        temps[k] = temps.get(k, 0) + s1 - s0
+    voix = [k for k, t in temps.items() if t >= 2.5]
+    tours = sum(1 for u, v in zip(segs, segs[1:]) if u[2] != v[2] and u[2] in voix and v[2] in voix)
+    return {"voix": len(voix), "tours": tours, "discussion": len(voix) >= 2 and tours >= 3,
+            "seg": [[round(s0, 2), round(s1, 2), k] for s0, s1, k in segs]}
 
 
 def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None):

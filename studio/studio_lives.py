@@ -215,7 +215,17 @@ def analyser(lid, _=None):
         a = max(0, (ws[0]["d"] - .3) if ws else 0)
         cands = [{"pic": int(duree / 2), "debut": round(a, 2), "fin": round(duree, 2), "note": 1.0}]
     else:
-        cands = M.choisir(n["score"], ws, duree, int(r["nb_moments"]) + 4, r["duree_min"], r["duree_max"], reserve=8)
+        cands = M.choisir(n["score"], ws, duree, int(r["nb_moments"]) + 6, r["duree_min"], r["duree_max"], reserve=10)
+    # qui parle : un vrai échange (pote en vocal, chat lu à voix haute et réponse) vaut souvent plus qu'un monologue
+    etat(lid, "moments", .5, "Qui parle dans chaque moment")
+    for c in cands:
+        try:
+            c["dialogue"] = M.dialogue(wav, c["debut"], c["fin"])
+        except Exception:  # noqa
+            c["dialogue"] = {}
+        if c["dialogue"].get("discussion"):
+            c["note"] = round(c["note"] + .4 + .05 * min(c["dialogue"]["tours"], 8), 2)
+        c.pop("seg", None)
     # IA locale (Ollama) : note + titre + légende ; sinon titres de secours
     etat(lid, "titres", 0, "Titres et hashtags")
     with M.IALocale():

@@ -74,7 +74,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: modeles
-          key: parakeet-v3-int8
+          key: modeles-v2-parakeet-diarisation
 
       - name: Télécharger les modèles et TwitchDownloader
         if: steps.tri.outputs.go == '1'
@@ -85,18 +85,16 @@ jobs:
             mv modeles/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 "$PARAKEET"
           fi
           ls "$PARAKEET"
+          if [ ! -f modeles/diarisation/voix.onnx ]; then
+            mkdir -p modeles/diarisation
+            curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2 | tar xj -C modeles/diarisation
+            mv modeles/diarisation/sherpa-onnx-pyannote-segmentation-3-0/model.int8.onnx modeles/diarisation/segmentation.int8.onnx
+            rm -rf modeles/diarisation/sherpa-onnx-pyannote-segmentation-3-0
+            curl -sL -o modeles/diarisation/voix.onnx https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+          fi
+          ls modeles/diarisation
           u=$(gh api repos/lay295/TwitchDownloader/releases/latest --jq '.assets[] | select(.name | test("CLI.*Linux-x64")) | .browser_download_url' | head -1)
           curl -sL -o td.zip "$u" && unzip -oq td.zip -d outils && chmod +x outils/TwitchDownloaderCLI && rm td.zip
-
-      - name: Musiques libres de droits (CC0, freepd.com)
-        if: steps.tri.outputs.go == '1'
-        continue-on-error: true
-        run: |
-          mkdir -p assets/musiques
-          curl -s https://freepd.com/upbeat.php | grep -oE 'music/[^"]+\.mp3' | sort -u | shuf -n 5 | while read -r m; do
-            curl -sfL -o "assets/musiques/$(basename "$m" | tr ' ' '_')" "https://freepd.com/$m" || true
-          done
-          ls -la assets/musiques
 
       - name: Titres (IA locale, gardée en cache)
         if: steps.tri.outputs.go == '1'
