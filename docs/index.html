@@ -162,7 +162,7 @@ function carte(lv, m) {
   const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
   const tags = (m.hashtags || []).join(' ');
   return `<article class="tk" data-k="${esc(k)}">
-   <div class="vid">${src ? `<video src="${esc(src)}" controls playsinline preload="metadata"></video>` : `<div class="vide">Montage en cours…</div>`}<span class="num">#${esc(m.rang)}</span></div>
+   <div class="vid">${src ? `<video src="${esc(src)}#t=1.2" controls playsinline preload="metadata"></video>` : `<div class="vide">Montage en cours…</div>`}<span class="num">#${esc(m.rang)}</span></div>
    <div class="corps">
     <div class="titre">${esc(m.titre)}</div>
     <div class="leg">${esc(m.legende || '')}</div>
