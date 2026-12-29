@@ -767,9 +767,11 @@ def chercher_cam(fichier, t0, t1, vw, vh, cam):
             pts.append(max(v, key=lambda f: f[2] * f[3])[:2])
     if not pts:
         return cam, False
+    dans = [cam["x"] <= x <= cam["x"] + cam["l"] and cam["y"] <= y <= cam["y"] + cam["h"] for x, y in pts]
+    if any(dans) or len(pts) < 4:                           # vu au moins une fois à sa place, ou trop peu de preuves : on ne bouge pas
+        return cam, True
     fx, fy = np.median(np.array(pts), axis=0)
-    dedans = cam["x"] <= fx <= cam["x"] + cam["l"] and cam["y"] <= fy <= cam["y"] + cam["h"]
-    if dedans:
+    if np.std(np.array(pts), axis=0).max() > .08:           # visages à des endroits différents : pas une vraie autre scène
         return cam, True
     nx = min(max(fx - cam["l"] / 2, 0), 1 - cam["l"])
     ny = min(max(fy - cam["h"] / 2, 0), 1 - cam["h"])
