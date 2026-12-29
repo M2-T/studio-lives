@@ -911,7 +911,7 @@ def bulle(texte, sortie, police):
     from PIL import Image, ImageDraw, ImageFont
     import textwrap
     pt = Path(police).with_name("Inter-SemiBold.otf")
-    T = 60
+    T = 72
     font = ImageFont.truetype(str(pt if pt.exists() else police), T)
     emo = next((f for f in EMOJI_POLICES if Path(f).exists()), None)
     efont = None
@@ -923,7 +923,7 @@ def bulle(texte, sortie, police):
     texte = texte.replace("\ufe0f", "")
     if not efont:
         texte = "".join(c for c in texte if not _est_emoji(c)).strip()
-    lignes = texte.split("|") if "|" in texte else textwrap.wrap(texte, 25) or [""]
+    lignes = texte.split("|") if "|" in texte else textwrap.wrap(texte, 24) or [""]
     d0 = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 
     def morceaux(l):
@@ -939,7 +939,7 @@ def bulle(texte, sortie, police):
 
     def larg(l):
         return sum(d0.textlength(x, font=font) if k == "t" else T * 1.08 for k, x in morceaux(l))
-    lh, padx, ray = 86, 30, 24
+    lh, padx, ray = 102, 34, 28
     ws = [larg(l) for l in lignes]
     hh = lh * len(lignes) + 40
     img = Image.new("RGBA", (W, hh), (0, 0, 0, 0))
