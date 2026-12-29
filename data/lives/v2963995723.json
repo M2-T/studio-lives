@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798550110.964521,
+ "maj": 1798555507.6727962,
  "moments": [
   {
    "id": "e6768c1a",
@@ -30,7 +30,7 @@
    "fin": 1739.83,
    "pic": 1715,
    "note_finale": 14.63,
-   "titre": "Ultime prêt, plus qu'un ennemi",
+   "titre": "Ultime prêt, plus qu'un ennemi 😤",
    "legende": "Le moment où tu sais que c'est fini pour lui 🪑",
    "hashtags": [
     "#m2zoo",
@@ -44,6 +44,8 @@
    "jeu_nom": "VALORANT",
    "texte": "Oh lala ultime prêt Spy Cater au A. Plus qu'un ennemi. Parfait. J'ai dit c'est la chaise. En fait, je recharge.",
    "retraits": [],
+   "titre_tout": false,
+   "titre_y": 0.5,
    "visage": {
     "x": 0.4333,
     "y": 0.7593,
@@ -64,7 +66,7 @@
    ],
    "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
    "duree": 25.69,
-   "rendu_le": 1798549689.9642904
+   "rendu_le": 1798555166.4182894
   },
   {
    "id": "be5b668a",
@@ -73,7 +75,7 @@
    "fin": 7312.65,
    "pic": 7301,
    "note_finale": 11.33,
-   "titre": "Missile lancé, accrochez les crampons",
+   "titre": "Missile lancé, accrochez les crampons 🚀",
    "legende": "Quand l'équipe envoie enfin 🚀",
    "hashtags": [
     "#m2zoo",
@@ -87,6 +89,8 @@
    "jeu_nom": "VALORANT",
    "texte": "là? Oh la la la la comment ça envoie. Accroche les crampons. Missile lancé",
    "retraits": [],
+   "titre_tout": false,
+   "titre_y": 0.5,
    "visage": {
     "x": 0.4719,
     "y": 0.6054,
@@ -98,7 +102,7 @@
    "sans_visage": [],
    "video": "3-missile-lance-accrochez-les-crampons.mp4",
    "duree": 28.41,
-   "rendu_le": 1798549816.5433593
+   "rendu_le": 1798555267.7561612
   },
   {
    "id": "8cb159c5",
@@ -107,7 +111,7 @@
    "fin": 7684.49,
    "pic": 7661,
    "note_finale": 12.36,
-   "titre": "La meilleure équipe de l'histoire… ou pas",
+   "titre": "La meilleure équipe de l'histoire… ou pas 💀",
    "legende": "Personne ne rentre, PERSONNE 💀",
    "hashtags": [
     "#m2zoo",
@@ -121,6 +125,8 @@
    "jeu_nom": "VALORANT",
    "texte": "Booster ce mètre 84 992. Ah c'est arrête, arrête, moi du fort plus, je vais noircir, arrête. J'ai la meilleure équipe de l'histoire, personne comme. C'est la meilleure équipe. C'est la meilleure équipe que j'ai depuis le début du live, mais y'a personne qui part dedans.",
    "retraits": [],
+   "titre_tout": false,
+   "titre_y": 0.5,
    "visage": {
     "x": 0.4292,
     "y": 0.6455,
@@ -137,7 +143,7 @@
    ],
    "video": "4-la-meilleure-equipe-de-l-histoire-ou-pas.mp4",
    "duree": 29.73,
-   "rendu_le": 1798549937.8897436
+   "rendu_le": 1798555367.0216353
   },
   {
    "id": "4a0a336d",
@@ -146,7 +152,7 @@
    "fin": 8417.69,
    "pic": 8403,
    "note_finale": 13.59,
-   "titre": "Dernier en vie, mon PC va exploser",
+   "titre": "Dernier en vie, mon PC va exploser 😭",
    "legende": "Moment décisif, je vous le dis gentiment 😤",
    "hashtags": [
     "#m2zoo",
@@ -160,6 +166,8 @@
    "jeu_nom": "VALORANT",
    "texte": "Spy Cater O B Le quartier d'en face café nous dernier joueur Non mais c'est une blague Moment décisif Les gars mon PC va exploser Je vous le dis gentiment il a doigtué Il a à doigts de la mort de la mort Ne mourrez pas C'est leur vie que je veux Je suis tellement le plus grand cipher d'histoire",
    "retraits": [],
+   "titre_tout": false,
+   "titre_y": 0.5,
    "visage": {
     "x": 0.5281,
     "y": 0.5877,
@@ -176,7 +184,7 @@
    ],
    "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
    "duree": 25.12,
-   "rendu_le": 1798550044.839691
+   "rendu_le": 1798555454.8879135
   },
   {
    "id": "802023c7",
@@ -184,7 +192,7 @@
    "debut": 872.32,
    "fin": 890.87,
    "note_finale": 10.85,
-   "titre": "Dernier en vie, ultime prêt, je vais serrer",
+   "titre": "Dernier en vie, ultime prêt, je vais serrer 😤",
    "legende": "Spike à terre, dernière chance 😤",
    "hashtags": [
     "#m2zoo",
@@ -196,6 +204,8 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "Spike à terre au a mon ultime est prêt. Dernier joueur en vie Vas-y je vais serrer au nom de jeu je vais serrer je me suis fait de jouer bandit frère Bien joué ça, bien joué Nice avec un dame",
+   "titre_tout": false,
+   "titre_y": 0.5,
    "visage": {
     "x": 0.4927,
     "y": 0.7463,
@@ -207,7 +217,7 @@
    "sans_visage": [],
    "video": "6-dernier-en-vie-ultime-pret-je-vais-serre.mp4",
    "duree": 13.87,
-   "rendu_le": 1798550110.9632876
+   "rendu_le": 1798555507.6718605
   }
  ],
  "reserve": [
