@@ -1,0 +1,28 @@
+{
+ "live": {
+  "titres_claude": true
+ },
+ "moments": [
+  {
+   "id": "86b3b812",
+   "ambiance": "tension"
+  },
+  {
+   "id": "95fe7787",
+   "ambiance": "drole"
+  },
+  {
+   "id": "b3c65746",
+   "ambiance": "drole"
+  },
+  {
+   "id": "5696059e",
+   "ambiance": "drole"
+  },
+  {
+   "id": "3ef1ee03",
+   "ambiance": "drole"
+  }
+ ],
+ "ajouts": []
+}
