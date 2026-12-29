@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798542672.4780939,
+ "maj": 1798542942.27305,
  "moments": [
   {
    "id": "e6768c1a",
@@ -53,43 +53,6 @@
    "video": "1-ultime-pret-plus-qu-un-ennemi.mp4",
    "duree": 14.67,
    "rendu_le": 1798541679.7400746
-  },
-  {
-   "id": "40bd0994",
-   "rang": 2,
-   "debut": 2138.54,
-   "fin": 2157.09,
-   "pic": 2150,
-   "note_finale": 12.78,
-   "titre": "Je vous jure que c'est pas moi",
-   "legende": "La vie de ma mère, vous avez rien vu 😭",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#live",
-    "#streaming",
-    "#rage",
-    "#twitch"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "Ah double! La vie de ma mère vous avez rien vu et c'est de la photo. Victoire des attaquants C'est pas moi les gars la vie de ma mère c'est pas moi La tête d'homme c'est pas moi attendez attendez attendez attendez La tête d'homme c'est pas moi c'est pas moi c'est pas moi c'est pas moi Putain qu'est ce qu'il vient de se cantalaya",
-   "visage": {
-    "x": 0.4813,
-    "y": 0.5821,
-    "l": 0.2146,
-    "h": 0.3843,
-    "vus": 3
-   },
-   "cam": {
-    "x": 0.0,
-    "y": 0.0,
-    "l": 0.3203,
-    "h": 0.3194
-   },
-   "video": "2-je-vous-jure-que-c-est-pas-moi.mp4",
-   "duree": 12.41,
-   "rendu_le": 1798542672.4772296
   },
   {
    "id": "be5b668a",
@@ -183,6 +146,35 @@
    "video": "5-dernier-en-vie-mon-pc-va-exploser.mp4",
    "duree": 16.67,
    "rendu_le": 1798541915.5220976
+  },
+  {
+   "id": "802023c7",
+   "rang": 6,
+   "debut": 872.32,
+   "fin": 890.87,
+   "note_finale": 10.85,
+   "titre": "Dernier en vie, ultime prêt, je vais serrer",
+   "legende": "Spike à terre, dernière chance 😤",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#live",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Spike à terre au a mon ultime est prêt. Dernier joueur en vie Vas-y je vais serrer au nom de jeu je vais serrer je me suis fait de jouer bandit frère Bien joué ça, bien joué Nice avec un dame",
+   "visage": {
+    "x": 0.4927,
+    "y": 0.7463,
+    "l": 0.2104,
+    "h": 0.3769,
+    "vus": 7
+   },
+   "video": "6-dernier-en-vie-ultime-pret-je-vais-serre.mp4",
+   "duree": 11.36,
+   "rendu_le": 1798542942.267766
   }
  ],
  "reserve": [
@@ -200,25 +192,6 @@
     "#valorant",
     "#valorantfr",
     "#rage",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT"
-  },
-  {
-   "id": "802023c7",
-   "debut": 872.32,
-   "fin": 890.87,
-   "pic": null,
-   "titre": "Spike à terre, dernière occasion pour serrer",
-   "texte": "Spike à terre au a mon ultime est prêt. Dernier joueur en vie Vas-y je vais serrer au nom de jeu je vais serrer je me suis fait de jouer bandit frère Bien joué ça, bien joué Nice avec un dame",
-   "note_finale": 10.85,
-   "legende": "Bien joué",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#live",
     "#twitch",
     "#pourtoi"
    ],
