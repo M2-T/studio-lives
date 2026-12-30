@@ -1314,13 +1314,14 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         for rang, nom in tetes.items():
             su = (mo.get("parle") or {}).get(str(rang))      # temps connus (en temps du live) : plus sûrs que la séparation des voix
             iv = temps_tiktok(su, segs, D) if su else tv.get(int(rang)) or []
+            iv = [[max(x, .7), y] for x, y in iv if y > 1]   # pas pendant l'ouverture ; posée dans le coin de la cam, jamais sur le titre
             png = tete_agent(nom, Path(r.get("agents") or (Path(tmp).parent / "agents"))) if iv and nom else None
             if not png:
                 continue
             entrees += ["-loop", "1", "-t", f"{D:.3f}", "-i", png]
             quand = "+".join(f"between(t,{x},{y})" for x, y in iv)
             fc.append(f"[{n_in}:v]format=rgba[tt{n_in}]")
-            fc.append(f"[{cur}][tt{n_in}]overlay=x={W - 260}:y='{camh + 150}+12*sin(2*PI*2.6*t)':enable='{quand}'[vt{n_in}]")
+            fc.append(f"[{cur}][tt{n_in}]overlay=x={W - 240}:y='{camh - 245}+10*sin(2*PI*2.6*t)':enable='{quand}'[vt{n_in}]")
             cur = f"vt{n_in}"; n_in += 1
     anc = []                                                 # « ancien » : vieille image et vieille radio quand un coéquipier parle
     if mo.get("ancien"):
