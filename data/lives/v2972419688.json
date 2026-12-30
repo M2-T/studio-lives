@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798635930.236252,
+ "maj": 1798636284.127113,
  "moments": [
   {
    "id": "d1728f96",
@@ -635,7 +635,7 @@
    "debut": 312.6,
    "fin": 643.4,
    "pic": 339.6,
-   "titre": "Pk mon Phoenix a le micro du général de Gaulle 📻",
+   "titre": "Pk Phoenix a le micro du général de Gaulle ? 📻",
    "legende": "Il a le même micro que le général de Gaulle pour l'appel du 18 juin 😭",
    "hashtags": [
     "#m2zoo",
@@ -651,11 +651,12 @@
     "343.56": "Phoenix",
     "461.08": "smurf",
     "639.94": "Gaulle",
-    "641.86": "talk."
+    "641.86": "talk.",
+    "466.12": "Unrank"
    },
    "silences": false,
    "musique": true,
-   "titre_y": 0.473,
+   "titre_y": 0.5,
    "visage": {
     "x": 0.575,
     "y": 0.532,
@@ -740,12 +741,28 @@
     ]
    ],
    "titre_x": 0.5,
-   "sous_y": 0.64,
+   "sous_y": 0.735,
    "sous_police": "inter-black",
-   "sous_taille": 68,
+   "sous_taille": 80,
    "sous_maj": true,
    "tetes": {
     "2": "phoenix"
+   },
+   "parle": {
+    "2": [
+     [
+      312.6,
+      315.2
+     ],
+     [
+      455.4,
+      459.1
+     ],
+     [
+      465.0,
+      467.7
+     ]
+    ]
    },
    "ancien": [
     [
@@ -757,9 +774,9 @@
      467.7
     ]
    ],
-   "video": "12-pk-mon-phoenix-a-le-micro-du-general-de-.mp4",
+   "video": "12-pk-phoenix-a-le-micro-du-general-de-gaul.mp4",
    "duree": 27.2,
-   "rendu_le": 1798635930.2341938
+   "rendu_le": 1798636284.1251996
   },
   {
    "id": "haceneon",
