@@ -330,7 +330,18 @@ async function charger() {
     LIVES = (await Promise.all((idx.lives || []).slice(0, 8).map(x => fetch(RAW + 'data/lives/' + x.id + '.json?t=' + Date.now()).then(r => r.ok ? r.json() : null)))).filter(Boolean);
   } catch { LIVES = []; }
   rendre();
-  document.querySelectorAll('video').forEach(v => v.addEventListener('error', () => { const d = document.createElement('div'); d.className = 'vide'; d.textContent = 'Montage en cours…'; v.replaceWith(d); }));
+  // les vidéos ne se chargent que lorsqu'elles arrivent à l'écran (un téléphone refuse d'en charger 30 d'un coup)
+  const voir = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; voir.unobserve(v); if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; v.load(); } } }), {rootMargin: '300px'});
+  document.querySelectorAll('#lives video').forEach(v => {
+    v.dataset.src = v.getAttribute('src'); v.removeAttribute('src'); v.dataset.essais = '0'; voir.observe(v);
+    v.addEventListener('error', () => {
+      const n = +v.dataset.essais; const u = v.currentSrc || v.src; if (!u) return;
+      if (n < 2) { v.dataset.essais = n + 1; setTimeout(() => { v.src = u.split('#')[0] + (u.includes('?') ? '&' : '?') + 'r=' + Date.now() + '#t=1.2'; v.load(); }, 2500 * (n + 1)); return; }
+      const d = document.createElement('button'); d.className = 'vide'; d.style.cssText = 'width:100%;height:100%;border:0;cursor:pointer'; d.textContent = 'Vidéo pas chargée. Touche ici pour réessayer';
+      d.addEventListener('click', () => { v.dataset.essais = '0'; d.replaceWith(v); v.src = u.split('#')[0] + '#t=1.2'; v.load(); });
+      v.replaceWith(d);
+    });
+  });
   try { runs = ((await (await gh('/actions/runs?per_page=10')).json()).workflow_runs || []).filter(r => r.name === 'Studio Lives'); } catch {}
   etat();
 }
