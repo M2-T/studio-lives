@@ -321,6 +321,10 @@ def vue_histoire(m, ws):
         mm.pop("pic")
     if mm.get("accroche") is None:
         mm.pop("accroche", None)
+    corr = {round(float(k), 2): v for k, v in (m.get("corrections") or {}).items()}
+    if corr:                                                 # corrections données en temps du live : on les applique ici
+        ws = [dict(w, m=corr.get(round(w["d"], 2), w["m"])) for w in ws]
+        mm["corrections"] = {}
     mv = []
     for a, b, o in carte:
         mv += [dict(w, d=round(o + w["d"] - a, 3), f=round(o + min(w["f"], b) - a, 3)) for w in ws if a - .05 <= w["d"] < b]
