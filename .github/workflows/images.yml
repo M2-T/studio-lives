@@ -1,0 +1,34 @@
+name: Images du live (réglage du cadre)
+on:
+  workflow_dispatch:
+    inputs:
+      vods:
+        description: "ids des VOD, séparés par des espaces"
+        required: true
+      temps:
+        description: "secondes, séparées par des espaces"
+        default: "600 1800 3000 4200 5400"
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q yt-dlp
+      - env:
+          VODS: ${{ inputs.vods }}
+          TEMPS: ${{ inputs.temps }}
+        run: |
+          mkdir -p data/debug
+          for v in $VODS; do
+            u=$(yt-dlp -f "best[height<=1080]" -g "https://www.twitch.tv/videos/$v")
+            for t in $TEMPS; do
+              ffmpeg -v error -y -ss "$t" -i "$u" -frames:v 1 -q:v 3 "data/debug/$v-$t.jpg" || true
+            done
+          done
+          git config user.name "Studio Lives"
+          git config user.email "studio-lives@users.noreply.github.com"
+          git add data/debug
+          git diff --cached --quiet || (git commit -qm "Images de réglage" && git pull -q --rebase && git push -q)
