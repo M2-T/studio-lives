@@ -144,11 +144,12 @@ jobs:
                   subprocess.run(["gh", "api", "-X", "DELETE", f"repos/${{ github.repository }}/releases/assets/{a['id']}"])
                   print("retiré", a["name"])
           EOF
+          python studio/apercus.py "$lid" out || true
 
       - name: Enregistrer les données
         if: always() && steps.tri.outputs.go == '1'
         run: |
           git config user.name "Studio Lives"
           git config user.email "studio-lives@users.noreply.github.com"
-          git add data
+          git add data docs/v
           git diff --cached --quiet || (git commit -qm "Studio : $ACTION ${LIVE}${LIEN}" && (git pull -q --rebase -X theirs || (git status --porcelain | awk '/^(DU|UD|AU|UA) /{print $2}' | xargs -r git add && GIT_EDITOR=true git rebase --continue)) && git push -q)

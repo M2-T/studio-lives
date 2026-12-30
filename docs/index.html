@@ -160,17 +160,18 @@ const gh = (chemin, o = {}) => fetch(API + chemin, {...o, headers: {Accept: 'app
 
 function carte(lv, m) {
   const k = lv.id + '/' + m.id;
-  const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
+  const hd = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
+  const src = m.video ? 'v/' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
   const tags = (m.hashtags || []).join(' ');
   return `<article class="tk" data-k="${esc(k)}">
-   <div class="vid">${src ? `<video src="${esc(src)}#t=1.2" controls playsinline preload="metadata"></video>` : `<div class="vide">Montage en cours…</div>`}<span class="num">#${esc(m.rang)}</span></div>
+   <div class="vid">${src ? `<video src="${esc(src)}#t=1.2" data-hd="${esc(hd)}" controls playsinline preload="metadata"></video>` : `<div class="vide">Montage en cours…</div>`}<span class="num">#${esc(m.rang)}</span></div>
    <div class="corps">
     <div class="titre">${esc(m.titre)}</div>
     <div class="leg">${esc(m.legende || '')}</div>
     <div class="tags">${esc(tags)}</div>
     <div class="acts">
      <button data-a="copier">Copier légende</button>
-     ${src ? `<a class="btn" href="${esc(src)}">Télécharger</a>` : ''}
+     ${src ? `<a class="btn" href="${esc(hd)}">Télécharger</a>` : ''}
      <button data-a="ouvrir">Retoucher</button>
     </div>
    </div></article>`;
@@ -248,11 +249,13 @@ function moinsZ(z, a, b) { const r = []; for (const [x, y] of z) { if (b <= x ||
 async function ouvrirEditeur(lv, m) {
   E = {lv, m, debut: m.debut, fin: m.fin, retraits: fusion((m.retraits || []).map(x => [...x])), vue: [m.debut - 25, m.fin + 25]};
   $('ed-titre').textContent = '#' + m.rang + ' · ' + (m.titre || '');
-  const src = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
-  $('ed-tt').innerHTML = src ? `<video src="${esc(src)}#t=1.2" controls playsinline></video>` : '<div class="vide">Montage en cours…</div>';
+  const hd = m.video ? 'https://github.com/' + REPO + '/releases/download/live-' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
+  const src = m.video ? 'v/' + encodeURIComponent(lv.id) + '/' + encodeURIComponent(m.video) + (m.rendu_le ? '?v=' + Math.round(m.rendu_le) : '') : '';
+  $('ed-tt').innerHTML = src ? `<video src="${esc(src)}#t=1.2" controls playsinline preload="metadata"></video>` : '<div class="vide">Montage en cours…</div>';
   if (lv.vod) { $('ed-tw').innerHTML = `<iframe src="https://player.twitch.tv/?video=v${esc(lv.vod)}&time=${esc(hms(m.debut))}&parent=${esc(location.hostname)}&autoplay=false" allowfullscreen></iframe>`; $('ed-tw-leg').textContent = 'Le passage d\'origine sur Twitch, à ' + mmss(m.debut); }
   else { $('ed-tw').innerHTML = '<div class="vide">Clip déposé : pas de live Twitch à côté</div>'; $('ed-tw-leg').textContent = ''; }
   E.corr = {...(m.corrections || {})}; E.tx = m.titre_x ?? .5; E.ty = m.titre_y ?? .5; E.sy = m.sous_y ?? .64; E.bouge = false;
+  { const v = $('ed-tt').querySelector('video'); if (v) v.addEventListener('error', () => { if (hd && !v.dataset.h) { v.dataset.h = 1; v.src = hd + '#t=1.2'; v.load(); } }); }
   for (const [c, n] of [['ti', 'Titre'], ['st', 'Sous-titres']]) { const p = document.createElement('div'); p.className = 'poignee ' + c; p.textContent = n; $('ed-tt').appendChild(p); poignee(p, c); }
   $('ed-t').value = m.titre || ''; $('ed-l').value = m.legende || ''; $('ed-h').value = (m.hashtags || []).join(' ');
   $('ed-m').value = m.musique === false ? 'aucune' : (m.ambiance || ''); $('ed-a').value = m.accroche === false ? 'non' : 'oui'; $('ed-s').value = m.son_ouverture || ''; $('ed-v2').value = (m.tetes || {})['2'] || ''; $('ed-v3').value = (m.tetes || {})['3'] || ''; $('ed-sp').value = m.sous_police || 'inter-black'; $('ed-sz').value = m.sous_taille || 80; $('ed-sz-v').textContent = $('ed-sz').value; $('ed-sm').value = m.sous_maj === false ? 'min' : 'maj';
@@ -347,6 +350,7 @@ async function charger() {
   document.querySelectorAll('#lives video').forEach(v => {
     v.dataset.src = v.getAttribute('src'); v.removeAttribute('src'); v.dataset.essais = '0'; voir.observe(v);
     v.addEventListener('error', () => {
+      if (v.dataset.hd) { const h = v.dataset.hd; delete v.dataset.hd; v.src = h + '#t=1.2'; v.load(); return; }
       const n = +v.dataset.essais; const u = v.currentSrc || v.src; if (!u) return;
       if (n < 2) { v.dataset.essais = n + 1; setTimeout(() => { v.src = u.split('#')[0] + (u.includes('?') ? '&' : '?') + 'r=' + Date.now() + '#t=1.2'; v.load(); }, 2500 * (n + 1)); return; }
       const d = document.createElement('button'); d.className = 'vide'; d.style.cssText = 'width:100%;height:100%;border:0;cursor:pointer'; d.textContent = 'Vidéo pas chargée. Touche ici pour réessayer';
