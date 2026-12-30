@@ -1300,7 +1300,10 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     anc = []                                                 # « ancien » : vieille image et vieille radio quand un coéquipier parle
     if mo.get("ancien"):
         if isinstance(mo["ancien"], list):
-            anc = [[float(x), float(y)] for x, y in mo["ancien"]]
+            o = 0.0                                          # liste donnée en temps du live : on la passe en temps du TikTok
+            for a, b in segs:
+                anc += [[o + max(float(x), a) - a, o + min(float(y), b) - a] for x, y in mo["ancien"] if y > a and x < b]
+                o += b - a
         else:
             for iv in tours_voix(mo, segs).values():
                 anc += iv
