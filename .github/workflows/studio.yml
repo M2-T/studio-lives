@@ -41,6 +41,8 @@ jobs:
       PARAKEET: ${{ github.workspace }}/modeles/parakeet-tdt-0.6b-v3-int8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # la file d'attente repart toujours des dernières données
 
       - uses: actions/setup-python@v5
         with:
