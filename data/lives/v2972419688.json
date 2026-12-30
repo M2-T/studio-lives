@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798629929.141429,
+ "maj": 1798635930.236252,
  "moments": [
   {
    "id": "d1728f96",
@@ -635,7 +635,7 @@
    "debut": 312.6,
    "fin": 643.4,
    "pic": 339.6,
-   "titre": "J'ai dit à Phoenix qu'il avait le micro du général de Gaulle 📻",
+   "titre": "Pk mon Phoenix a le micro du général de Gaulle 📻",
    "legende": "Il a le même micro que le général de Gaulle pour l'appel du 18 juin 😭",
    "hashtags": [
     "#m2zoo",
@@ -645,6 +645,7 @@
     "#humour",
     "#pourtoi"
    ],
+   "retraits": [],
    "corrections": {
     "336.52": "Phoenix",
     "343.56": "Phoenix",
@@ -653,6 +654,8 @@
     "641.86": "talk."
    },
    "silences": false,
+   "musique": true,
+   "titre_y": 0.473,
    "visage": {
     "x": 0.575,
     "y": 0.532,
@@ -663,18 +666,43 @@
    "accroche": false,
    "ambiance": "drole",
    "dialogue": {
-    "voix": 1,
-    "tours": 0,
-    "discussion": false,
+    "voix": 2,
+    "tours": 5,
+    "discussion": true,
     "seg": [
      [
       0.03,
-      11.66,
+      4.32,
+      1
+     ],
+     [
+      2.6,
+      14.44,
       0
      ],
      [
-      12.54,
-      24.08,
+      10.83,
+      12.32,
+      1
+     ],
+     [
+      14.56,
+      19.29,
+      1
+     ],
+     [
+      18.17,
+      21.92,
+      0
+     ],
+     [
+      21.38,
+      24.48,
+      1
+     ],
+     [
+      24.63,
+      28.94,
       0
      ]
     ]
@@ -711,6 +739,14 @@
      643.4
     ]
    ],
+   "titre_x": 0.5,
+   "sous_y": 0.64,
+   "sous_police": "inter-black",
+   "sous_taille": 68,
+   "sous_maj": true,
+   "tetes": {
+    "2": "phoenix"
+   },
    "ancien": [
     [
      455.4,
@@ -721,9 +757,9 @@
      467.7
     ]
    ],
-   "video": "12-j-ai-dit-a-phoenix-qu-il-avait-le-micro-.mp4",
+   "video": "12-pk-mon-phoenix-a-le-micro-du-general-de-.mp4",
    "duree": 27.2,
-   "rendu_le": 1798627208.8344445
+   "rendu_le": 1798635930.2341938
   },
   {
    "id": "haceneon",
