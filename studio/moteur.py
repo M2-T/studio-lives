@@ -1231,6 +1231,12 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     suby = int(camh + jeuh * (.52 if titre_tout and ty < .55 else .40))
     if mo.get("sous_y") is not None:                        # placé à la main dans la retouche
         suby = int(H * min(.95, max(.05, float(mo["sous_y"]))))
+    titre = (mo.get("titre") or "").strip()
+    bh = bulle(titre, tmp / "bulle.png", str(pol)) if titre else 0
+    # titre sur plusieurs lignes : tant qu'il est affiché, les sous-titres passent juste en dessous
+    bas_titre = int(H * ty - (bh - 90) / 2 - 20) + bh - 45 if titre else 0
+    fin_titre = 1e9 if titre_tout else ouv + 3.6
+    suby0 = suby if mo.get("sous_y") is not None else max(suby, bas_titre + sp_taille // 2 + 26)
     if mo.get("sous_titres", r["sous_titres"]):
         for k, g in enumerate(groupes_sous_titres(mots, segs, mo.get("corrections"), sp_maj)):
             a = max(g["d"], ouv + .05)
@@ -1238,10 +1244,8 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
                 continue
             rot = (3 if k % 2 == 0 else -2) if sp_penche else 0
             ass.append(f"Dialogue: 1,{ass_temps(a)},{ass_temps(g['f'])},Sub,,0,0,0,,"
-                       f"{{\\pos({W // 2},{suby})\\frz{rot}\\fscx116\\fscy116\\t(0,80,\\fscx100\\fscy100)}}{g['t']}")
+                       f"{{\\pos({W // 2},{suby0 if a < fin_titre else suby})\\frz{rot}\\fscx116\\fscy116\\t(0,80,\\fscx100\\fscy100)}}{g['t']}")
     (tmp / "s.ass").write_text("\n".join(ass) + "\n", encoding="utf-8")
-    titre = (mo.get("titre") or "").strip()
-    bh = bulle(titre, tmp / "bulle.png", str(pol)) if titre else 0
     # 3) zooms : un cran différent à chaque coupe + lente poussée
     bornes, o = [], 0
     for a, b in segs:
