@@ -366,10 +366,23 @@ def preparer(lid, mid):
     set_m(etat="suivi du visage")
     attendre()
     vw, vh = lv.get("w", 1920), lv.get("h", 1080)
-    cam = m.get("cam") or lv.get("cam") or M.reglages()["cam"]
     t0, t1 = m["debut"] - m.get("decalage", 0), m["fin"] - m.get("decalage", 0)
     if m.get("morceaux") and m.get("carte"):
         t0, t1 = 0.0, m["section"][1]
+    if not lv.get("cam_auto"):                               # cadre réel de la cam, mesuré une fois par live sur ses images
+        try:
+            dc = M.detecter_cam([M.image(m["fichier"], t0 + (t1 - t0) * (k + .5) / 8, None, 960) for k in range(8)])
+        except Exception:  # noqa
+            dc = None
+        if dc:
+            def fcam(x):
+                x["cam"] = dc; x["cam_auto"] = True
+                for mo in x.get("moments", []):
+                    mo.pop("cam", None)
+            lv = maj(lid, fcam)
+            m = moment(lv, mid)
+            print("cam détectée :", dc, flush=True)
+    cam = m.get("cam") or lv.get("cam") or M.reglages()["cam"]
     cam2, vu = M.chercher_cam(m["fichier"], t0, t1, vw, vh, cam)
     vis = M.suivre_visage(m["fichier"], t0, t1, cam2, vw, vh)
     k = {"visage": vis, "etat": "prêt"}
@@ -379,7 +392,14 @@ def preparer(lid, mid):
         k["sans_visage"] = []
     if cam2 != cam:
         k["cam"] = cam2
-    if m.get("tetes") and not m.get("morceaux") and (d / "son.wav").exists():
+    if (m.get("tetes") or m.get("ancien") is True) and m.get("morceaux"):
+        try:                                                 # histoire : on écoute la vidéo assemblée (temps virtuel)
+            w = Path(m["fichier"]).with_suffix(".wav")
+            M.extraire_son(m["fichier"], "0:a:0", w)
+            k["dialogue"] = M.dialogue(w, 0.0, t1)
+        except Exception as e:  # noqa
+            print("dialogue histoire :", e, flush=True)
+    elif (m.get("tetes") or m.get("ancien") is True) and (d / "son.wav").exists():
         try:                                                 # qui parle quand, pour afficher la tête de l'agent
             k["dialogue"] = M.dialogue(d / "son.wav", m["debut"], m["fin"])
         except Exception:  # noqa
@@ -601,7 +621,7 @@ class H(BaseHTTPRequestHandler):
             if m:                                       # nouveau cadre de cam pour tout le live (et par défaut pour les suivants)
                 cam = {k: round(float(c[k]), 4) for k in ("x", "y", "l", "h")}
                 def f(lv):
-                    lv["cam"] = cam
+                    lv["cam"] = cam; lv["cam_auto"] = True
                     for mo in lv.get("moments", []):
                         mo.pop("cam", None); mo.pop("visage", None)
                 lv = maj(m.group(1), f)

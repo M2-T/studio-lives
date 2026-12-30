@@ -795,6 +795,36 @@ def sans_visage(fichier, t0, t1, cam, vw, vh, off=0.0, pas=1.0, mini=4.0):
     return zones
 
 
+def detecter_cam(ims):
+    """Cadre réel de la cam collée en haut à gauche, trouvé sur plusieurs images du live : son bord droit et son bord bas
+    sont les seules lignes nettes présentes au même endroit sur toutes les images. None si pas sûr."""
+    from PIL import Image
+    g = [np.asarray(Image.fromarray(i).convert("L").resize((960, 540)), dtype=np.float32) for i in ims if i is not None]
+    if len(g) < 4:
+        return None
+    Hh, Ww = g[0].shape
+
+    def bord(axe, lim):
+        prof = []
+        for a in g:
+            if axe == 0:
+                prof.append(np.median(np.abs(a[:lim, 1:] - a[:lim, :-1]), axis=0))
+            else:
+                prof.append(np.median(np.abs(a[1:, :lim] - a[:-1, :lim]), axis=1))
+        pr = np.median(np.array(prof), axis=0)
+        n = Ww if axe == 0 else Hh
+        a0, a1 = int(n * .15), int(n * .42)
+        k = a0 + int(np.argmax(pr[a0:a1]))
+        return (k + 1) / n, float(pr[k])
+    l, sl = bord(0, int(Hh * .15))
+    h, sh = bord(1, max(8, int(Ww * l * .9)))
+    l, sl = bord(0, max(8, int(Hh * h * .9)))
+    forme = (l * 16) / (h * 9)
+    if min(sl, sh) < 12 or not 1.2 <= forme <= 2.3:
+        return None
+    return {"x": 0.0, "y": 0.0, "l": round(l, 4), "h": round(h, 4)}
+
+
 def chercher_cam(fichier, t0, t1, vw, vh, cam):
     """Si le visage n'est pas dans le cadre de cam habituel (scène différente), on décale le cadre sur le visage."""
     pts = []
@@ -1267,11 +1297,26 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             fc.append(f"[{n_in}:v]format=rgba[tt{n_in}]")
             fc.append(f"[{cur}][tt{n_in}]overlay=x={W - 260}:y='{camh + 150}+12*sin(2*PI*2.6*t)':enable='{quand}'[vt{n_in}]")
             cur = f"vt{n_in}"; n_in += 1
+    anc = []                                                 # « ancien » : vieille image et vieille radio quand un coéquipier parle
+    if mo.get("ancien"):
+        if isinstance(mo["ancien"], list):
+            anc = [[float(x), float(y)] for x, y in mo["ancien"]]
+        else:
+            for iv in tours_voix(mo, segs).values():
+                anc += iv
+        anc = [[round(max(0, x - .1), 2), round(min(D, y + .2), 2)] for x, y in sorted(anc) if y - x >= .5][:40]
+    quand_anc = "+".join(f"between(t,{x},{y})" for x, y in anc)
+    if anc:
+        fc.append(f"[{cur}]colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131:enable='{quand_anc}',"
+                  f"noise=alls=26:allf=t:enable='{quand_anc}',eq=contrast=1.15:brightness=-0.04:enable='{quand_anc}'[vanc]")
+        cur = "vanc"
     ass_chemin = str(tmp / "s.ass").replace("\\", "/").replace(":", "\\:")
     fdir = str(pol.parent).replace("\\", "/").replace(":", "\\:")
     fc.append(f"[{cur}]ass='{ass_chemin}':fontsdir='{fdir}',format=yuv420p[vout]")
     # 4) son : voix du live, clic photo, musique douce qui s'efface sous la voix, carte de fin
-    sons = ["[0:a]aresample=48000,asplit=2[voix][cle]"]
+    radio = (f",highpass=f=450:enable='{quand_anc}',lowpass=f=2700:enable='{quand_anc}',"
+             f"acrusher=bits=9:mix=0.35:mode=log:enable='{quand_anc}'") if anc else ""
+    sons = [f"[0:a]aresample=48000{radio},asplit=2[voix][cle]"]
     mix = ["[voix]"]
     son_ouv = son_ouverture(mo, r)
     if ouv and son_ouv:
