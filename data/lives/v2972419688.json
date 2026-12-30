@@ -16,12 +16,12 @@
  "cam": {
   "x": 0.0,
   "y": 0.0,
-  "l": 0.2344,
+  "l": 0.2354,
   "h": 0.2333
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798624451.2763433,
+ "maj": 1798627208.8552294,
  "moments": [
   {
    "id": "d1728f96",
@@ -637,10 +637,10 @@
   {
    "id": "hdegaulle",
    "rang": 12,
-   "debut": 336.1,
-   "fin": 1729.0,
+   "debut": 312.6,
+   "fin": 643.4,
    "pic": 339.6,
-   "titre": "J'ai dit à Phoenix qu'il avait le micro du général de Gaulle 🎙️",
+   "titre": "J'ai dit à Phoenix qu'il avait le micro du général de Gaulle 📻",
    "legende": "Il a le même micro que le général de Gaulle pour l'appel du 18 juin 😭",
    "hashtags": [
     "#m2zoo",
@@ -650,13 +650,22 @@
     "#humour",
     "#pourtoi"
    ],
-   "visage": {
-    "x": 0.5875,
-    "y": 0.5667,
-    "l": 0.2385,
-    "h": 0.4305,
-    "vus": 8
+   "corrections": {
+    "336.52": "Phoenix",
+    "343.56": "Phoenix",
+    "461.08": "smurf",
+    "639.94": "Gaulle",
+    "641.86": "talk."
    },
+   "silences": false,
+   "visage": {
+    "x": 0.575,
+    "y": 0.532,
+    "l": 0.2375,
+    "h": 0.4286,
+    "vus": 7
+   },
+   "accroche": false,
    "ambiance": "drole",
    "dialogue": {
     "voix": 1,
@@ -675,29 +684,51 @@
      ]
     ]
    },
-   "sans_visage": [],
+   "sans_visage": [
+    [
+     14.5,
+     18.5
+    ]
+   ],
    "morceaux": [
     [
-     336.1,
-     350.6
+     312.6,
+     315.2
     ],
     [
-     373.3,
-     375.7
+     336.1,
+     347.9
+    ],
+    [
+     455.4,
+     459.1
+    ],
+    [
+     460.8,
+     464.3
+    ],
+    [
+     465.0,
+     467.7
     ],
     [
      638.8,
      643.4
-    ],
-    [
-     1726.4,
-     1729.0
     ]
    ],
-   "ancien": true,
+   "ancien": [
+    [
+     455.4,
+     459.1
+    ],
+    [
+     465.0,
+     467.7
+    ]
+   ],
    "video": "12-j-ai-dit-a-phoenix-qu-il-avait-le-micro-.mp4",
-   "duree": 26.4,
-   "rendu_le": 1798624451.2742465
+   "duree": 27.2,
+   "rendu_le": 1798627208.8344445
   },
   {
    "id": "haceneon",
