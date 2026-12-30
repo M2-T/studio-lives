@@ -21,7 +21,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798627208.8552294,
+ "maj": 1798628099.19757,
  "moments": [
   {
    "id": "d1728f96",
@@ -747,7 +747,20 @@
     "#pourtoi"
    ],
    "silences": false,
+   "visage": {
+    "x": 0.5198,
+    "y": 0.5639,
+    "l": 0.2437,
+    "h": 0.4398,
+    "vus": 7
+   },
    "ambiance": "hype",
+   "sans_visage": [
+    [
+     0.5,
+     4.5
+    ]
+   ],
    "morceaux": [
     [
      5339.5,
@@ -773,7 +786,10 @@
      5758.4,
      5762.6
     ]
-   ]
+   ],
+   "video": "13-neon-et-clove-m-insultent-toute-la-game-.mp4",
+   "duree": 67.56,
+   "rendu_le": 1798627812.7245815
   },
   {
    "id": "hlotus4k",
@@ -792,7 +808,15 @@
     "#pourtoi"
    ],
    "silences": false,
+   "visage": {
+    "x": 0.5458,
+    "y": 0.5733,
+    "l": 0.2437,
+    "h": 0.4398,
+    "vus": 8
+   },
    "ambiance": "hype",
+   "sans_visage": [],
    "morceaux": [
     [
      2202.5,
@@ -802,7 +826,10 @@
      2226.8,
      2256.4
     ]
-   ]
+   ],
+   "video": "14-phoenix-me-prend-la-tete-je-gagne-un-1v4.mp4",
+   "duree": 49.92,
+   "rendu_le": 1798628099.195628
   }
  ],
  "reserve": [
