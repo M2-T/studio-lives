@@ -1197,13 +1197,16 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     # 1) montage des morceaux gardés (coupe exacte)
     a0 = max(0, min(x for x, _ in segs) - off - 2)
     parts, fc = [], []
+    # une entrée par morceau : si l'accroche vient de la fin, un seul fichier lu en entier remplissait toute la mémoire
+    ent = []
     for i, (a, b) in enumerate(segs):
-        fc.append(f"[0:v]trim={a - off - a0:.4f}:{b - off - a0:.4f},setpts=PTS-STARTPTS,fps={fps}[v{i}];"
-                  f"[0:a]atrim={a - off - a0:.4f}:{b - off - a0:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={max(0, b - a - .012):.4f}:d=0.012[a{i}]")
+        ent += ["-threads", "2", "-ss", f"{max(0, a - off):.3f}", "-t", f"{b - a:.3f}", "-i", src]
+        fc.append(f"[{i}:v]setpts=PTS-STARTPTS,fps={fps}[v{i}];"
+                  f"[{i}:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={max(0, b - a - .012):.4f}:d=0.012[a{i}]")
         parts.append(f"[v{i}][a{i}]")
     fc.append("".join(parts) + f"concat=n={len(segs)}:v=1:a=1[v][a]")
     coupe = tmp / "coupe.mkv"
-    p = lancer([ffmpeg(), "-v", "error", "-y", "-ss", f"{a0:.3f}", "-t", f"{max(y for _, y in segs) - off - a0 + .5:.3f}", "-i", src,
+    p = lancer([ffmpeg(), "-v", "error", "-y", *ent,
                 "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12",
                 "-threads", str(r["coeurs"]), "-c:a", "pcm_s16le", "-ar", "48000", coupe])
     if not coupe.exists():
