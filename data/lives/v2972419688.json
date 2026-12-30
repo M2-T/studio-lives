@@ -16,12 +16,12 @@
  "cam": {
   "x": 0.0,
   "y": 0.0,
-  "l": 0.2354,
+  "l": 0.2344,
   "h": 0.2333
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798628099.19757,
+ "maj": 1798629292.0701277,
  "moments": [
   {
    "id": "d1728f96",
@@ -49,10 +49,10 @@
     ]
    ],
    "visage": {
-    "x": 0.4,
-    "y": 0.3657,
-    "l": 0.1625,
-    "h": 0.291,
+    "x": 0.5469,
+    "y": 0.5019,
+    "l": 0.2229,
+    "h": 0.4023,
     "vus": 7
    },
    "ambiance": "drole",
@@ -128,15 +128,10 @@
      ]
     ]
    },
-   "sans_visage": [
-    [
-     1185.1,
-     1194.1
-    ]
-   ],
+   "sans_visage": [],
    "video": "1-mon-reve-c-est-qu-une-fille-me-boost-sur.mp4",
-   "duree": 23.23,
-   "rendu_le": 1798615227.527964
+   "duree": 24.38,
+   "rendu_le": 1798628387.9893353
   },
   {
    "id": "7a697c25",
@@ -165,11 +160,11 @@
     ]
    ],
    "visage": {
-    "x": 0.4458,
-    "y": 0.4272,
-    "l": 0.1604,
-    "h": 0.2873,
-    "vus": 6
+    "x": 0.6146,
+    "y": 0.6184,
+    "l": 0.2042,
+    "h": 0.3684,
+    "vus": 7
    },
    "ambiance": "drole",
    "dialogue": {
@@ -256,13 +251,13 @@
    },
    "sans_visage": [
     [
-     844.2,
+     847.2,
      853.2
     ]
    ],
    "video": "6-il-m-a-dit-que-j-allais-finir-comme-dari.mp4",
-   "duree": 27.22,
-   "rendu_le": 1798615355.8485851
+   "duree": 30.22,
+   "rendu_le": 1798628502.4157422
   },
   {
    "id": "490f0051",
@@ -285,10 +280,10 @@
    "jeu_nom": "VALORANT",
    "texte": "La Phantom Primeur Jump c'est trop Regardez comment elle est belle Écoutez le bruit de la Phantom Prime Jump Écoutez la Regardez regardez La Primeur Jump commence Eh c'est trop En fait c'est trop j'ai en la galoche Je jure j'ai en galoche Lèche Un rêve se finit Non mais les gars je me suis remis dessus ça arrive à tout le monde Qui n'a jamais la langue qui fourche Heureusement grâce à Air Up je peux rester hydraté. Je sais pas comment j'ai encore des sponsor Airrup c'est de la frappe les gars buvez. Oh c'est Harry Potter! Ah non en fait rien à voir. RAVRAV Mer que la fantôme courot Le stream part en cacahuète en cacahuète le stream il est super noble 1h11 ça fait longtemps c'est pas vu les gars ça va faites quoi de vos vies Vous avez quel âge dans le chat Vous avez eu quoi pour Noël? Bon y'en a certains je me doute bien vu les pseudos que je vais pas leur demander ce qu'ils ont vu pour Noël mais euh",
    "visage": {
-    "x": 0.3906,
-    "y": 0.3731,
-    "l": 0.175,
-    "h": 0.3134,
+    "x": 0.5312,
+    "y": 0.5169,
+    "l": 0.2396,
+    "h": 0.4323,
     "vus": 7
    },
    "ambiance": "drole",
@@ -387,7 +382,7 @@
    ],
    "video": "7-ma-langue-a-fourche-en-plein-stream-et-m.mp4",
    "duree": 22.42,
-   "rendu_le": 1798615484.824365
+   "rendu_le": 1798628596.1112392
   },
   {
    "id": "dbb6f5f3",
@@ -414,11 +409,11 @@
     ]
    ],
    "visage": {
-    "x": 0.451,
-    "y": 0.4291,
-    "l": 0.1708,
-    "h": 0.306,
-    "vus": 7
+    "x": 0.5896,
+    "y": 0.594,
+    "l": 0.2208,
+    "h": 0.3985,
+    "vus": 6
    },
    "ambiance": "drole",
    "dialogue": {
@@ -496,7 +491,7 @@
    "sans_visage": [],
    "video": "8-on-parlait-de-mon-mariage-et-d-un-coup-o.mp4",
    "duree": 28.4,
-   "rendu_le": 1798615633.415654
+   "rendu_le": 1798628703.594509
   },
   {
    "id": "c45que01",
@@ -512,17 +507,17 @@
     "#pourtoi"
    ],
    "visage": {
-    "x": 0.3854,
-    "y": 0.3591,
-    "l": 0.149,
-    "h": 0.2668,
-    "vus": 8
+    "x": 0.5208,
+    "y": 0.4962,
+    "l": 0.1938,
+    "h": 0.3496,
+    "vus": 7
    },
    "ambiance": "chill",
    "sans_visage": [],
    "video": "9-depuis-que-j-ai-ce-casque-meme-aux-toile.mp4",
    "duree": 37.2,
-   "rendu_le": 1798615766.6318226
+   "rendu_le": 1798628821.2106538
   },
   {
    "id": "hcadeau",
@@ -540,11 +535,11 @@
     "#noel"
    ],
    "visage": {
-    "x": 0.3958,
-    "y": 0.3769,
-    "l": 0.1812,
-    "h": 0.3246,
-    "vus": 6
+    "x": 0.5448,
+    "y": 0.5132,
+    "l": 0.2437,
+    "h": 0.4398,
+    "vus": 7
    },
    "accroche": false,
    "ambiance": "drole",
@@ -581,7 +576,7 @@
    ],
    "video": "10-j-ai-demande-au-chat-ce-qu-ils-ont-eu-po.mp4",
    "duree": 60.07,
-   "rendu_le": 1798616156.672545
+   "rendu_le": 1798629128.3920584
   },
   {
    "id": "hmvpasc",
@@ -598,10 +593,10 @@
     "#pourtoi"
    ],
    "visage": {
-    "x": 0.3865,
-    "y": 0.3937,
-    "l": 0.1771,
-    "h": 0.3172,
+    "x": 0.5271,
+    "y": 0.5414,
+    "l": 0.2458,
+    "h": 0.4436,
     "vus": 5
    },
    "accroche": false,
@@ -632,7 +627,7 @@
    ],
    "video": "11-je-suis-tellement-fort-au-jeu-mais-j-ai-.mp4",
    "duree": 25.88,
-   "rendu_le": 1798616367.1128085
+   "rendu_le": 1798629292.0681932
   },
   {
    "id": "hdegaulle",
