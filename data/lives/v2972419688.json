@@ -21,17 +21,17 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798587083.0983248,
+ "maj": 1798616367.1149514,
  "moments": [
   {
    "id": "d1728f96",
    "rang": 1,
-   "debut": 1197.74,
-   "fin": 1235.69,
+   "debut": 1185.6,
+   "fin": 1226.3,
    "pic": 1220,
    "note_finale": 11.99,
-   "titre": "M2: Mon rêve niche en eager",
-   "legende": "🔥",
+   "titre": "Mon rêve c'est qu'une fille me boost sur Valorant 🥺",
+   "legende": "je vous parle sérieusement les gars",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -42,13 +42,20 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "de... Y'a un monde tu machine ou pas hush? C'est déjà moi. Et Billy Fan, t'es pas un homme, t'es une femme pour dire. Je vais péter les coups. Moi les gars ça je vous parle sérieusement. Mon rêve niche, demain, c'est qu'en mode j'ai une eager, elle me booste sur Valorant. Elle fait que de me boost. Elle me boost frère. Elle me booste, elle me boost, elle me booste. Je suis fan les filles. Non me boost, s'il vous plaît, c'est mon rêve niche. Juste on reste sur nos site on reste sur nos entendu les shoot en bas si si si un moment ça passe bleu aussi",
+   "retraits": [
+    [
+     1186.75,
+     1207.15
+    ]
+   ],
    "visage": {
     "x": 0.4,
-    "y": 0.4067,
-    "l": 0.1771,
-    "h": 0.3172,
+    "y": 0.3657,
+    "l": 0.1625,
+    "h": 0.291,
     "vus": 7
    },
+   "ambiance": "drole",
    "dialogue": {
     "voix": 3,
     "tours": 4,
@@ -121,447 +128,25 @@
      ]
     ]
    },
-   "sans_visage": [],
-   "video": "1-m2-mon-reve-niche-en-eager.mp4",
-   "duree": 40.47,
-   "rendu_le": 1798586634.2147512
-  },
-  {
-   "id": "0354aed5",
-   "rang": 2,
-   "debut": 1947.66,
-   "fin": 1983.21,
-   "pic": 1971,
-   "note_finale": 11.31,
-   "titre": "Boule de neige Valo",
-   "legende": "Boule de neige Valo ?",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#valo",
-    "#streaming",
-    "#rage",
-    "#twitch"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "J'ai une smoke dans une seconde. Bap va pas. Désolé désolé Putain mais vas-y c'est pas j'peux rien faire dessus Coup critique ultime prêt Ah mais vas-y t'as plus la merdeur voilà Vas-y ce jeu il peut Il peut la mettre ce jeu",
-   "visage": {
-    "x": 0.4047,
-    "y": 0.3965,
-    "l": 0.176,
-    "h": 0.3153,
-    "vus": 6
-   },
-   "dialogue": {
-    "voix": 4,
-    "tours": 5,
-    "discussion": true,
-    "seg": [
-     [
-      1947.69,
-      1949.7,
-      0
-     ],
-     [
-      1954.88,
-      1956.03,
-      1
-     ],
-     [
-      1955.39,
-      1956.75,
-      2
-     ],
-     [
-      1956.75,
-      1959.93,
-      1
-     ],
-     [
-      1959.93,
-      1960.68,
-      2
-     ],
-     [
-      1969.32,
-      1969.86,
-      2
-     ],
-     [
-      1970.61,
-      1972.21,
-      3
-     ],
-     [
-      1974.59,
-      1977.21,
-      4
-     ],
-     [
-      1977.21,
-      1983.23,
-      5
-     ],
-     [
-      1979.23,
-      1979.91,
-      4
-     ]
-    ]
-   },
-   "sans_visage": [],
-   "video": "2-boule-de-neige-valo.mp4",
-   "duree": 26.76,
-   "rendu_le": 1798586733.6268423
-  },
-  {
-   "id": "01eb0eff",
-   "rang": 3,
-   "debut": 2456.36,
-   "fin": 2494.31,
-   "pic": 2478,
-   "note_finale": 11.67,
-   "titre": "Rage et défi dans VALORANT",
-   "legende": "Défi 👌",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#live",
-    "#streaming",
-    "#rage",
-    "#twitch"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "sache que t'es une merde Que ta mère est une sale pute Et que t'es nul au jeu Tu mérites pas ton gold, je sais pas qui t'a boosté, peut-être le mari à ta pute de merde Et j'en ai aucune idée Donc franchement pour jouer comme un putain de pot de yaourt Manique ta mère Oh Phénix mais non mais non mais non mais non Allez bien joué bien joué Clove Les gars j'ai peur de relancer une game too.",
-   "visage": {
-    "x": 0.4479,
-    "y": 0.4086,
-    "l": 0.1812,
-    "h": 0.3246,
-    "vus": 7
-   },
-   "dialogue": {
-    "voix": 2,
-    "tours": 3,
-    "discussion": true,
-    "seg": [
-     [
-      2456.61,
-      2459.82,
-      0
-     ],
-     [
-      2460.81,
-      2461.54,
-      0
-     ],
-     [
-      2464.05,
-      2469.92,
-      0
-     ],
-     [
-      2473.01,
-      2476.54,
-      0
-     ],
-     [
-      2476.78,
-      2479.98,
-      1
-     ],
-     [
-      2480.81,
-      2485.52,
-      0
-     ],
-     [
-      2482.83,
-      2485.16,
-      1
-     ],
-     [
-      2485.16,
-      2485.55,
-      2
-     ],
-     [
-      2492.6,
-      2494.33,
-      2
-     ]
-    ]
-   },
    "sans_visage": [
     [
-     2487.86,
-     2493.86
+     1185.1,
+     1194.1
     ]
    ],
-   "video": "3-rage-et-defi-dans-valorant.mp4",
-   "duree": 28.08,
-   "rendu_le": 1798586838.171396
-  },
-  {
-   "id": "e3b1de44",
-   "rang": 4,
-   "debut": 5147.16,
-   "fin": 5183.95,
-   "pic": 5170,
-   "note_finale": 11.49,
-   "titre": "Je suis le meilleur en Valorant",
-   "legende": "Salut 🤚",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#jeuvideo",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "I'm better than you, uh I deserve the fountain. Non. Et ta grand-mère? Et ta grand-mère elle parle arabe aussi ou pas? Ciao and chez! Unmarked in a book answer died the first one died. That's crazy.",
-   "visage": {
-    "x": 0.375,
-    "y": 0.4104,
-    "l": 0.1792,
-    "h": 0.3209,
-    "vus": 7
-   },
-   "dialogue": {
-    "voix": 5,
-    "tours": 9,
-    "discussion": true,
-    "seg": [
-     [
-      5147.53,
-      5152.03,
-      0
-     ],
-     [
-      5153.35,
-      5153.87,
-      2
-     ],
-     [
-      5154.03,
-      5156.91,
-      0
-     ],
-     [
-      5155.34,
-      5155.68,
-      2
-     ],
-     [
-      5157.92,
-      5160.0,
-      2
-     ],
-     [
-      5158.26,
-      5159.09,
-      0
-     ],
-     [
-      5163.37,
-      5164.18,
-      3
-     ],
-     [
-      5164.18,
-      5166.16,
-      4
-     ],
-     [
-      5166.16,
-      5167.2,
-      2
-     ],
-     [
-      5167.31,
-      5170.11,
-      4
-     ],
-     [
-      5170.06,
-      5172.13,
-      2
-     ],
-     [
-      5171.49,
-      5174.28,
-      5
-     ],
-     [
-      5176.62,
-      5177.16,
-      5
-     ],
-     [
-      5176.81,
-      5181.73,
-      6
-     ]
-    ]
-   },
-   "sans_visage": [],
-   "video": "4-je-suis-le-meilleur-en-valorant.mp4",
-   "duree": 23.38,
-   "rendu_le": 1798586919.9920666
-  },
-  {
-   "id": "c32617d8",
-   "rang": 5,
-   "debut": 5553.82,
-   "fin": 5607.35,
-   "pic": 5584,
-   "note_finale": 12.28,
-   "titre": "Toujours en train de jouer",
-   "legende": "Quoi ?",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "J'ai pas de fort en disant Mais disons pour l'instant je vais tomber des étoiles en puissant Georges T'es quel rank? Je suis radiant. Je suis radiant. Comme ça mon loup frais. Qu'est-ce qu'il raconte go? Je vous trouverai. Euh. Maignée. Mais c'est une blague Pour vous la gentil qui casse tous ses couilles Cypher Cypher néon Cypher néon et qui dot? Cypher néon et Iso Il casse trop les couilles frère sans foiré Dernier joueur en vie Coucou meur voilà La néon qui n'a pas pris un kill hein vraiment",
-   "visage": {
-    "x": 0.3953,
-    "y": 0.431,
-    "l": 0.1802,
-    "h": 0.3228,
-    "vus": 6
-   },
-   "dialogue": {
-    "voix": 3,
-    "tours": 6,
-    "discussion": true,
-    "seg": [
-     [
-      5566.0,
-      5571.11,
-      0
-     ],
-     [
-      5569.22,
-      5570.78,
-      1
-     ],
-     [
-      5576.23,
-      5577.22,
-      1
-     ],
-     [
-      5579.52,
-      5580.97,
-      2
-     ],
-     [
-      5589.98,
-      5590.55,
-      1
-     ],
-     [
-      5592.01,
-      5593.79,
-      1
-     ],
-     [
-      5593.24,
-      5594.23,
-      2
-     ],
-     [
-      5594.89,
-      5600.75,
-      2
-     ],
-     [
-      5602.03,
-      5603.43,
-      1
-     ],
-     [
-      5605.49,
-      5607.24,
-      2
-     ]
-    ]
-   },
-   "sans_visage": [],
-   "video": "5-toujours-en-train-de-jouer.mp4",
-   "duree": 46.23,
-   "rendu_le": 1798587083.096519
-  }
- ],
- "reserve": [
-  {
-   "id": "f3097626",
-   "debut": 2760.12,
-   "fin": 2800.77,
-   "pic": 2786,
-   "titre": "M2, nouveau rituel de match à partager",
-   "texte": "Allez, je prends. A chaque fois je me vomis dessus quand je parle, voilà je parle, je ne sais pas. Bégay pas, non désolé je suis intimidé par le chat ça tranche passer. Plus je grandis, plus je me rends compte que t'es pas beau. Espèce de fils de pute. Moussa, t'as vu, regarde. Non pardon, j'arrête de dire des gros mots. Mais juste il faut dire la vérité, va dire. Les gars comme chaque début de game maintenant j'ai un nouveau rituel Vous savez c'est quoi? Je mets join à Kamara je fais un pullback c'est mon nouveau rituel Après on va mettre un peu de Ok regarde Vous savez que c'est trop mon son ce son là ça me transforme en badge",
-   "note_finale": 10.93,
-   "legende": "M2 entraîne ses fans",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#streaming",
-    "#rage",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": {
-    "voix": 1,
-    "tours": 0,
-    "discussion": false,
-    "seg": [
-     [
-      2769.84,
-      2783.44,
-      0
-     ],
-     [
-      2785.24,
-      2785.63,
-      0
-     ],
-     [
-      2786.26,
-      2791.94,
-      0
-     ],
-     [
-      2794.59,
-      2796.42,
-      0
-     ],
-     [
-      2797.9,
-      2800.09,
-      0
-     ]
-    ]
-   }
+   "video": "1-mon-reve-c-est-qu-une-fille-me-boost-sur.mp4",
+   "duree": 23.23,
+   "rendu_le": 1798615227.527964
   },
   {
    "id": "7a697c25",
-   "debut": 839.2,
-   "fin": 882.93,
+   "rang": 6,
+   "debut": 836.7,
+   "fin": 870.2,
    "pic": 860,
-   "titre": "C'est parti, mon monde tourne à plein régime!",
-   "texte": "Mais tu sais que je fais que de faire des shorts hein frérot, je m'arrête pas. Regarde je ne m'arrête pas, je je. Faut que je m'en sorte dans cette vie, c'est pas possible. Imagine je suis unranket et je suis au-dessus de toi hors tes gold, misquin. Ohlala hé Attendez là c'est le moment. Il parle plus choqué. Et Phénix tu fais quoi dans la vie c'est? C'est pas grave si tu perds tu m'as gagné, c'est vrai ça? Ah ouais mais là tu te lèves bientôt non? Tu t'avres pas de bonnes? Euh ouais 3 heures de mental hein Y'a du A Vas-y attends je smoke là comme ça ils sont obligés d'aller Eh non Fade Fade reste pas ici s'il te plaît Comme ça tu meurs pas On a besoin de toi pour les rêver Je suis sur votre piste",
    "note_finale": 10.91,
-   "legende": "🔥",
+   "titre": "Il m'a dit que j'allais finir comme Darik à faire des shorts 😭",
+   "legende": "il savait pas à qui il parlait",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -572,6 +157,21 @@
     "#twitch"
    ],
    "jeu_nom": "VALORANT",
+   "texte": "Mais tu sais que je fais que de faire des shorts hein frérot, je m'arrête pas. Regarde je ne m'arrête pas, je je. Faut que je m'en sorte dans cette vie, c'est pas possible. Imagine je suis unranket et je suis au-dessus de toi hors tes gold, misquin. Ohlala hé Attendez là c'est le moment. Il parle plus choqué. Et Phénix tu fais quoi dans la vie c'est? C'est pas grave si tu perds tu m'as gagné, c'est vrai ça? Ah ouais mais là tu te lèves bientôt non? Tu t'avres pas de bonnes? Euh ouais 3 heures de mental hein Y'a du A Vas-y attends je smoke là comme ça ils sont obligés d'aller Eh non Fade Fade reste pas ici s'il te plaît Comme ça tu meurs pas On a besoin de toi pour les rêver Je suis sur votre piste",
+   "retraits": [
+    [
+     852.15,
+     854.8
+    ]
+   ],
+   "visage": {
+    "x": 0.4458,
+    "y": 0.4272,
+    "l": 0.1604,
+    "h": 0.2873,
+    "vus": 6
+   },
+   "ambiance": "drole",
    "dialogue": {
     "voix": 4,
     "tours": 6,
@@ -651,6 +251,439 @@
       881.42,
       882.52,
       3
+     ]
+    ]
+   },
+   "sans_visage": [
+    [
+     844.2,
+     853.2
+    ]
+   ],
+   "video": "6-il-m-a-dit-que-j-allais-finir-comme-dari.mp4",
+   "duree": 27.22,
+   "rendu_le": 1798615355.8485851
+  },
+  {
+   "id": "490f0051",
+   "rang": 7,
+   "debut": 4230.9,
+   "fin": 4258.5,
+   "pic": 4262,
+   "note_finale": 8.28,
+   "titre": "Ma langue a fourché en plein stream et mon sponsor a tout entendu 😳",
+   "legende": "ça arrive à tout le monde non ?",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#tiktoklive",
+    "#valorantr",
+    "#streaming",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "La Phantom Primeur Jump c'est trop Regardez comment elle est belle Écoutez le bruit de la Phantom Prime Jump Écoutez la Regardez regardez La Primeur Jump commence Eh c'est trop En fait c'est trop j'ai en la galoche Je jure j'ai en galoche Lèche Un rêve se finit Non mais les gars je me suis remis dessus ça arrive à tout le monde Qui n'a jamais la langue qui fourche Heureusement grâce à Air Up je peux rester hydraté. Je sais pas comment j'ai encore des sponsor Airrup c'est de la frappe les gars buvez. Oh c'est Harry Potter! Ah non en fait rien à voir. RAVRAV Mer que la fantôme courot Le stream part en cacahuète en cacahuète le stream il est super noble 1h11 ça fait longtemps c'est pas vu les gars ça va faites quoi de vos vies Vous avez quel âge dans le chat Vous avez eu quoi pour Noël? Bon y'en a certains je me doute bien vu les pseudos que je vais pas leur demander ce qu'ils ont vu pour Noël mais euh",
+   "visage": {
+    "x": 0.3906,
+    "y": 0.3731,
+    "l": 0.175,
+    "h": 0.3134,
+    "vus": 7
+   },
+   "ambiance": "drole",
+   "dialogue": {
+    "voix": 2,
+    "tours": 6,
+    "discussion": true,
+    "seg": [
+     [
+      4230.81,
+      4240.19,
+      0
+     ],
+     [
+      4241.16,
+      4241.58,
+      0
+     ],
+     [
+      4242.49,
+      4244.58,
+      1
+     ],
+     [
+      4243.43,
+      4245.24,
+      0
+     ],
+     [
+      4245.9,
+      4246.98,
+      0
+     ],
+     [
+      4248.56,
+      4250.25,
+      0
+     ],
+     [
+      4251.28,
+      4251.75,
+      0
+     ],
+     [
+      4251.75,
+      4252.41,
+      1
+     ],
+     [
+      4256.78,
+      4257.93,
+      1
+     ],
+     [
+      4258.79,
+      4259.45,
+      0
+     ],
+     [
+      4259.8,
+      4261.89,
+      1
+     ],
+     [
+      4262.6,
+      4264.46,
+      1
+     ],
+     [
+      4265.59,
+      4268.39,
+      0
+     ],
+     [
+      4269.02,
+      4272.86,
+      0
+     ],
+     [
+      4273.76,
+      4274.43,
+      0
+     ],
+     [
+      4275.43,
+      4279.12,
+      0
+     ]
+    ]
+   },
+   "sans_visage": [
+    [
+     4242.4,
+     4246.4
+    ]
+   ],
+   "video": "7-ma-langue-a-fourche-en-plein-stream-et-m.mp4",
+   "duree": 22.42,
+   "rendu_le": 1798615484.824365
+  },
+  {
+   "id": "dbb6f5f3",
+   "rang": 8,
+   "debut": 6069.6,
+   "fin": 6100.9,
+   "pic": 6093,
+   "note_finale": 6.04,
+   "titre": "On parlait de mon mariage et d'un coup on parle de fromage 🧀",
+   "legende": "le raclette il pue mais il est trop fort",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Je prends tant on va passer Immortal et on va se marier Tu parles de qui là gros Parle de moi là C'est vrai non? Bah les gars qui parait je suis marié hein Demain normalement sur Youtube il y a une vidéo ballot Voilà Qui s'en bat les couilles De point M2 Ah ok fromages là ils sont trop forts Ouais c'est vrai hein Tu sais qu'il y a des fromages ils sont tellement forts T'as vu le fromage à raclette quand tu le brûles pas là Comment il est fort comment il pue initial Marc moi je le tabasse quand même de Barman Salut ça va ou quoi Docteur Faut que j'y aille Wah je ne me remède dessus",
+   "retraits": [
+    [
+     6073.8,
+     6079.0
+    ]
+   ],
+   "visage": {
+    "x": 0.451,
+    "y": 0.4291,
+    "l": 0.1708,
+    "h": 0.306,
+    "vus": 7
+   },
+   "ambiance": "drole",
+   "dialogue": {
+    "voix": 2,
+    "tours": 3,
+    "discussion": true,
+    "seg": [
+     [
+      6070.21,
+      6071.79,
+      0
+     ],
+     [
+      6072.62,
+      6073.38,
+      0
+     ],
+     [
+      6079.1,
+      6080.6,
+      0
+     ],
+     [
+      6081.55,
+      6082.83,
+      0
+     ],
+     [
+      6084.11,
+      6085.51,
+      0
+     ],
+     [
+      6086.66,
+      6088.43,
+      0
+     ],
+     [
+      6090.88,
+      6095.28,
+      0
+     ],
+     [
+      6095.98,
+      6096.36,
+      0
+     ],
+     [
+      6096.36,
+      6098.95,
+      1
+     ],
+     [
+      6099.45,
+      6100.75,
+      1
+     ],
+     [
+      6101.97,
+      6105.97,
+      1
+     ],
+     [
+      6107.18,
+      6107.94,
+      0
+     ],
+     [
+      6108.45,
+      6109.53,
+      1
+     ]
+    ]
+   },
+   "sans_visage": [],
+   "video": "8-on-parlait-de-mon-mariage-et-d-un-coup-o.mp4",
+   "duree": 28.4,
+   "rendu_le": 1798615633.415654
+  },
+  {
+   "id": "c45que01",
+   "rang": 9,
+   "debut": 4596.1,
+   "fin": 4629.7,
+   "pic": 4610.0,
+   "titre": "Depuis que j'ai ce casque même aux toilettes c'est exceptionnel 🎧",
+   "legende": "PNL dans les oreilles, rien ne m'arrête",
+   "hashtags": [
+    "#m2zoo",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "visage": {
+    "x": 0.3854,
+    "y": 0.3591,
+    "l": 0.149,
+    "h": 0.2668,
+    "vus": 8
+   },
+   "ambiance": "chill",
+   "sans_visage": [],
+   "video": "9-depuis-que-j-ai-ce-casque-meme-aux-toile.mp4",
+   "duree": 37.2,
+   "rendu_le": 1798615766.6318226
+  },
+  {
+   "id": "hcadeau",
+   "rang": 10,
+   "debut": 4273.4,
+   "fin": 4658.3,
+   "titre": "J'ai demandé au chat ce qu'ils ont eu pour Noël 🎁",
+   "legende": "un étendoir… et moi j'ai jamais fêté Noël",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi",
+    "#noel"
+   ],
+   "visage": {
+    "x": 0.3958,
+    "y": 0.3769,
+    "l": 0.1812,
+    "h": 0.3246,
+    "vus": 6
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": [],
+   "morceaux": [
+    [
+     4273.4,
+     4279.2
+    ],
+    [
+     4319.1,
+     4333.4
+    ],
+    [
+     4353.6,
+     4366.8
+    ],
+    [
+     4368.3,
+     4379.05
+    ],
+    [
+     4388.0,
+     4391.5
+    ],
+    [
+     4472.6,
+     4482.88
+    ],
+    [
+     4653.8,
+     4658.3
+    ]
+   ],
+   "video": "10-j-ai-demande-au-chat-ce-qu-ils-ont-eu-po.mp4",
+   "duree": 60.07,
+   "rendu_le": 1798616156.672545
+  },
+  {
+   "id": "hmvpasc",
+   "rang": 11,
+   "debut": 3872.8,
+   "fin": 6948.15,
+   "titre": "Je suis tellement fort au jeu mais j'ai perdu la game 😭",
+   "legende": "un jour je passe ascendant, promis",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "visage": {
+    "x": 0.3865,
+    "y": 0.3937,
+    "l": 0.1771,
+    "h": 0.3172,
+    "vus": 5
+   },
+   "accroche": false,
+   "ambiance": "hype",
+   "sans_visage": [
+    [
+     26.5,
+     44.5
+    ]
+   ],
+   "morceaux": [
+    [
+     3872.8,
+     3885.2
+    ],
+    [
+     4127.48,
+     4130.15
+    ],
+    [
+     4820.5,
+     4832.1
+    ],
+    [
+     6930.26,
+     6948.15
+    ]
+   ],
+   "video": "11-je-suis-tellement-fort-au-jeu-mais-j-ai-.mp4",
+   "duree": 25.88,
+   "rendu_le": 1798616367.1128085
+  }
+ ],
+ "reserve": [
+  {
+   "id": "f3097626",
+   "debut": 2760.12,
+   "fin": 2800.77,
+   "pic": 2786,
+   "titre": "M2, nouveau rituel de match à partager",
+   "texte": "Allez, je prends. A chaque fois je me vomis dessus quand je parle, voilà je parle, je ne sais pas. Bégay pas, non désolé je suis intimidé par le chat ça tranche passer. Plus je grandis, plus je me rends compte que t'es pas beau. Espèce de fils de pute. Moussa, t'as vu, regarde. Non pardon, j'arrête de dire des gros mots. Mais juste il faut dire la vérité, va dire. Les gars comme chaque début de game maintenant j'ai un nouveau rituel Vous savez c'est quoi? Je mets join à Kamara je fais un pullback c'est mon nouveau rituel Après on va mettre un peu de Ok regarde Vous savez que c'est trop mon son ce son là ça me transforme en badge",
+   "note_finale": 10.93,
+   "legende": "M2 entraîne ses fans",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#streaming",
+    "#rage",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "dialogue": {
+    "voix": 1,
+    "tours": 0,
+    "discussion": false,
+    "seg": [
+     [
+      2769.84,
+      2783.44,
+      0
+     ],
+     [
+      2785.24,
+      2785.63,
+      0
+     ],
+     [
+      2786.26,
+      2791.94,
+      0
+     ],
+     [
+      2794.59,
+      2796.42,
+      0
+     ],
+     [
+      2797.9,
+      2800.09,
+      0
      ]
     ]
    }
@@ -1352,113 +1385,6 @@
    }
   },
   {
-   "id": "490f0051",
-   "debut": 4230.78,
-   "fin": 4279.51,
-   "pic": 4262,
-   "titre": "M2: La Phantom Primeur Jump",
-   "texte": "La Phantom Primeur Jump c'est trop Regardez comment elle est belle Écoutez le bruit de la Phantom Prime Jump Écoutez la Regardez regardez La Primeur Jump commence Eh c'est trop En fait c'est trop j'ai en la galoche Je jure j'ai en galoche Lèche Un rêve se finit Non mais les gars je me suis remis dessus ça arrive à tout le monde Qui n'a jamais la langue qui fourche Heureusement grâce à Air Up je peux rester hydraté. Je sais pas comment j'ai encore des sponsor Airrup c'est de la frappe les gars buvez. Oh c'est Harry Potter! Ah non en fait rien à voir. RAVRAV Mer que la fantôme courot Le stream part en cacahuète en cacahuète le stream il est super noble 1h11 ça fait longtemps c'est pas vu les gars ça va faites quoi de vos vies Vous avez quel âge dans le chat Vous avez eu quoi pour Noël? Bon y'en a certains je me doute bien vu les pseudos que je vais pas leur demander ce qu'ils ont vu pour Noël mais euh",
-   "note_finale": 8.28,
-   "legende": ">>>",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#tiktoklive",
-    "#valorantr",
-    "#streaming",
-    "#twitch"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": {
-    "voix": 2,
-    "tours": 6,
-    "discussion": true,
-    "seg": [
-     [
-      4230.81,
-      4240.19,
-      0
-     ],
-     [
-      4241.16,
-      4241.58,
-      0
-     ],
-     [
-      4242.49,
-      4244.58,
-      1
-     ],
-     [
-      4243.43,
-      4245.24,
-      0
-     ],
-     [
-      4245.9,
-      4246.98,
-      0
-     ],
-     [
-      4248.56,
-      4250.25,
-      0
-     ],
-     [
-      4251.28,
-      4251.75,
-      0
-     ],
-     [
-      4251.75,
-      4252.41,
-      1
-     ],
-     [
-      4256.78,
-      4257.93,
-      1
-     ],
-     [
-      4258.79,
-      4259.45,
-      0
-     ],
-     [
-      4259.8,
-      4261.89,
-      1
-     ],
-     [
-      4262.6,
-      4264.46,
-      1
-     ],
-     [
-      4265.59,
-      4268.39,
-      0
-     ],
-     [
-      4269.02,
-      4272.86,
-      0
-     ],
-     [
-      4273.76,
-      4274.43,
-      0
-     ],
-     [
-      4275.43,
-      4279.12,
-      0
-     ]
-    ]
-   }
-  },
-  {
    "id": "3a4fddce",
    "debut": 6555.14,
    "fin": 6590.95,
@@ -1800,97 +1726,7 @@
      ]
     ]
    }
-  },
-  {
-   "id": "dbb6f5f3",
-   "debut": 6069.4,
-   "fin": 6110.17,
-   "pic": 6093,
-   "titre": "Je prends tant on va passer Immortal et on",
-   "texte": "Je prends tant on va passer Immortal et on va se marier Tu parles de qui là gros Parle de moi là C'est vrai non? Bah les gars qui parait je suis marié hein Demain normalement sur Youtube il y a une vidéo ballot Voilà Qui s'en bat les couilles De point M2 Ah ok fromages là ils sont trop forts Ouais c'est vrai hein Tu sais qu'il y a des fromages ils sont tellement forts T'as vu le fromage à raclette quand tu le brûles pas là Comment il est fort comment il pue initial Marc moi je le tabasse quand même de Barman Salut ça va ou quoi Docteur Faut que j'y aille Wah je ne me remède dessus",
-   "note_finale": 6.04,
-   "legende": "Je prends tant on va passer Immortal et on",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": {
-    "voix": 2,
-    "tours": 3,
-    "discussion": true,
-    "seg": [
-     [
-      6070.21,
-      6071.79,
-      0
-     ],
-     [
-      6072.62,
-      6073.38,
-      0
-     ],
-     [
-      6079.1,
-      6080.6,
-      0
-     ],
-     [
-      6081.55,
-      6082.83,
-      0
-     ],
-     [
-      6084.11,
-      6085.51,
-      0
-     ],
-     [
-      6086.66,
-      6088.43,
-      0
-     ],
-     [
-      6090.88,
-      6095.28,
-      0
-     ],
-     [
-      6095.98,
-      6096.36,
-      0
-     ],
-     [
-      6096.36,
-      6098.95,
-      1
-     ],
-     [
-      6099.45,
-      6100.75,
-      1
-     ],
-     [
-      6101.97,
-      6105.97,
-      1
-     ],
-     [
-      6107.18,
-      6107.94,
-      0
-     ],
-     [
-      6108.45,
-      6109.53,
-      1
-     ]
-    ]
-   }
   }
  ],
- "titres_claude": null
+ "titres_claude": true
 }
