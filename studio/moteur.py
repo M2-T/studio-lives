@@ -229,8 +229,16 @@ def telecharger_section(vid, a, b, sortie):
     sortie.parent.mkdir(parents=True, exist_ok=True)
     part = sortie.with_name(sortie.stem + ".part.mp4")
     if exe.exists():
-        lancer([exe, "videodownload", "--id", vid, "-b", str(int(a)), "-e", str(int(math.ceil(b))), "-o", part, "--ffmpeg-path", ffmpeg(),
-                "-t", "4", "--collision", "Overwrite"])
+        t = time.time()
+        for essai in range(2):                               # parfois le téléchargement reste bloqué : on coupe et on recommence
+            try:
+                lancer([exe, "videodownload", "--id", vid, "-b", str(int(a)), "-e", str(int(math.ceil(b))), "-o", part, "--ffmpeg-path", ffmpeg(),
+                        "-t", "4", "--collision", "Overwrite"], timeout=150)
+                break
+            except subprocess.TimeoutExpired:
+                part.unlink(missing_ok=True)
+                print(f"téléchargement bloqué ({int(a)}-{int(b)}), essai {essai + 2}", flush=True)
+        print(f"passage {int(a)}-{int(b)} : {time.time() - t:.0f} s", flush=True)
     if not part.exists() or part.stat().st_size < 10000:
         import yt_dlp
         o = {"quiet": True, "format": "best", "outtmpl": str(part), "download_ranges": yt_dlp.utils.download_range_func(None, [(a, b)]),
@@ -1344,7 +1352,13 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
            "-t", f"{D:.3f}", *encodeur(), "-r", str(fps), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", part]
     pr = subprocess.Popen([str(x) for x in cmd], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, creationflags=FLAGS)
     abaisser(pr.pid)
-    _, err = pr.communicate()
+    t_r = time.time()
+    try:
+        _, err = pr.communicate(timeout=1500)
+    except subprocess.TimeoutExpired:
+        pr.kill(); _, err = pr.communicate()
+        print("rendu bloqué, coupé après 25 min", flush=True)
+    print(f"rendu {mo.get('id')} : {D:.0f} s de vidéo en {time.time() - t_r:.0f} s", flush=True)
     if pr.returncode != 0 or not part.exists():
         if "h264_amf" in cmd:
             globals()["_enc"] = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-threads", str(r["coeurs"])]
