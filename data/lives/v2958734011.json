@@ -16,120 +16,22 @@
  "cam": {
   "x": 0.0,
   "y": 0.0,
-  "l": 0.3203,
-  "h": 0.3194
+  "l": 0.2729,
+  "h": 0.3056
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798579296.7866511,
+ "maj": 1798641669.971378,
  "moments": [
-  {
-   "id": "566900e3",
-   "rang": 1,
-   "debut": 1850.9,
-   "fin": 1888.31,
-   "pic": 1872,
-   "note_finale": 12.55,
-   "titre": "Je suis en rage en match VALORANT",
-   "legende": "Match rage",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#rage",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "he's on B he's a B he's a B go be go be go be go be My gars regarde mes ranked et après we demand pourquoi je perds I'm gonna press the T I'm gonna push the T Bro he's not big Oh B mid mid middle CT It's mad bro, he's mad. Where is the spike? Don't pick, don't pick. Don't pick. Like me bro. Don't pick Izo. No no no Raina please please don't pick bro. I'm choking, yes, I choke, I choke. I choke, I choke.",
-   "visage": {
-    "x": 0.4099,
-    "y": 0.5979,
-    "l": 0.2083,
-    "h": 0.3731,
-    "vus": 8
-   },
-   "dialogue": {
-    "voix": 4,
-    "tours": 7,
-    "discussion": true,
-    "seg": [
-     [
-      1850.93,
-      1852.47,
-      0
-     ],
-     [
-      1851.94,
-      1856.79,
-      1
-     ],
-     [
-      1855.79,
-      1857.95,
-      0
-     ],
-     [
-      1858.71,
-      1860.53,
-      0
-     ],
-     [
-      1861.66,
-      1863.35,
-      2
-     ],
-     [
-      1868.28,
-      1869.14,
-      0
-     ],
-     [
-      1871.7,
-      1872.29,
-      3
-     ],
-     [
-      1873.63,
-      1879.87,
-      3
-     ],
-     [
-      1876.11,
-      1876.82,
-      0
-     ],
-     [
-      1880.55,
-      1885.91,
-      3
-     ],
-     [
-      1880.78,
-      1887.99,
-      4
-     ],
-     [
-      1884.01,
-      1884.38,
-      0
-     ]
-    ]
-   },
-   "sans_visage": [],
-   "video": "1-je-suis-en-rage-en-match-valorant.mp4",
-   "duree": 34.78,
-   "rendu_le": 1798578655.0891945
-  },
   {
    "id": "91e825dd",
    "rang": 2,
-   "debut": 4040.72,
-   "fin": 4085.97,
-   "pic": 4061,
+   "debut": 4057.1,
+   "fin": 4105.1,
+   "pic": 4064.9,
    "note_finale": 13.51,
-   "titre": "M2 se remet en question après la victoire",
-   "legende": "🤔",
+   "titre": "On était 5 duellistes et on a gagné quand même 😭",
+   "legende": "Même moi je comprends pas comment on a gagné cette game 😂",
    "hashtags": [
     "#m2zoo",
     "#valorant",
@@ -141,13 +43,32 @@
    ],
    "jeu_nom": "VALORANT",
    "texte": "No no no, it's not diffusing. Nice my raise my goal. Suck Julius to Macaji. Suck Julius to Macadje. I'm at the bottom attack. I'm the bottom. Julius! I will find putsu a kid of us. Mais pourquoi mes rêves c'est pourquoi mes games c'est des rêves lucides? Oh la tête de ma mère, comment déjà il y a cinq duelists? Déjà de 1 comment il y a 5 duelists dans la game? Et ensuite le pire c'est qu'on a gagné la game, la tête de ma mère j'en peux plus. La vie de ma mère c'est une expérience sociale. Mon compte, je le jure, je le jure les gars que y'a un gen, je... No no y'a peut-être pas de genre mais il y a un truc sur mon compte. Comment on joue à 5 duelists? Vas-y frère. Ma grand-mère le chickmun, c'est bon pas, voilà, ma grand-mère le chickmunts. Maintenant l'Ostric, mais jamais gros. Que de la chance MDR. Mais ferme-la,",
-   "visage": {
-    "x": 0.4104,
-    "y": 0.4981,
-    "l": 0.2073,
-    "h": 0.3713,
-    "vus": 6
+   "retraits": [
+    [
+     4078.78,
+     4084.26
+    ],
+    [
+     4094.34,
+     4103.85
+    ]
+   ],
+   "corrections": {
+    "4061.42": "duellistes ?",
+    "4077.5": "duellistes ?",
+    "4090.42": "duellistes",
+    "4090.58": "",
+    "4104.12": "duellistes",
+    "4062.94": "duellistes"
    },
+   "visage": {
+    "x": 0.476,
+    "y": 0.5312,
+    "l": 0.2646,
+    "h": 0.4178,
+    "vus": 7
+   },
+   "ambiance": "drole",
    "dialogue": {
     "voix": 3,
     "tours": 7,
@@ -207,272 +128,546 @@
    },
    "sans_visage": [
     [
-     4081.22,
-     4085.97
+     4081.6,
+     4088.6
     ]
    ],
-   "video": "2-m2-se-remet-en-question-apres-la-victoir.mp4",
-   "duree": 40.49,
-   "rendu_le": 1798578853.4567316
+   "video": "2-on-etait-5-duellistes-et-on-a-gagne-quan.mp4",
+   "duree": 33.16,
+   "rendu_le": 1798640537.9551563
   },
   {
-   "id": "3fa90d62",
-   "rang": 3,
-   "debut": 4355.4,
-   "fin": 4391.21,
-   "pic": 4376,
-   "note_finale": 13.44,
-   "titre": "Mystère autour de Spike",
-   "legende": "Oups... Lien en dessous !",
+   "id": "4bda2171",
+   "rang": 6,
+   "debut": 7666.0,
+   "fin": 7710.0,
+   "pic": 7700.5,
+   "note_finale": 8.11,
+   "titre": "J'ai demandé une minute de silence après mon 13-2 😶",
+   "legende": "Une minute de silence, c'était trop demander ?",
    "hashtags": [
     "#m2zoo",
     "#valorant",
     "#valorantfr",
-    "#stream",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "Wa la Sage a fait ça Du magique, c'est quoi ce move du con là? C'est des flancs. Spike à terre ou pas. Mais vous play like this. Là c'est GVS qui? Oups. Ici, je reconnais Spike posé. Et de nous qu'un ennemi. J'ai plus trop le temps ouais, mais je t'ai pas. Je veux pas que tu... Mais je t'ai pas obligé, les problèmes sont pas. Oh lolo, voilà. Voilà.",
-   "visage": {
-    "x": 0.4083,
-    "y": 0.6418,
-    "l": 0.2125,
-    "h": 0.3806,
-    "vus": 7
-   },
-   "dialogue": {
-    "voix": 2,
-    "tours": 4,
-    "discussion": true,
-    "seg": [
-     [
-      4356.09,
-      4356.81,
-      0
-     ],
-     [
-      4360.07,
-      4361.15,
-      1
-     ],
-     [
-      4362.13,
-      4362.59,
-      0
-     ],
-     [
-      4364.63,
-      4365.47,
-      0
-     ],
-     [
-      4367.23,
-      4368.27,
-      0
-     ],
-     [
-      4373.82,
-      4374.82,
-      1
-     ],
-     [
-      4375.93,
-      4377.13,
-      1
-     ],
-     [
-      4380.69,
-      4381.06,
-      0
-     ],
-     [
-      4383.63,
-      4384.02,
-      0
-     ],
-     [
-      4389.52,
-      4391.24,
-      0
-     ]
-    ]
-   },
-   "sans_visage": [],
-   "video": "3-mystere-autour-de-spike.mp4",
-   "duree": 31.91,
-   "rendu_le": 1798579040.6980047
-  },
-  {
-   "id": "f2aaeada",
-   "rang": 4,
-   "debut": 5772.64,
-   "fin": 5808.19,
-   "pic": 5793,
-   "note_finale": 12.87,
-   "titre": "M2: Métissage en vrai",
-   "legende": "Métissage en vrai ?",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#métissage",
-    "#gecko",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "texte": "Je désactive des trucs pour avoir plus d'espèces. Bon les gars on a rien dit ça dit quoi? Vous avez fait quoi aujourd'hui? Ça galosche ou quoi? Qui galoche au premier date? Pour ou compte le mariage euh... Attention par là! Pour ou compte le métissage? Là Avant ou après le mariage? Ça donne l'eau au premier date? Pensez quoi du métissage en vrai? Enfin un gecko, vas-y non en parfois ça a dit un V5.",
-   "visage": {
-    "x": 0.4578,
-    "y": 0.5765,
-    "l": 0.1906,
-    "h": 0.3414,
-    "vus": 4
-   },
-   "dialogue": {
-    "voix": 1,
-    "tours": 0,
-    "discussion": false,
-    "seg": [
-     [
-      5772.67,
-      5774.58,
-      0
-     ],
-     [
-      5782.68,
-      5787.61,
-      0
-     ],
-     [
-      5788.4,
-      5790.09,
-      0
-     ],
-     [
-      5791.84,
-      5792.74,
-      0
-     ],
-     [
-      5793.53,
-      5793.9,
-      0
-     ],
-     [
-      5794.71,
-      5795.67,
-      0
-     ],
-     [
-      5797.0,
-      5798.0,
-      0
-     ],
-     [
-      5799.84,
-      5800.87,
-      0
-     ],
-     [
-      5802.37,
-      5807.99,
-      0
-     ]
-    ]
-   },
-   "sans_visage": [],
-   "video": "4-m2-metissage-en-vrai.mp4",
-   "duree": 28.33,
-   "rendu_le": 1798579181.7021387
-  },
-  {
-   "id": "b7d3eb76",
-   "rang": 5,
-   "debut": 7518.46,
-   "fin": 7561.15,
-   "pic": 7547,
-   "note_finale": 13.66,
-   "titre": "Gros échange avec le public",
-   "legende": "Un peu de combat... et de rage",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#streaming",
     "#rage",
     "#twitch",
     "#pourtoi"
    ],
    "jeu_nom": "VALORANT",
-   "texte": "Goro ta Goro J'ai perdu fort Arrête arrête arrête arrête arrête arrête ma mère la pute Non pardon pardon non non Dos je te fais hagal Mais vraiment frère FF non jamais de la vie je vais FF et wet p non tranquille tu vas insulter personne Djana ça va pas, j'ai coupé Nakamura",
+   "texte": "Coca Coca Coca Coca Coca Coca Coca Coca Coca Coca Coca Coca. T'as niqué la minute de silence, t'es un enfoiré. Putain. Navos de la vérité j'ai fermé le jeu. J'ai fermé le jeu de merde. En fait c'est le jeu du shaitan. C'est le jeu du shaitan Valorant. C'est rien de jouer au jeu du Shaitan. C'est le Shaitan Valorant. T'as un monde dans Zabana 4, ta stick famille. Vas-y gros. Vas-y, vas-y. Je vous jure, je suis à deux doigts de me couper le paf tout. Déjà, mais quand ça déjà ça fait 2h de stream. 2h c'est long. En plus demain j'ai cours.",
    "visage": {
-    "x": 0.399,
-    "y": 0.6437,
-    "l": 0.2083,
-    "h": 0.3731,
-    "vus": 7
+    "x": 0.475,
+    "y": 0.5033,
+    "l": 0.5771,
+    "h": 0.9112,
+    "vus": 5
    },
+   "cam": {
+    "x": 0.274,
+    "y": 0.4537,
+    "l": 0.2729,
+    "h": 0.3056
+   },
+   "accroche": false,
+   "ambiance": "drole",
    "dialogue": {
     "voix": 2,
-    "tours": 3,
-    "discussion": true,
+    "tours": 1,
+    "discussion": false,
     "seg": [
      [
-      7518.96,
-      7519.64,
+      7699.87,
+      7704.51,
       0
      ],
      [
-      7536.77,
-      7537.44,
-      0
-     ],
-     [
-      7540.36,
-      7541.32,
+      7705.39,
+      7707.25,
       1
      ],
      [
-      7545.05,
-      7545.88,
+      7713.44,
+      7714.89,
       1
      ],
      [
-      7545.44,
-      7553.57,
-      0
-     ],
-     [
-      7552.53,
-      7557.73,
+      7715.68,
+      7717.39,
       1
      ],
      [
-      7558.67,
-      7561.17,
+      7718.1,
+      7719.14,
+      1
+     ],
+     [
+      7719.79,
+      7721.39,
+      1
+     ],
+     [
+      7722.06,
+      7722.91,
+      1
+     ],
+     [
+      7724.09,
+      7725.73,
+      1
+     ],
+     [
+      7727.53,
+      7728.14,
+      1
+     ],
+     [
+      7730.96,
+      7734.74,
+      1
+     ],
+     [
+      7736.29,
+      7738.75,
+      1
+     ],
+     [
+      7739.55,
+      7740.56,
       1
      ]
     ]
    },
    "sans_visage": [
     [
-     7529.96,
-     7534.96
+     7665.5,
+     7682.5
     ],
     [
-     7548.96,
-     7552.96
-    ],
-    [
-     7553.96,
-     7557.96
+     7705.5,
+     7709.5
     ]
    ],
-   "video": "5-gros-echange-avec-le-public.mp4",
-   "duree": 19.62,
-   "rendu_le": 1798579296.7839582
+   "video": "6-j-ai-demande-une-minute-de-silence-apres.mp4",
+   "duree": 16.95,
+   "rendu_le": 1798640618.2877724
+  },
+  {
+   "id": "4b7c296b",
+   "rang": 7,
+   "debut": 4991.7,
+   "fin": 5030.9,
+   "pic": 5027.2,
+   "note_finale": 6.93,
+   "titre": "Je me voyais déjà plus fort que MrBeast et Speed 👑",
+   "legende": "YouTube a caché ma vidéo, mon rêve s'est arrêté là 💀",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#rage",
+    "#twitch",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "Vas-y Brimstroom il est en 3-4 quel horaire Young paint Young paint Les gars d'ailleurs j'ai sorti une vidéo sur YouTube la semaine dernière mais je crois que personne n'a été au courant du coup Les gars je sorti une vidéo YouTube La tête de ma mère avec mille impressions c'est bon pas en ennemi Spy Cater OA J'ai pas d'impression de vous. Elle a même pas eu mille impressions. YouTube ils l'ont cachée. J'étais là, je parlais avec Claude, je disais mais Claude pourquoi? Pourquoi ils ont caché ma vidéo, je comprends pas, j'ai rien fait, je suis gentil. Et voilà. C'était ma petite story du week-end. J'étais dévasté. Je pensais là, après ma dernière vidéo là, avec Rouge et Fusia Castat. Mais si je suis le roi de YouTube! Voilà! Mr Biz, vous êtes mort, Kaisenat, speed, j'ai vous attrapé! Et rien du tout au final. Le dernier est marre.",
+   "retraits": [
+    [
+     5001.5,
+     5009.8
+    ]
+   ],
+   "corrections": {
+    "5027.24": "MrBeast,",
+    "5027.56": "",
+    "5028.28": "Kai Cenat,",
+    "5029.0": "Speed,",
+    "5029.24": "je",
+    "5029.32": "vous",
+    "5029.4": "ai",
+    "5029.56": "attrapés !",
+    "5023.7": "Rojin",
+    "5024.18": "Fuziah.",
+    "5024.5": ""
+   },
+   "visage": {
+    "x": 0.5031,
+    "y": 0.6398,
+    "l": 0.2615,
+    "h": 0.4128,
+    "vus": 8
+   },
+   "ambiance": "chill",
+   "dialogue": {
+    "voix": 3,
+    "tours": 6,
+    "discussion": true,
+    "seg": [
+     [
+      4987.76,
+      4989.14,
+      0
+     ],
+     [
+      4989.82,
+      4995.42,
+      0
+     ],
+     [
+      4996.08,
+      4997.29,
+      0
+     ],
+     [
+      4998.88,
+      5001.38,
+      0
+     ],
+     [
+      4999.62,
+      5000.21,
+      1
+     ],
+     [
+      5004.28,
+      5004.99,
+      1
+     ],
+     [
+      5006.0,
+      5007.33,
+      1
+     ],
+     [
+      5008.33,
+      5009.16,
+      0
+     ],
+     [
+      5008.36,
+      5009.49,
+      1
+     ],
+     [
+      5010.09,
+      5012.4,
+      0
+     ],
+     [
+      5013.8,
+      5017.49,
+      2
+     ],
+     [
+      5018.78,
+      5019.99,
+      2
+     ],
+     [
+      5019.99,
+      5031.06,
+      0
+     ]
+    ]
+   },
+   "sans_visage": [],
+   "video": "7-je-me-voyais-deja-plus-fort-que-mrbeast-.mp4",
+   "duree": 34.5,
+   "rendu_le": 1798640791.4317544
+  },
+  {
+   "id": "00da0450",
+   "rang": 8,
+   "debut": 1299.8,
+   "fin": 1372.5,
+   "pic": 1340.5,
+   "note_finale": 11.06,
+   "titre": "Si je rejoue Clove, insultez-moi 😭",
+   "legende": "Clove, plus jamais de ma vie 😤",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#tiktoklive",
+    "#valorteam",
+    "#streaming",
+    "#twitch"
+   ],
+   "jeu_nom": "VALORANT",
+   "texte": "C'est le pire personnage de l'histoire. Leur vision diminue. En fait quoi? Coco. Là. Je recharge. Ennemi à terre. Ennemi repéré au B. One bad sight. Mike posé. Recharge. Dernier joueur en vie. C'est la pire game de ma vie. C'est la pire game de ma vie. La tête de ma mère c'est la pire game de ma vie. Vas-y frère, elle envoie elle envoie 19 kills. Vas-y, vas-y, vas-y, assis. C'est du mensonge. C'est du mensonge.",
+   "retraits": [
+    [
+     1310.2,
+     1333.6
+    ]
+   ],
+   "corrections": {
+    "1302.86": "supplie.",
+    "1356.96": "rounds",
+    "1359.12": "rounds",
+    "1363.68": "rounds."
+   },
+   "visage": {
+    "x": 0.4797,
+    "y": 0.6316,
+    "l": 0.2406,
+    "h": 0.3799,
+    "vus": 6
+   },
+   "ambiance": "drole",
+   "dialogue": {
+    "voix": 4,
+    "tours": 3,
+    "discussion": true,
+    "seg": [
+     [
+      1309.05,
+      1310.4,
+      4
+     ],
+     [
+      1312.24,
+      1314.75,
+      0
+     ],
+     [
+      1315.53,
+      1315.87,
+      0
+     ],
+     [
+      1315.55,
+      1315.85,
+      1
+     ],
+     [
+      1319.17,
+      1320.79,
+      1
+     ],
+     [
+      1321.35,
+      1322.4,
+      1
+     ],
+     [
+      1323.31,
+      1324.03,
+      2
+     ],
+     [
+      1326.73,
+      1327.41,
+      2
+     ],
+     [
+      1329.11,
+      1329.59,
+      2
+     ],
+     [
+      1329.92,
+      1330.36,
+      3
+     ],
+     [
+      1333.86,
+      1335.44,
+      3
+     ],
+     [
+      1340.44,
+      1341.35,
+      4
+     ],
+     [
+      1342.29,
+      1345.09,
+      4
+     ],
+     [
+      1347.05,
+      1352.65,
+      5
+     ]
+    ]
+   },
+   "sans_visage": [
+    [
+     1334.3,
+     1342.3
+    ]
+   ],
+   "video": "8-si-je-rejoue-clove-insultez-moi.mp4",
+   "duree": 42.08,
+   "rendu_le": 1798640997.1263509
+  },
+  {
+   "id": "hypain",
+   "rang": 9,
+   "debut": 5054.5,
+   "fin": 5373.5,
+   "pic": 5363.5,
+   "titre": "J'ai expliqué à Yung Pain qu'on est pas à Atlanta 💀",
+   "legende": "Yung Pain de Tijuana, c'est mieux non ? 😂",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi",
+    "#chat"
+   ],
+   "visage": {
+    "x": 0.5057,
+    "y": 0.5872,
+    "l": 0.2479,
+    "h": 0.3914,
+    "vus": 6
+   },
+   "ambiance": "drole",
+   "sans_visage": [],
+   "morceaux": [
+    [
+     5054.5,
+     5058.6
+    ],
+    [
+     5354.4,
+     5373.5
+    ]
+   ],
+   "video": "9-j-ai-explique-a-yung-pain-qu-on-est-pas-.mp4",
+   "duree": 28.2,
+   "rendu_le": 1798641158.683809
+  },
+  {
+   "id": "hgecko",
+   "rang": 10,
+   "debut": 239.1,
+   "fin": 5537.0,
+   "titre": "J'ai un Gecko dans ma team en 2026 🦎",
+   "legende": "Qui joue encore Gecko en 2026, sérieux ?",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi",
+    "#gecko"
+   ],
+   "corrections": {
+    "296.9": "mains Gecko.",
+    "298.1": "mains Gecko.",
+    "5530.6": "mains"
+   },
+   "visage": {
+    "x": 0.5125,
+    "y": 0.5543,
+    "l": 0.2229,
+    "h": 0.352,
+    "vus": 7
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": [],
+   "morceaux": [
+    [
+     239.1,
+     240.6
+    ],
+    [
+     293.35,
+     298.4
+    ],
+    [
+     484.7,
+     496.3
+    ],
+    [
+     614.9,
+     623.9
+    ],
+    [
+     831.2,
+     838.95
+    ],
+    [
+     1608.7,
+     1615.05
+    ],
+    [
+     5527.3,
+     5537.0
+    ]
+   ],
+   "video": "10-j-ai-un-gecko-dans-ma-team-en-2026.mp4",
+   "duree": 53.25,
+   "rendu_le": 1798641463.124219
+  },
+  {
+   "id": "hheure",
+   "rang": 11,
+   "debut": 1401.0,
+   "fin": 7722.7,
+   "titre": "J'étais heureux avant de lancer Valorant 😭",
+   "legende": "Tout allait bien dans ma vie jusqu'à ce soir 💀",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitch",
+    "#pourtoi",
+    "#rage"
+   ],
+   "corrections": {
+    "1401.08": "Coucou",
+    "1406.84": "lance",
+    "1407.0": "Valo"
+   },
+   "visage": {
+    "x": 0.5224,
+    "y": 0.5765,
+    "l": 0.2229,
+    "h": 0.352,
+    "vus": 4
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": [
+    [
+     37.5,
+     43.32
+    ]
+   ],
+   "morceaux": [
+    [
+     1401.0,
+     1408.6
+    ],
+    [
+     1431.4,
+     1440.0
+    ],
+    [
+     1468.45,
+     1478.0
+    ],
+    [
+     1481.9,
+     1486.65
+    ],
+    [
+     7609.1,
+     7613.4
+    ],
+    [
+     7714.2,
+     7722.7
+    ]
+   ],
+   "video": "11-j-etais-heureux-avant-de-lancer-valorant.mp4",
+   "duree": 39.8,
+   "rendu_le": 1798641669.9695117
   }
  ],
  "reserve": [
@@ -921,103 +1116,6 @@
    }
   },
   {
-   "id": "00da0450",
-   "debut": 1308.58,
-   "fin": 1352.63,
-   "pic": 1329,
-   "titre": "Joue en solo, c'est la débandade !",
-   "texte": "C'est le pire personnage de l'histoire. Leur vision diminue. En fait quoi? Coco. Là. Je recharge. Ennemi à terre. Ennemi repéré au B. One bad sight. Mike posé. Recharge. Dernier joueur en vie. C'est la pire game de ma vie. C'est la pire game de ma vie. La tête de ma mère c'est la pire game de ma vie. Vas-y frère, elle envoie elle envoie 19 kills. Vas-y, vas-y, vas-y, assis. C'est du mensonge. C'est du mensonge.",
-   "note_finale": 11.06,
-   "legende": "Oh snap !",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#tiktoklive",
-    "#valorteam",
-    "#streaming",
-    "#twitch"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": {
-    "voix": 4,
-    "tours": 3,
-    "discussion": true,
-    "seg": [
-     [
-      1309.05,
-      1310.4,
-      4
-     ],
-     [
-      1312.24,
-      1314.75,
-      0
-     ],
-     [
-      1315.53,
-      1315.87,
-      0
-     ],
-     [
-      1315.55,
-      1315.85,
-      1
-     ],
-     [
-      1319.17,
-      1320.79,
-      1
-     ],
-     [
-      1321.35,
-      1322.4,
-      1
-     ],
-     [
-      1323.31,
-      1324.03,
-      2
-     ],
-     [
-      1326.73,
-      1327.41,
-      2
-     ],
-     [
-      1329.11,
-      1329.59,
-      2
-     ],
-     [
-      1329.92,
-      1330.36,
-      3
-     ],
-     [
-      1333.86,
-      1335.44,
-      3
-     ],
-     [
-      1340.44,
-      1341.35,
-      4
-     ],
-     [
-      1342.29,
-      1345.09,
-      4
-     ],
-     [
-      1347.05,
-      1352.65,
-      5
-     ]
-    ]
-   }
-  },
-  {
    "id": "9da3064c",
    "debut": 4626.14,
    "fin": 4679.85,
@@ -1303,92 +1401,6 @@
    }
   },
   {
-   "id": "4bda2171",
-   "debut": 7699.42,
-   "fin": 7742.03,
-   "pic": 7723,
-   "titre": "T'as niqué la minute de silence, t'es un enfoiré",
-   "texte": "Coca Coca Coca Coca Coca Coca Coca Coca Coca Coca Coca Coca. T'as niqué la minute de silence, t'es un enfoiré. Putain. Navos de la vérité j'ai fermé le jeu. J'ai fermé le jeu de merde. En fait c'est le jeu du shaitan. C'est le jeu du shaitan Valorant. C'est rien de jouer au jeu du Shaitan. C'est le Shaitan Valorant. T'as un monde dans Zabana 4, ta stick famille. Vas-y gros. Vas-y, vas-y. Je vous jure, je suis à deux doigts de me couper le paf tout. Déjà, mais quand ça déjà ça fait 2h de stream. 2h c'est long. En plus demain j'ai cours.",
-   "note_finale": 8.11,
-   "legende": "T'as niqué la minute de silence, t'es un enfoiré",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#rage",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": {
-    "voix": 2,
-    "tours": 1,
-    "discussion": false,
-    "seg": [
-     [
-      7699.87,
-      7704.51,
-      0
-     ],
-     [
-      7705.39,
-      7707.25,
-      1
-     ],
-     [
-      7713.44,
-      7714.89,
-      1
-     ],
-     [
-      7715.68,
-      7717.39,
-      1
-     ],
-     [
-      7718.1,
-      7719.14,
-      1
-     ],
-     [
-      7719.79,
-      7721.39,
-      1
-     ],
-     [
-      7722.06,
-      7722.91,
-      1
-     ],
-     [
-      7724.09,
-      7725.73,
-      1
-     ],
-     [
-      7727.53,
-      7728.14,
-      1
-     ],
-     [
-      7730.96,
-      7734.74,
-      1
-     ],
-     [
-      7736.29,
-      7738.75,
-      1
-     ],
-     [
-      7739.55,
-      7740.56,
-      1
-     ]
-    ]
-   }
-  },
-  {
    "id": "7fc3d1f3",
    "debut": 6200.42,
    "fin": 6249.27,
@@ -1600,97 +1612,6 @@
    }
   },
   {
-   "id": "4b7c296b",
-   "debut": 4987.02,
-   "fin": 5033.71,
-   "pic": 5018,
-   "titre": "J'étais là, je parlais avec Claude, je disais mais",
-   "texte": "Vas-y Brimstroom il est en 3-4 quel horaire Young paint Young paint Les gars d'ailleurs j'ai sorti une vidéo sur YouTube la semaine dernière mais je crois que personne n'a été au courant du coup Les gars je sorti une vidéo YouTube La tête de ma mère avec mille impressions c'est bon pas en ennemi Spy Cater OA J'ai pas d'impression de vous. Elle a même pas eu mille impressions. YouTube ils l'ont cachée. J'étais là, je parlais avec Claude, je disais mais Claude pourquoi? Pourquoi ils ont caché ma vidéo, je comprends pas, j'ai rien fait, je suis gentil. Et voilà. C'était ma petite story du week-end. J'étais dévasté. Je pensais là, après ma dernière vidéo là, avec Rouge et Fusia Castat. Mais si je suis le roi de YouTube! Voilà! Mr Biz, vous êtes mort, Kaisenat, speed, j'ai vous attrapé! Et rien du tout au final. Le dernier est marre.",
-   "note_finale": 6.93,
-   "legende": "J'étais là, je parlais avec Claude, je disais mais",
-   "hashtags": [
-    "#m2zoo",
-    "#valorant",
-    "#valorantfr",
-    "#rage",
-    "#twitch",
-    "#pourtoi"
-   ],
-   "jeu_nom": "VALORANT",
-   "dialogue": {
-    "voix": 3,
-    "tours": 6,
-    "discussion": true,
-    "seg": [
-     [
-      4987.76,
-      4989.14,
-      0
-     ],
-     [
-      4989.82,
-      4995.42,
-      0
-     ],
-     [
-      4996.08,
-      4997.29,
-      0
-     ],
-     [
-      4998.88,
-      5001.38,
-      0
-     ],
-     [
-      4999.62,
-      5000.21,
-      1
-     ],
-     [
-      5004.28,
-      5004.99,
-      1
-     ],
-     [
-      5006.0,
-      5007.33,
-      1
-     ],
-     [
-      5008.33,
-      5009.16,
-      0
-     ],
-     [
-      5008.36,
-      5009.49,
-      1
-     ],
-     [
-      5010.09,
-      5012.4,
-      0
-     ],
-     [
-      5013.8,
-      5017.49,
-      2
-     ],
-     [
-      5018.78,
-      5019.99,
-      2
-     ],
-     [
-      5019.99,
-      5031.06,
-      0
-     ]
-    ]
-   }
-  },
-  {
    "id": "0c4eb490",
    "debut": 2396.52,
    "fin": 2441.75,
@@ -1881,5 +1802,5 @@
    }
   }
  ],
- "titres_claude": null
+ "titres_claude": true
 }
