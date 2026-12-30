@@ -317,6 +317,8 @@ def vue_histoire(m, ws):
     mm = dict(m, debut=0.0, fin=round(tot, 3), pic=v(m["pic"]) if m.get("pic") is not None else None,
               retraits=[[v(x), v(y)] for x, y in m.get("retraits", []) if v(x) is not None and v(y) is not None],
               accroche=m.get("accroche", None) if not isinstance(m.get("accroche"), list) else None)
+    if m.get("parle"):
+        mm["parle"] = {k: [[v(x), v(y)] for x, y in l if v(x) is not None and v(y) is not None] for k, l in m["parle"].items()}
     if isinstance(m.get("ancien"), list):
         mm["ancien"] = [[v(x), v(y)] for x, y in m["ancien"] if v(x) is not None and v(y) is not None]
     if mm["pic"] is None:

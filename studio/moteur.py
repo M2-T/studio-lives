@@ -977,6 +977,15 @@ def tete_agent(nom, dossier):
         return None
 
 
+def temps_tiktok(liste, segs, D):
+    """Passages donnés en temps du live -> temps du TikTok monté."""
+    o, res = 0.0, []
+    for a, b in segs:
+        res += [[round(o + max(float(x), a) - a, 2), round(min(D, o + min(float(y), b) - a), 2)] for x, y in liste if y > a and x < b]
+        o += b - a
+    return [i for i in res if i[1] - i[0] > .05]
+
+
 def tours_voix(mo, segs):
     """{rang de la voix (2, 3...): [[début, fin] en temps du TikTok]} ; la voix 1 = celle qui parle le plus (M2)."""
     sg = (mo.get("dialogue") or {}).get("seg") or []
@@ -1303,7 +1312,8 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     if tetes:
         tv = tours_voix(mo, segs)
         for rang, nom in tetes.items():
-            iv = tv.get(int(rang)) or []
+            su = (mo.get("parle") or {}).get(str(rang))      # temps connus (en temps du live) : plus sûrs que la séparation des voix
+            iv = temps_tiktok(su, segs, D) if su else tv.get(int(rang)) or []
             png = tete_agent(nom, Path(r.get("agents") or (Path(tmp).parent / "agents"))) if iv and nom else None
             if not png:
                 continue
@@ -1315,10 +1325,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     anc = []                                                 # « ancien » : vieille image et vieille radio quand un coéquipier parle
     if mo.get("ancien"):
         if isinstance(mo["ancien"], list):
-            o = 0.0                                          # liste donnée en temps du live : on la passe en temps du TikTok
-            for a, b in segs:
-                anc += [[o + max(float(x), a) - a, o + min(float(y), b) - a] for x, y in mo["ancien"] if y > a and x < b]
-                o += b - a
+            anc = temps_tiktok(mo["ancien"], segs, D)
         else:
             for iv in tours_voix(mo, segs).values():
                 anc += iv
