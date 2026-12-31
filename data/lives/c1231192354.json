@@ -15,33 +15,42 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798745183.945586,
+ "maj": 1798745786.0050151,
  "moments": [
   {
    "id": "e40c986f",
    "rang": 1,
-   "debut": 0.34,
-   "fin": 30.02,
-   "pic": 15,
+   "debut": 17.5,
+   "fin": 29.15,
+   "pic": 25,
    "note_finale": 1.8,
-   "titre": "Genapé ou Phénix ?",
-   "legende": "Rien à faire",
+   "titre": "Une minute de silence pour mon Phoenix 😭",
+   "legende": "je suis moins bon que lui en plus",
    "hashtags": [
     "#m2zoo",
-    "#twitch",
-    "#pourtoi",
-    "#tiktoklive",
-    "#streaming"
+    "#valorant",
+    "#valorantfr",
+    "#twitchfr",
+    "#pourtoi"
    ],
    "jeu_nom": "",
    "texte": "Je dis pas que je vais relancer une Genapé A quel moment C'est pas grave ça arrive à tout le monde Maman dit j'ai pas de l'inchas Phénix je suis wow tout le monde est prêt? Restez sereins. A tad je crois je faire une minute de silence. Je suis outré du phénix. Je suis moins bon que lui et pourtant il y a une...",
+   "corrections": {
+    "17.58": "Phoenix",
+    "23.26": "Attends",
+    "23.42": " ",
+    "24.14": "vais faire",
+    "25.58": "Phoenix."
+   },
    "visage": {
-    "x": 0.5349,
-    "y": 0.5435,
-    "l": 0.2208,
-    "h": 0.3926,
+    "x": 0.5396,
+    "y": 0.5407,
+    "l": 0.2188,
+    "h": 0.3889,
     "vus": 8
    },
+   "accroche": false,
+   "ambiance": "drole",
    "dialogue": {
     "voix": 3,
     "tours": 9,
@@ -125,11 +134,11 @@
     ]
    },
    "sans_visage": [],
-   "video": "1-genape-ou-phenix.mp4",
-   "duree": 28.79,
-   "rendu_le": 1798745183.918547
+   "video": "1-une-minute-de-silence-pour-mon-phoenix.mp4",
+   "duree": 13.95,
+   "rendu_le": 1798745786.0044446
   }
  ],
  "reserve": [],
- "titres_claude": null
+ "titres_claude": true
 }
