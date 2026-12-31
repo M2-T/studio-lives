@@ -1359,7 +1359,8 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             c["cam"] = [ce[0] + int(xb) // 2 * 2, ce[1] + ce[3] - hb, lb, hb]
         zexpr = "(" + "+".join(f"{zj:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, _, zj in pl) + ")"
         zc = "(" + "+".join(f"{z:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, z, _ in ([(a, b, v, min(z, 1.12), y) for a, b, v, z, y in pl] if band else pl)) + ")"
-        zcam = f"scale=w='trunc({W}*{zc}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{camh}:{'0' if band else f'(iw-{W})/2'}:(ih-{camh})*{1 if band else 0.4},"
+        # positions calculées depuis le zoom lui-même : crop ne remet pas toujours iw et ih à jour pendant un zoom
+        zcam = f"scale=w='trunc({W}*{zc}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{camh}:'{W}*({zc}-1)*{0 if band else .5}':'{camh}*({zc}-1)*{1 if band else .4}',"
     clair = eclaircir(coupe, c["cam"])
     cr, ce, jr = c["cam"], c["cam_entiere"], c["jeu"]
     # le jeu peut passer sous le cadre de la cam : on floute cette zone pour ne pas voir la cam deux fois
@@ -1374,7 +1375,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     fc = [f"[0:v]split=3[s1][s2][s3]",
           f"[s1]crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},{clair}scale={W}:{camh}:flags=lanczos,{zcam}unsharp=5:5:0.6,setsar=1[cam]",
           f"[s2]crop={jr[2]}:{jr[3]}:{jr[0]}:{jr[1]},{masque}scale={W}:{jeuh}:flags=lanczos,"
-          f"scale=w='{W}*{zexpr}':h=-2:eval=frame:flags=bicubic,crop={W}:{jeuh},setsar=1[jeu]",
+          f"scale=w='{W}*{zexpr}':h=-2:eval=frame:flags=bicubic,crop={W}:{jeuh}:'{W}*({zexpr}-1)/2':'{jeuh}*({zexpr}-1)*0.2',setsar=1[jeu]",
           f"[cam][jeu]vstack=inputs=2,fps={fps}[base]"]
     entrees = ["-i", coupe]
     n_in = 1
@@ -1417,7 +1418,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             qg = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in gros)
             zg = "1+" + (f"0.12*max(0\\,1-t/0.45)+" if ouv else "") + "+".join(f"{(i % 3) * .07:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})" for i, (a, b, *_ ) in enumerate(pl))
             fc.append(f"[s3]crop={lg}:{hg}:{'+'.join(posx)}:{'+'.join(posy)},{clair}scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
-                      f"crop={W}:{gh_}:(iw-{W})/2:(ih-{gh_})*0.25,unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
+                      f"crop={W}:{gh_}:'{W}*({zg}-1)/2':'{gh_}*({zg}-1)*0.25',unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
             fc.append(f"[base][gros]overlay=0:0:enable='{qg}'[v1]")
             if ouv:                                          # petit flash de l'appareil photo quand le plan s'ouvre, jamais sur la première image
                 fc.append(f"color=white:s={W}x{H}:r={fps}:d=0.22,format=rgba,colorchannelmixer=aa=0.55,fade=t=out:st=0.02:d=0.2:alpha=1,setpts=PTS+{ferme:.3f}/TB[flash]")
