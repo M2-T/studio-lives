@@ -1,0 +1,27 @@
+name: Liste Twitch
+# Outil de réglage : ce que Twitch montre de la chaîne (lives gardés, best-of, clips).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          pip install -q yt-dlp
+          python - <<'EOF'
+          import yt_dlp, datetime
+          for q in ("videos?filter=archives&sort=time", "videos?filter=all&sort=time", "videos?filter=highlights&sort=time", "videos?filter=uploads&sort=time", "clips?filter=clips&range=7d"):
+              try:
+                  with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True, "playlistend": 8}) as y:
+                      d = y.extract_info("https://www.twitch.tv/m2zoo/" + q, download=False)
+                  print("##", q)
+                  for e in d.get("entries") or []:
+                      t = e.get("timestamp"); print("  ", e.get("id"), t and datetime.datetime.utcfromtimestamp(t), e.get("duration"), e.get("title"), e.get("url"))
+              except Exception as x: print("##", q, "ERREUR", x)
+          try:
+              with yt_dlp.YoutubeDL({"quiet": True}) as y: i = y.extract_info("https://www.twitch.tv/m2zoo", download=False); print("EN LIVE", i.get("title"), i.get("timestamp"))
+          except Exception as x: print("live :", x)
+          EOF
