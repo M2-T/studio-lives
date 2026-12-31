@@ -1356,7 +1356,8 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     if pl:
         # visage en grand par-dessus le haut du TikTok : dès la première image (qui s'ouvre), puis quand le jeu est figé
         gh_ = int(H * .52) // 2 * 2
-        g = cadres(dict(mo, cam_part=gh_ / H, cam_zoom=max(1.12, float(mo.get("cam_zoom", r["cam_zoom"])))), vw, vh, r)["cam"]
+        g = cadres(dict(mo, cam_part=gh_ / H, cam_zoom=max(1.18, float(mo.get("cam_zoom", r["cam_zoom"])))), vw, vh, r)["cam"]
+        g[1] = ce[1]                                         # calé en haut de la cam : le bandeau « M2ZOO » du bas n'est pas coupé en deux
         ferme = max(ouv, .7) + .25 if ouv else 0
         gros = [[0, ferme]] if ferme else []
         for a, b, v, _, _ in pl:
@@ -1371,7 +1372,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             qg = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in gros)
             zg = "1+" + (f"0.22*max(0\\,1-t/0.45)+" if ouv else "") + "+".join(f"{(i % 3) * .07:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})" for i, (a, b, *_ ) in enumerate(pl))
             fc.append(f"[s3]crop={g[2]}:{g[3]}:{g[0]}:{g[1]},{clair}scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
-                      f"crop={W}:{gh_}:(iw-{W})/2:(ih-{gh_})*0.4,unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
+                      f"crop={W}:{gh_}:(iw-{W})/2:(ih-{gh_})*0.25,unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
             fc.append(f"[base][gros]overlay=0:0:enable='{qg}'[v1]")
             if ouv:                                          # petit flash de l'appareil photo quand le plan s'ouvre, jamais sur la première image
                 fc.append(f"color=white:s={W}x{H}:r={fps}:d=0.22,format=rgba,colorchannelmixer=aa=0.75,fade=t=out:st=0.02:d=0.2:alpha=1,setpts=PTS+{ferme:.3f}/TB[flash]")
