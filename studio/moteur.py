@@ -1175,6 +1175,55 @@ def dialogue(wav, a, b):
             "seg": [[round(s0, 2), round(s1, 2), k] for s0, s1, k in segs]}
 
 
+def immobile(video, cadre, pas=4, seuil=2.0):
+    """Le jeu bouge-t-il ? Une valeur (vrai = image figée : écran d'achat, attente) toutes les 1/pas s de la vidéo coupée."""
+    x, y, w, h = cadre
+    r = lancer([ffmpeg(), "-v", "error", "-i", video, "-an", "-vf", f"fps={pas},crop={w}:{h}:{x}:{y},scale=96:96,format=gray", "-f", "rawvideo", "-"])
+    im = np.frombuffer(r.stdout, np.uint8)[:len(r.stdout) // 9216 * 9216].reshape(-1, 96, 96).astype(np.float32)
+    if len(im) < 2:
+        return []
+    d = np.abs(np.diff(im, axis=0)).mean((1, 2))
+    lis = np.convolve(d, np.ones(3) / 3, "same")
+    return [bool(v < seuil) for v in lis]
+
+
+def plans(mots, segs, D, fige, pas=4, mini=2.0, maxi=4.5):
+    """Changements de plan calés sur les phrases (jamais plus d'un toutes les 2 s) : [début, fin, visage en grand ?, zoom cam, zoom jeu].
+    Visage en grand quand le jeu ne montre rien (écran d'achat) et que quelqu'un parle."""
+    dep, o, prev, ws = [0.0], 0.0, None, []
+    for a, b in segs:
+        if o > 0:
+            dep.append(o)
+        for w in mots:
+            if a - .05 <= w["d"] < b:
+                t = o + max(0, w["d"] - a)
+                ws.append((t, o + min(w["f"], b) - a))
+                if prev is not None and (t - prev[1] > .22 or prev[0][-1:] in ".!?"):
+                    dep.append(max(0, t - .04))
+                elif prev is not None:
+                    dep.append(-t)                            # simple début de mot : seulement si le plan dure trop
+                prev = (w["m"].strip(), o + min(w["f"], b) - a)
+        o += b - a
+    fins = {round(x, 3) for x in np.cumsum([0] + [b - a for a, b in segs])}
+    cou = [0.0]
+    for t in sorted(dep, key=abs):
+        fort, t = t >= 0, abs(t)
+        if D - t < 1.2 or t - cou[-1] < mini:
+            continue
+        if fort or t - cou[-1] > maxi or round(t, 3) in fins:
+            cou.append(round(t, 3))
+    cou.append(D)
+    res, n, avant = [], 0, False
+    zc, zj = (1.0, 1.12, 1.04, 1.16), (1.0, 1.10, 1.18, 1.05)
+    for a, b in zip(cou, cou[1:]):
+        f = fige[int(a * pas):max(int(a * pas) + 1, int(b * pas))]
+        parle = sum(max(0, min(b, y) - max(a, x)) for x, y in ws) > .35 * (b - a)
+        gros = bool(f) and sum(f) / len(f) > .6 and parle
+        res.append([a, b, gros, zc[n % 4], zj[n % 4]])
+        n += 1
+    return res
+
+
 def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None):
     """Rendu final d'un moment. sortie : chemin .mp4"""
     r = reglages()
@@ -1243,12 +1292,13 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     titre = (mo.get("titre") or "").strip()
     bh = bulle(titre, tmp / "bulle.png", str(pol)) if titre else 0
     # titre sur plusieurs lignes : tant qu'il est affiché, les sous-titres passent juste en dessous
+    t_titre = 0.0 if mo.get("plans", r.get("plans", True)) else ouv
     bas_titre = int(H * ty - (bh - 90) / 2 - 20) + bh - 45 if titre else 0
-    fin_titre = 1e9 if titre_tout else ouv + 3.6
+    fin_titre = 1e9 if titre_tout else t_titre + 3.6
     suby0 = suby if mo.get("sous_y") is not None else max(suby, bas_titre + sp_taille // 2 + 26)
     if mo.get("sous_titres", r["sous_titres"]):
         for k, g in enumerate(groupes_sous_titres(mots, segs, mo.get("corrections"), sp_maj)):
-            a = max(g["d"], ouv + .05)
+            a = max(g["d"], t_titre + .05)
             if g["f"] <= a:
                 continue
             rot = (3 if k % 2 == 0 else -2) if sp_penche else 0
@@ -1259,8 +1309,16 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     bornes, o = [], 0
     for a, b in segs:
         bornes.append((o, o + b - a)); o += b - a
+    pl = plans(mots, segs, D, immobile(coupe, c["jeu"])) if mo.get("plans", r.get("plans", True)) else []
+    if pl:
+        print("plans :", [(round(a, 1), "visage" if g else "jeu") for a, b, g, _, _ in pl], flush=True)
     zt = "+".join(f"{.10 if i % 2 else 0}*between(t\\,{x:.3f}\\,{y:.3f})" for i, (x, y) in enumerate(bornes) if y - x > .2) or "0"
     zexpr = f"(1+0.05*t/{D:.3f}+{zt})"
+    zcam = ""
+    if pl:
+        zexpr = "(" + "+".join(f"{zj:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, _, zj in pl) + ")"
+        zc = "(" + "+".join(f"{z:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, z, _ in pl) + ")"
+        zcam = f"scale=w='trunc({W}*{zc}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{camh}:(iw-{W})/2:(ih-{camh})*0.4,"
     cr, ce, jr = c["cam"], c["cam_entiere"], c["jeu"]
     # le jeu peut passer sous le cadre de la cam : on floute cette zone pour ne pas voir la cam deux fois
     ix0, iy0 = max(jr[0], ce[0]), max(jr[1], ce[1])
@@ -1272,13 +1330,36 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         crr = max(0, min(15, min(mw, mh) // 4 - 1))
         masque = f"split=2[jx][jy];[jy]crop={mw}:{mh}:{mx}:{my},boxblur=luma_radius={lr}:luma_power=3:chroma_radius={crr}:chroma_power=3,eq=brightness=-0.1[jb];[jx][jb]overlay={mx}:{my},"
     fc = [f"[0:v]split=3[s1][s2][s3]",
-          f"[s1]crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},scale={W}:{camh}:flags=lanczos,unsharp=5:5:0.6,setsar=1[cam]",
+          f"[s1]crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},scale={W}:{camh}:flags=lanczos,{zcam}unsharp=5:5:0.6,setsar=1[cam]",
           f"[s2]crop={jr[2]}:{jr[3]}:{jr[0]}:{jr[1]},{masque}scale={W}:{jeuh}:flags=lanczos,"
           f"scale=w='{W}*{zexpr}':h=-2:eval=frame:flags=bicubic,crop={W}:{jeuh},setsar=1[jeu]",
           f"[cam][jeu]vstack=inputs=2,fps={fps}[base]"]
     entrees = ["-i", coupe]
     n_in = 1
-    if ouv:
+    if pl:
+        # visage en grand par-dessus le haut du TikTok : dès la première image (qui s'ouvre), puis quand le jeu est figé
+        gh_ = int(H * .52) // 2 * 2
+        g = cadres(dict(mo, cam_part=gh_ / H, cam_zoom=max(1.12, float(mo.get("cam_zoom", r["cam_zoom"])))), vw, vh, r)["cam"]
+        ferme = max(ouv, .7) + .25 if ouv else 0
+        gros = [[0, ferme]] if ferme else []
+        for a, b, v, _, _ in pl:
+            if v:
+                if gros and a - gros[-1][1] < 1.0:
+                    gros[-1][1] = b
+                else:
+                    gros.append([a, b])
+        if not gros:
+            fc.append("[s3]nullsink"); fc.append("[base]null[v1]")
+        else:
+            qg = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in gros)
+            zg = "1+" + (f"0.22*max(0\\,1-t/0.45)+" if ouv else "") + "+".join(f"{(i % 3) * .07:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})" for i, (a, b, *_ ) in enumerate(pl))
+            fc.append(f"[s3]crop={g[2]}:{g[3]}:{g[0]}:{g[1]},scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
+                      f"crop={W}:{gh_}:(iw-{W})/2:(ih-{gh_})*0.4,unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
+            fc.append(f"[base][gros]overlay=0:0:enable='{qg}'[v1]")
+            if ouv:                                          # petit flash de l'appareil photo quand le plan s'ouvre, jamais sur la première image
+                fc.append(f"color=white:s={W}x{H}:r={fps}:d=0.22,format=rgba,colorchannelmixer=aa=0.75,fade=t=out:st=0.02:d=0.2:alpha=1,setpts=PTS+{ferme:.3f}/TB[flash]")
+                fc.append(f"[v1][flash]overlay=0:0:eof_action=pass:enable='between(t,{ferme:.3f},{ferme + .22:.3f})'[v1f]")
+    elif ouv:
         fc.append(f"[s3]crop={ce[2]}:{ce[3]}:{ce[0]}:{ce[1]},trim=0:{ouv},setpts=PTS-STARTPTS,split=2[o1][o2]")
         fc.append(f"[o1]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},gblur=sigma=10,"
                   f"scale={W}:{H},eq=brightness=-0.18,setsar=1[fond]")
@@ -1289,14 +1370,14 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     else:
         fc.append("[s3]nullsink")
         fc.append("[base]null[v1]")
-    cur = "v1"
+    cur = "v1f" if pl and ouv else "v1"
     FIN_D = float(r.get("fin_duree", 3.0))
     fin_prevu = mo.get("carte_fin", r["carte_fin"]) and Path(r["fin_mov"]).exists() and D > 8 and not apres
     if titre:
         entrees += ["-loop", "1", "-t", f"{D:.3f}", "-i", tmp / "bulle.png"]
-        tb0 = ouv + .05
-        tb1 = (D - (FIN_D if fin_prevu else 0) - .25) if titre_tout else ouv + 3.4
-        fc.append(f"[{n_in}:v]format=rgba,fade=t=in:st={tb0}:d=0.12:alpha=1,fade=t=out:st={tb1}:d=0.2:alpha=1[bu]")
+        tb0 = t_titre + (.05 if t_titre else 0)
+        tb1 = (D - (FIN_D if fin_prevu else 0) - .25) if titre_tout else t_titre + 3.4
+        fc.append(f"[{n_in}:v]format=rgba,{f'fade=t=in:st={tb0}:d=0.12:alpha=1,' if tb0 else ''}fade=t=out:st={tb1}:d=0.2:alpha=1[bu]")
         yb = int(H * ty - (bh - 90) / 2 - 20)
         xb = int(W * (float(mo.get("titre_x", .5)) - .5))
         fc.append(f"[{cur}][bu]overlay={xb}:{yb}:enable='between(t,{tb0},{tb1 + .2})'[v2]")
@@ -1382,6 +1463,15 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         prem = [l for l in txt.splitlines() if re.search(r"error|invalid|no such|unable|failed|cannot|not found|mismatch", l, re.I)][:6]
         print("FFMPEG", " ".join(str(c) for c in cmd)[:4000], file=sys.stderr)
         raise RuntimeError("Rendu impossible : " + " | ".join(prem) + " ... " + txt[-400:])
+    # volume final : mesuré puis remis à -14 LUFS (le réglage en direct restait 2 à 5 dB trop bas)
+    ms = lancer([ffmpeg(), "-hide_banner", "-nostats", "-i", part, "-vn", "-af", "ebur128", "-f", "null", "-"]).stderr.decode("utf-8", "replace")
+    niv = re.findall(r"I:\s+(-?[\d.]+) LUFS", ms)
+    if niv and .5 < -14 - float(niv[-1]) < 15:
+        fort = Path(sortie).with_suffix(".son.part.mp4")
+        rs = lancer([ffmpeg(), "-v", "error", "-y", "-i", part, "-c:v", "copy", "-af", f"volume={-14 - float(niv[-1]) + .4:.2f}dB,alimiter=limit=0.76:attack=4:release=60:level=false,aresample=48000",
+                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", fort])
+        if rs.returncode == 0 and fort.exists():
+            fort.replace(part)
     if apres:                                                # on colle l'écran de fin (fond noir, Twitch, FAH) après la dernière image
         p2 = Path(sortie).with_suffix(".fin.part.mp4")
         c2 = [ffmpeg(), "-v", "error", "-y", "-i", part, "-i", apres, "-filter_complex",
