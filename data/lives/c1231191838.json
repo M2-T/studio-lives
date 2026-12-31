@@ -15,34 +15,36 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798744904.4441516,
+ "maj": 1798745302.307781,
  "moments": [
   {
    "id": "f27aadad",
    "rang": 1,
-   "debut": 0.34,
-   "fin": 30.02,
-   "pic": 15,
+   "debut": 13.5,
+   "fin": 26.05,
+   "pic": 20,
    "note_finale": 0.3,
-   "titre": "Jouer à un jeu inconnu",
-   "legende": "🔥",
+   "titre": "Mais c'est une blague ce jeu 😭",
+   "legende": "comme par hasard frère",
    "hashtags": [
     "#m2zoo",
-    "#twitch",
-    "#pourtoi",
-    "#live-twitch",
-    "#streaming",
-    "#jeux-virtuels"
+    "#valorant",
+    "#valorantfr",
+    "#twitchfr",
+    "#pourtoi"
    ],
    "jeu_nom": "",
    "texte": "Recharge Je suis sur P5, oh mais tu vas remonter vite Je reprends ça J'entends pas le son du jeu attendez là What the fuck What the fuck Zank Ohlala Il a du monde Non? Mais non mais comme par hasard mais c'est une blague Mais ce jeu sa propre Tu était inutile Euh Raiselo j'ai mis ça",
+   "silences": false,
    "visage": {
-    "x": 0.5771,
-    "y": 0.5556,
-    "l": 0.2198,
-    "h": 0.3907,
+    "x": 0.5781,
+    "y": 0.5667,
+    "l": 0.2219,
+    "h": 0.3944,
     "vus": 8
    },
+   "accroche": false,
+   "ambiance": "hype",
    "dialogue": {
     "voix": 1,
     "tours": 0,
@@ -96,11 +98,11 @@
     ]
    },
    "sans_visage": [],
-   "video": "1-jouer-a-un-jeu-inconnu.mp4",
-   "duree": 30.46,
-   "rendu_le": 1798744904.4436002
+   "video": "1-mais-c-est-une-blague-ce-jeu.mp4",
+   "duree": 14.85,
+   "rendu_le": 1798745302.3071752
   }
  ],
  "reserve": [],
- "titres_claude": null
+ "titres_claude": true
 }
