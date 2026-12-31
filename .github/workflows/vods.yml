@@ -24,4 +24,11 @@ jobs:
           try:
               with yt_dlp.YoutubeDL({"quiet": True}) as y: i = y.extract_info("https://www.twitch.tv/m2zoo", download=False); print("EN LIVE", i.get("title"), i.get("timestamp"))
           except Exception as x: print("live :", x)
+          import json, urllib.request
+          def gql(q):
+              r = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": q}).encode(), headers={"Client-Id": "kimne78kx3ncx6brgo4mv6wki5h1ko"})
+              return urllib.request.urlopen(r, timeout=30).read().decode()[:2500]
+          for s in ("ModernNimbleOctopusWOOP-0Q45l9V5w-IbNQdE", "FantasticExquisiteEyeballSSSsss-4liX4pcR801ryGrl", "VivaciousNaiveRabbitPermaSmug-XtzPcN9mC49QooMP"):
+              print("clip", gql('{clip(slug:"%s"){title createdAt videoOffsetSeconds durationSeconds viewCount game{name} video{id createdAt lengthSeconds status} broadcast{id}}}' % s))
+          print("chaine", gql('{user(login:"m2zoo"){lastBroadcast{id startedAt title} videos(first:5,sort:TIME){edges{node{id createdAt lengthSeconds broadcastType status}}}}}'))
           EOF
