@@ -1356,8 +1356,6 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     if pl:
         # visage en grand par-dessus le haut du TikTok : dès la première image (qui s'ouvre), puis quand le jeu est figé
         gh_ = int(H * .52) // 2 * 2
-        g = cadres(dict(mo, cam_part=gh_ / H, cam_zoom=max(1.18, float(mo.get("cam_zoom", r["cam_zoom"])))), vw, vh, r)["cam"]
-        g[1] = ce[1]                                         # calé en haut de la cam : le bandeau « M2ZOO » du bas n'est pas coupé en deux
         ferme = max(ouv, .7) + .25 if ouv else 0
         gros = [[0, ferme]] if ferme else []
         for a, b, v, _, _ in pl:
@@ -1369,13 +1367,29 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         if not gros:
             fc.append("[s3]nullsink"); fc.append("[base]null[v1]")
         else:
+            # recadré sur le visage à chaque plan (il bouge), placé haut : le titre passe sous le menton, jamais sur la bouche
+            hg = int(ce[3] / 1.22) // 2 * 2
+            lg = min(int(hg * W / gh_), ce[2]) // 2 * 2
+            vis0 = mo.get("visage") or {"x": .5, "y": .5}
+            posx, posy = [], []
+            for a, b in ([[0, ferme]] if ferme else []) + [[max(a, ferme), b] for a, b, v, *_ in pl if v and b > ferme + .2]:
+                vs = []
+                for q in (.1, .5, .9):
+                    im = image(coupe, a + (b - a) * q, f"{ce[2]}:{ce[3]}:{ce[0]}:{ce[1]}", 480)
+                    f = sorted(visages(im), key=lambda f: -f[2] * f[3] * f[4])[:1] if im is not None else []
+                    vs += [f[0][:2]] if f else []
+                vx, vy = np.median(np.array(vs), axis=0) if vs else (vis0["x"], vis0["y"])
+                x_ = int(min(max(ce[0] + vx * ce[2] - lg / 2, ce[0]), ce[0] + ce[2] - lg))
+                y_ = int(min(max(ce[1] + vy * ce[3] - hg * .43, ce[1]), ce[1] + ce[3] - hg))
+                fin_ = b if b < D else b + 9
+                posx.append(f"{x_}*gte(t\\,{a:.3f})*lt(t\\,{fin_:.3f})"); posy.append(f"{y_}*gte(t\\,{a:.3f})*lt(t\\,{fin_:.3f})")
             qg = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in gros)
-            zg = "1+" + (f"0.22*max(0\\,1-t/0.45)+" if ouv else "") + "+".join(f"{(i % 3) * .07:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})" for i, (a, b, *_ ) in enumerate(pl))
-            fc.append(f"[s3]crop={g[2]}:{g[3]}:{g[0]}:{g[1]},{clair}scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
+            zg = "1+" + (f"0.12*max(0\\,1-t/0.45)+" if ouv else "") + "+".join(f"{(i % 3) * .07:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})" for i, (a, b, *_ ) in enumerate(pl))
+            fc.append(f"[s3]crop={lg}:{hg}:{'+'.join(posx)}:{'+'.join(posy)},{clair}scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
                       f"crop={W}:{gh_}:(iw-{W})/2:(ih-{gh_})*0.25,unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
             fc.append(f"[base][gros]overlay=0:0:enable='{qg}'[v1]")
             if ouv:                                          # petit flash de l'appareil photo quand le plan s'ouvre, jamais sur la première image
-                fc.append(f"color=white:s={W}x{H}:r={fps}:d=0.22,format=rgba,colorchannelmixer=aa=0.75,fade=t=out:st=0.02:d=0.2:alpha=1,setpts=PTS+{ferme:.3f}/TB[flash]")
+                fc.append(f"color=white:s={W}x{H}:r={fps}:d=0.22,format=rgba,colorchannelmixer=aa=0.55,fade=t=out:st=0.02:d=0.2:alpha=1,setpts=PTS+{ferme:.3f}/TB[flash]")
                 fc.append(f"[v1][flash]overlay=0:0:eof_action=pass:enable='between(t,{ferme:.3f},{ferme + .22:.3f})'[v1f]")
     elif ouv:
         fc.append(f"[s3]crop={ce[2]}:{ce[3]}:{ce[0]}:{ce[1]},trim=0:{ouv},setpts=PTS-STARTPTS,split=2[o1][o2]")
@@ -1486,7 +1500,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     niv = re.findall(r"I:\s+(-?[\d.]+) LUFS", ms)
     if niv and .5 < -14 - float(niv[-1]) < 15:
         fort = Path(sortie).with_suffix(".son.part.mp4")
-        rs = lancer([ffmpeg(), "-v", "error", "-y", "-i", part, "-c:v", "copy", "-af", f"volume={-14 - float(niv[-1]) + .4:.2f}dB,alimiter=limit=0.76:attack=4:release=60:level=false,aresample=48000",
+        rs = lancer([ffmpeg(), "-v", "error", "-y", "-i", part, "-c:v", "copy", "-af", f"volume={-14 - float(niv[-1]) + .4:.2f}dB,alimiter=limit=0.7:attack=4:release=60:level=false,aresample=48000",
                      "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", fort])
         if rs.returncode == 0 and fort.exists():
             fort.replace(part)
