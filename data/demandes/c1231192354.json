@@ -1,0 +1,32 @@
+{
+ "live": {
+  "titres_claude": true
+ },
+ "moments": [
+  {
+   "id": "e40c986f",
+   "titre": "Une minute de silence pour mon Phoenix 😭",
+   "legende": "je suis moins bon que lui en plus",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitchfr",
+    "#pourtoi"
+   ],
+   "debut": 17.5,
+   "fin": 29.15,
+   "pic": 25,
+   "accroche": false,
+   "ambiance": "drole",
+   "corrections": {
+    "17.58": "Phoenix",
+    "23.26": "Attends",
+    "23.42": " ",
+    "24.14": "vais faire",
+    "25.58": "Phoenix."
+   }
+  }
+ ],
+ "ajouts": []
+}
