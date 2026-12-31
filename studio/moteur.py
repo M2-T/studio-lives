@@ -1178,16 +1178,17 @@ def dialogue(wav, a, b):
             "seg": [[round(s0, 2), round(s1, 2), k] for s0, s1, k in segs]}
 
 
-def immobile(video, cadre, pas=4, seuil=2.0):
-    """Le jeu bouge-t-il ? Une valeur (vrai = image figée : écran d'achat, attente) toutes les 1/pas s de la vidéo coupée."""
+def immobile(video, cadre, pas=4, seuil=4.0):
+    """Le jeu montre-t-il quelque chose ? Vrai = image figée (attente, phase d'achats) ou boutique ouverte, toutes les 1/pas s de la vidéo coupée."""
     x, y, w, h = cadre
-    r = lancer([ffmpeg(), "-v", "error", "-i", video, "-an", "-vf", f"fps={pas},crop={w}:{h}:{x}:{y},scale=96:96,format=gray", "-f", "rawvideo", "-"])
-    im = np.frombuffer(r.stdout, np.uint8)[:len(r.stdout) // 9216 * 9216].reshape(-1, 96, 96).astype(np.float32)
+    r = lancer([ffmpeg(), "-v", "error", "-i", video, "-an", "-vf", f"fps={pas},crop={w}:{h}:{x}:{y},scale=96:96,format=rgb24", "-f", "rawvideo", "-"])
+    im = np.frombuffer(r.stdout, np.uint8)[:len(r.stdout) // 27648 * 27648].reshape(-1, 96, 96, 3).astype(np.float32)
     if len(im) < 2:
         return []
-    d = np.abs(np.diff(im, axis=0)).mean((1, 2))
-    lis = np.convolve(d, np.ones(3) / 3, "same")
-    return [bool(v < seuil) for v in lis]
+    d = np.r_[0, np.abs(np.diff(im.mean(3), axis=0)).mean((1, 2))]
+    sat, lum = (im.max(3) - im.min(3)).mean((1, 2)), im.mean((1, 2, 3))
+    boutique = (sat < 30) & (lum > 25) & (lum < 66)
+    return [bool(v < seuil or v > 40 or q) for v, q in zip(d, boutique)]      # > 40 : simple ouverture ou fermeture de menu
 
 
 def eclaircir(video, cadre):
