@@ -1,0 +1,135 @@
+{
+ "id": "c1231192354",
+ "vod": null,
+ "type": "fichier",
+ "titre": "clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/m2zoo/clip/FantasticExquisiteEyeballSSSsss-4liX4pcR801ryGrl",
+ "date": 1798656200,
+ "duree": 30.016,
+ "chapitres": null,
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3094,
+  "h": 0.3093
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798745183.945586,
+ "moments": [
+  {
+   "id": "e40c986f",
+   "rang": 1,
+   "debut": 0.34,
+   "fin": 30.02,
+   "pic": 15,
+   "note_finale": 1.8,
+   "titre": "Genapé ou Phénix ?",
+   "legende": "Rien à faire",
+   "hashtags": [
+    "#m2zoo",
+    "#twitch",
+    "#pourtoi",
+    "#tiktoklive",
+    "#streaming"
+   ],
+   "jeu_nom": "",
+   "texte": "Je dis pas que je vais relancer une Genapé A quel moment C'est pas grave ça arrive à tout le monde Maman dit j'ai pas de l'inchas Phénix je suis wow tout le monde est prêt? Restez sereins. A tad je crois je faire une minute de silence. Je suis outré du phénix. Je suis moins bon que lui et pourtant il y a une...",
+   "visage": {
+    "x": 0.5349,
+    "y": 0.5435,
+    "l": 0.2208,
+    "h": 0.3926,
+    "vus": 8
+   },
+   "dialogue": {
+    "voix": 3,
+    "tours": 9,
+    "discussion": true,
+    "seg": [
+     [
+      0.37,
+      1.94,
+      2
+     ],
+     [
+      4.34,
+      4.86,
+      0
+     ],
+     [
+      8.2,
+      8.79,
+      0
+     ],
+     [
+      11.2,
+      12.54,
+      0
+     ],
+     [
+      13.6,
+      14.26,
+      1
+     ],
+     [
+      14.56,
+      15.59,
+      0
+     ],
+     [
+      14.61,
+      16.42,
+      2
+     ],
+     [
+      17.77,
+      19.57,
+      0
+     ],
+     [
+      19.09,
+      19.61,
+      2
+     ],
+     [
+      21.11,
+      21.52,
+      3
+     ],
+     [
+      23.44,
+      24.99,
+      2
+     ],
+     [
+      24.69,
+      25.99,
+      3
+     ],
+     [
+      27.62,
+      27.94,
+      2
+     ],
+     [
+      27.94,
+      28.84,
+      3
+     ],
+     [
+      29.5,
+      30.04,
+      3
+     ]
+    ]
+   },
+   "sans_visage": [],
+   "video": "1-genape-ou-phenix.mp4",
+   "duree": 28.79,
+   "rendu_le": 1798745183.918547
+  }
+ ],
+ "reserve": [],
+ "titres_claude": null
+}
