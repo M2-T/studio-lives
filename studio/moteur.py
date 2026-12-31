@@ -1204,7 +1204,7 @@ def eclaircir(video, cadre):
 
 
 def bandeau(ims):
-    """Bandeau fixe (pseudo, réseaux) en bas à gauche de la cam : (bord droit, bord haut) en fractions, ou None."""
+    """Bandeau fixe (pseudo, réseaux) en bas à gauche de la cam : (bord droit, bord haut, bord gauche) en fractions, ou None."""
     ims = [i for i in ims if i is not None]
     if len(ims) < 3:
         return None
@@ -1216,7 +1216,7 @@ def bandeau(ims):
     if fixe.sum() < h * l * .003:
         return None
     ys, xs = np.where(fixe)
-    return float(np.percentile(xs, 99.5) / l + .015), float(np.percentile(ys, .5) / h - .015)
+    return float(np.percentile(xs, 99.5) / l + .015), float(np.percentile(ys, .5) / h - .015), max(0.0, float(np.percentile(xs, .5) / l - .015))
 
 
 def plans(mots, segs, D, fige, pas=4, mini=2.0, maxi=4.5):
@@ -1347,10 +1347,19 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
     zt = "+".join(f"{.10 if i % 2 else 0}*between(t\\,{x:.3f}\\,{y:.3f})" for i, (x, y) in enumerate(bornes) if y - x > .2) or "0"
     zexpr = f"(1+0.05*t/{D:.3f}+{zt})"
     zcam = ""
+    band = None
     if pl:
+        ce = c["cam_entiere"]
+        band = bandeau([image(coupe, D * q, f"{ce[2]}:{ce[3]}:{ce[0]}:{ce[1]}", 480) for q in (.05, .25, .45, .65, .85)])
+        if band:                                             # bandeau du pseudo : toujours entier dans la petite cam, les zooms partent de son coin
+            lb = int(min(ce[2], ce[3] * W / camh)) // 2 * 2
+            hb = int(lb * camh / W) // 2 * 2
+            vb = (mo.get("visage") or {"x": .5})["x"]
+            xb = max(0, min(vb * ce[2] - lb / 2, band[2] * ce[2] - 4, ce[2] - lb))
+            c["cam"] = [ce[0] + int(xb) // 2 * 2, ce[1] + ce[3] - hb, lb, hb]
         zexpr = "(" + "+".join(f"{zj:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, _, zj in pl) + ")"
-        zc = "(" + "+".join(f"{z:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, z, _ in pl) + ")"
-        zcam = f"scale=w='trunc({W}*{zc}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{camh}:(iw-{W})/2:(ih-{camh})*0.4,"
+        zc = "(" + "+".join(f"{z:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, z, _ in ([(a, b, v, min(z, 1.12), y) for a, b, v, z, y in pl] if band else pl)) + ")"
+        zcam = f"scale=w='trunc({W}*{zc}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{camh}:{'0' if band else f'(iw-{W})/2'}:(ih-{camh})*{1 if band else 0.4},"
     clair = eclaircir(coupe, c["cam"])
     cr, ce, jr = c["cam"], c["cam_entiere"], c["jeu"]
     # le jeu peut passer sous le cadre de la cam : on floute cette zone pour ne pas voir la cam deux fois
@@ -1388,7 +1397,6 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             lg = min(int(hg * W / gh_), ce[2]) // 2 * 2
             vis0 = mo.get("visage") or {"x": .5, "y": .5}
             posx, posy = [], []
-            band = bandeau([image(coupe, D * q, f"{ce[2]}:{ce[3]}:{ce[0]}:{ce[1]}", 480) for q in (.05, .25, .45, .65, .85)])
             for a, b in ([[0, ferme]] if ferme else []) + [[max(a, ferme), b] for a, b, v, *_ in pl if v and b > ferme + .2]:
                 vs = []
                 for q in (.1, .5, .9):
