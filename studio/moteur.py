@@ -1389,6 +1389,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             vis0 = mo.get("visage") or {"x": .5, "y": .5}
             posx, posy = [], []
             band = bandeau([image(coupe, D * q, f"{ce[2]}:{ce[3]}:{ce[0]}:{ce[1]}", 480) for q in (.05, .25, .45, .65, .85)])
+            print("bandeau :", band, "cam", ce, "face", lg, hg)
             for a, b in ([[0, ferme]] if ferme else []) + [[max(a, ferme), b] for a, b, v, *_ in pl if v and b > ferme + .2]:
                 vs = []
                 for q in (.1, .5, .9):

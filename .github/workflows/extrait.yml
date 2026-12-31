@@ -21,7 +21,8 @@ jobs:
     steps:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q yt-dlp
-          u=$(yt-dlp -f best -g "https://www.twitch.tv/videos/$VOD")
+          case "$VOD" in *[!0-9]*) L="https://clips.twitch.tv/$VOD";; *) L="https://www.twitch.tv/videos/$VOD";; esac
+          u=$(yt-dlp -f best -g "$L")
           ffmpeg -v error -y -ss "${P%%:*}" -t "${P##*:}" -i "$u" -c copy "$VOD-${P%%:*}.mp4"
           gh release view essais -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create essais -R "$GITHUB_REPOSITORY" --prerelease -t "Essais du studio" -n "Extraits de réglage, effacés ensuite."
           gh release upload essais "$VOD-${P%%:*}.mp4" -R "$GITHUB_REPOSITORY" --clobber
