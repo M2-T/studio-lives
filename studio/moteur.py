@@ -1203,6 +1203,22 @@ def eclaircir(video, cadre):
     return f"eq=gamma={min(1.55, (66 / max(lum, 20)) ** .55):.2f}:saturation=1.12,"
 
 
+def bandeau(ims):
+    """Bandeau fixe (pseudo, réseaux) en bas à gauche de la cam : (bord droit, bord haut) en fractions, ou None."""
+    ims = [i for i in ims if i is not None]
+    if len(ims) < 3:
+        return None
+    pile = np.stack([np.asarray(i)[..., :3].min(axis=2) for i in ims])
+    h, l = pile.shape[1:]
+    fixe = (pile.min(axis=0) > 205) & (pile.max(axis=0) - pile.min(axis=0) < 45)
+    fixe[:int(h * .75)] = False
+    fixe[:, int(l * .5):] = False
+    if fixe.sum() < h * l * .003:
+        return None
+    ys, xs = np.where(fixe)
+    return float(np.percentile(xs, 99.5) / l + .015), float(np.percentile(ys, .5) / h - .015)
+
+
 def plans(mots, segs, D, fige, pas=4, mini=2.0, maxi=4.5):
     """Changements de plan calés sur les phrases (jamais plus d'un toutes les 2 s) : [début, fin, visage en grand ?, zoom cam, zoom jeu].
     Visage en grand quand le jeu ne montre rien (écran d'achat) et que quelqu'un parle."""
@@ -1372,6 +1388,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
             lg = min(int(hg * W / gh_), ce[2]) // 2 * 2
             vis0 = mo.get("visage") or {"x": .5, "y": .5}
             posx, posy = [], []
+            band = bandeau([image(coupe, D * q, f"{ce[2]}:{ce[3]}:{ce[0]}:{ce[1]}", 480) for q in (.05, .25, .45, .65, .85)])
             for a, b in ([[0, ferme]] if ferme else []) + [[max(a, ferme), b] for a, b, v, *_ in pl if v and b > ferme + .2]:
                 vs = []
                 for q in (.1, .5, .9):
@@ -1381,6 +1398,10 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
                 vx, vy = np.median(np.array(vs), axis=0) if vs else (vis0["x"], vis0["y"])
                 x_ = int(min(max(ce[0] + vx * ce[2] - lg / 2, ce[0]), ce[0] + ce[2] - lg))
                 y_ = int(min(max(ce[1] + vy * ce[3] - hg * .43, ce[1]), ce[1] + ce[3] - hg))
+                if band and y_ + hg > ce[1] + band[1] * ce[3]:   # bandeau du pseudo : le cadre passe à côté plutôt que de le couper
+                    xb = int(ce[0] + band[0] * ce[2]) + 4
+                    if xb + lg <= ce[0] + ce[2] and ce[0] + vx * ce[2] - xb > lg * .27:
+                        x_ = max(x_, xb)
                 fin_ = b if b < D else b + 9
                 posx.append(f"{x_}*gte(t\\,{a:.3f})*lt(t\\,{fin_:.3f})"); posy.append(f"{y_}*gte(t\\,{a:.3f})*lt(t\\,{fin_:.3f})")
             qg = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in gros)
