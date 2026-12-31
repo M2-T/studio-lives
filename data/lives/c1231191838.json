@@ -1,0 +1,106 @@
+{
+ "id": "c1231191838",
+ "vod": null,
+ "type": "fichier",
+ "titre": "clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/m2zoo/clip/ModernNimbleOctopusWOOP-0Q45l9V5w-IbNQdE",
+ "date": 1798655127,
+ "duree": 30.016,
+ "chapitres": null,
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3094,
+  "h": 0.3093
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798744904.4441516,
+ "moments": [
+  {
+   "id": "f27aadad",
+   "rang": 1,
+   "debut": 0.34,
+   "fin": 30.02,
+   "pic": 15,
+   "note_finale": 0.3,
+   "titre": "Jouer à un jeu inconnu",
+   "legende": "🔥",
+   "hashtags": [
+    "#m2zoo",
+    "#twitch",
+    "#pourtoi",
+    "#live-twitch",
+    "#streaming",
+    "#jeux-virtuels"
+   ],
+   "jeu_nom": "",
+   "texte": "Recharge Je suis sur P5, oh mais tu vas remonter vite Je reprends ça J'entends pas le son du jeu attendez là What the fuck What the fuck Zank Ohlala Il a du monde Non? Mais non mais comme par hasard mais c'est une blague Mais ce jeu sa propre Tu était inutile Euh Raiselo j'ai mis ça",
+   "visage": {
+    "x": 0.5771,
+    "y": 0.5556,
+    "l": 0.2198,
+    "h": 0.3907,
+    "vus": 8
+   },
+   "dialogue": {
+    "voix": 1,
+    "tours": 0,
+    "discussion": false,
+    "seg": [
+     [
+      0.73,
+      1.15,
+      0
+     ],
+     [
+      3.41,
+      5.15,
+      0
+     ],
+     [
+      7.09,
+      7.46,
+      0
+     ],
+     [
+      8.79,
+      12.62,
+      0
+     ],
+     [
+      13.94,
+      14.43,
+      0
+     ],
+     [
+      18.21,
+      18.56,
+      0
+     ],
+     [
+      20.45,
+      24.94,
+      0
+     ],
+     [
+      25.72,
+      27.93,
+      0
+     ],
+     [
+      29.08,
+      30.02,
+      0
+     ]
+    ]
+   },
+   "sans_visage": [],
+   "video": "1-jouer-a-un-jeu-inconnu.mp4",
+   "duree": 30.46,
+   "rendu_le": 1798744904.4436002
+  }
+ ],
+ "reserve": [],
+ "titres_claude": null
+}
