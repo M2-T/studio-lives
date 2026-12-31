@@ -1,0 +1,26 @@
+{
+ "live": {
+  "titres_claude": true
+ },
+ "moments": [
+  {
+   "id": "f27aadad",
+   "titre": "Mais c'est une blague ce jeu 😭",
+   "legende": "comme par hasard frère",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitchfr",
+    "#pourtoi"
+   ],
+   "debut": 13.5,
+   "fin": 26.05,
+   "pic": 20,
+   "silences": false,
+   "accroche": false,
+   "ambiance": "hype"
+  }
+ ],
+ "ajouts": []
+}

@@ -64,6 +64,23 @@ jobs:
                   and (e.get("timestamp") or time.time()) > time.time() - 4 * 86400]
           print("nouveaux :", [e.get("title") for e in neuf])
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={1 if neuf else 0}\n")
+          # un live a eu lieu mais Twitch n'en montre pas la rediff (dépubliée) : le site le dit à M2
+          try:
+              import urllib.request, datetime
+              q = '{user(login:"m2zoo"){stream{id} lastBroadcast{id startedAt} videos(first:1,sort:TIME,type:ARCHIVE){edges{node{createdAt lengthSeconds}}}}}'
+              rq = urllib.request.Request("https://gql.twitch.tv/gql", data=json.dumps({"query": q}).encode(), headers={"Client-Id": "kimne78kx3ncx6brgo4mv6wki5h1ko"})
+              u = json.loads(urllib.request.urlopen(rq, timeout=30).read())["data"]["user"]
+              h = lambda t: datetime.datetime.fromisoformat(t[:19] + "+00:00").timestamp()
+              v = (u["videos"]["edges"] or [{}])[0].get("node")
+              deb = h(u["lastBroadcast"]["startedAt"])
+              manque = not u["stream"] and time.time() - deb < 7 * 86400 and (not v or deb > h(v["createdAt"]) + v["lengthSeconds"] + 600)
+              avis = {"rediff_absente": deb if manque else None}
+              vieux = json.load(open("data/avis.json")) if os.path.exists("data/avis.json") else {"rediff_absente": None}
+              print("avis", avis)
+              if avis != vieux:
+                  json.dump(avis, open("data/avis.json", "w"))
+                  open(os.environ["GITHUB_OUTPUT"], "a").write("avis=1\n")
+          except Exception as x: print("avis :", x)
           EOF
 
       - name: Outils (ffmpeg, Python)
@@ -149,8 +166,9 @@ jobs:
           python studio/apercus.py "$lid" out || true
 
       - name: Enregistrer les données
-        if: always() && steps.tri.outputs.go == '1'
+        if: always() && (steps.tri.outputs.go == '1' || steps.tri.outputs.avis == '1')
         run: |
+          mkdir -p docs/v
           git config user.name "Studio Lives"
           git config user.email "studio-lives@users.noreply.github.com"
           git add data docs/v

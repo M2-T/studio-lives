@@ -885,6 +885,9 @@ def cadres(mo, vw, vh, r):
         gw = vw; gh = gw * jeuh / W
     centre = mo.get("jeu_x", .5) * vw
     gx = min(max(centre - gw / 2, 0), vw - gw)
+    bord = cx + cl                                          # la cam mord un peu sur le jeu : on décale le jeu plutôt que montrer une bande floue
+    if mo.get("jeu_x") is None and cx < vw * .1 and gx < bord <= gx + gw * .15 and bord + gw <= vw:
+        gx = bord + 4
     gy = jy + (jh - gh) * mo.get("jeu_yc", .5)
     jeur = [int(gx) // 2 * 2, int(gy) // 2 * 2, int(gw) // 2 * 2, int(gh) // 2 * 2]
     camsrc = [int(cx) // 2 * 2, int(cy) // 2 * 2, int(cl) // 2 * 2, int(chh) // 2 * 2]
@@ -1187,6 +1190,18 @@ def immobile(video, cadre, pas=4, seuil=2.0):
     return [bool(v < seuil) for v in lis]
 
 
+def eclaircir(video, cadre):
+    """Cam sombre (lampe éteinte) : filtre qui la remonte doucement ; vide si elle est déjà claire."""
+    x, y, w, h = cadre
+    r = lancer([ffmpeg(), "-v", "error", "-i", video, "-an", "-vf", f"fps=1/3,crop={w}:{h}:{x}:{y},scale=64:36,format=gray", "-f", "rawvideo", "-"])
+    im = np.frombuffer(r.stdout, np.uint8)
+    lum = float(im.mean()) if len(im) else 90.0
+    print(f"cam : luminosité {lum:.0f}/255", flush=True)
+    if lum >= 48:
+        return ""
+    return f"eq=gamma={min(1.55, (66 / max(lum, 20)) ** .55):.2f}:saturation=1.12,"
+
+
 def plans(mots, segs, D, fige, pas=4, mini=2.0, maxi=4.5):
     """Changements de plan calés sur les phrases (jamais plus d'un toutes les 2 s) : [début, fin, visage en grand ?, zoom cam, zoom jeu].
     Visage en grand quand le jeu ne montre rien (écran d'achat) et que quelqu'un parle."""
@@ -1319,6 +1334,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         zexpr = "(" + "+".join(f"{zj:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, _, zj in pl) + ")"
         zc = "(" + "+".join(f"{z:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b + (9 if b >= D else 0):.3f})" for a, b, _, z, _ in pl) + ")"
         zcam = f"scale=w='trunc({W}*{zc}/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{camh}:(iw-{W})/2:(ih-{camh})*0.4,"
+    clair = eclaircir(coupe, c["cam"])
     cr, ce, jr = c["cam"], c["cam_entiere"], c["jeu"]
     # le jeu peut passer sous le cadre de la cam : on floute cette zone pour ne pas voir la cam deux fois
     ix0, iy0 = max(jr[0], ce[0]), max(jr[1], ce[1])
@@ -1330,7 +1346,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         crr = max(0, min(15, min(mw, mh) // 4 - 1))
         masque = f"split=2[jx][jy];[jy]crop={mw}:{mh}:{mx}:{my},boxblur=luma_radius={lr}:luma_power=3:chroma_radius={crr}:chroma_power=3,eq=brightness=-0.1[jb];[jx][jb]overlay={mx}:{my},"
     fc = [f"[0:v]split=3[s1][s2][s3]",
-          f"[s1]crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},scale={W}:{camh}:flags=lanczos,{zcam}unsharp=5:5:0.6,setsar=1[cam]",
+          f"[s1]crop={cr[2]}:{cr[3]}:{cr[0]}:{cr[1]},{clair}scale={W}:{camh}:flags=lanczos,{zcam}unsharp=5:5:0.6,setsar=1[cam]",
           f"[s2]crop={jr[2]}:{jr[3]}:{jr[0]}:{jr[1]},{masque}scale={W}:{jeuh}:flags=lanczos,"
           f"scale=w='{W}*{zexpr}':h=-2:eval=frame:flags=bicubic,crop={W}:{jeuh},setsar=1[jeu]",
           f"[cam][jeu]vstack=inputs=2,fps={fps}[base]"]
@@ -1353,7 +1369,7 @@ def rendre(live, mo, mots, sortie, avance=lambda x: None, attendre=lambda: None)
         else:
             qg = "+".join(f"gte(t,{a:.3f})*lt(t,{b:.3f})" for a, b in gros)
             zg = "1+" + (f"0.22*max(0\\,1-t/0.45)+" if ouv else "") + "+".join(f"{(i % 3) * .07:.2f}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})" for i, (a, b, *_ ) in enumerate(pl))
-            fc.append(f"[s3]crop={g[2]}:{g[3]}:{g[0]}:{g[1]},scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
+            fc.append(f"[s3]crop={g[2]}:{g[3]}:{g[0]}:{g[1]},{clair}scale={W}:{gh_}:flags=lanczos,scale=w='trunc({W}*({zg})/2)*2':h=-2:eval=frame:flags=bicubic,"
                       f"crop={W}:{gh_}:(iw-{W})/2:(ih-{gh_})*0.4,unsharp=5:5:0.8,setsar=1,fps={fps}[gros]")
             fc.append(f"[base][gros]overlay=0:0:enable='{qg}'[v1]")
             if ouv:                                          # petit flash de l'appareil photo quand le plan s'ouvre, jamais sur la première image
