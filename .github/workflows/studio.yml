@@ -74,8 +74,9 @@ jobs:
               v = (u["videos"]["edges"] or [{}])[0].get("node")
               deb = h(u["lastBroadcast"]["startedAt"])
               manque = not u["stream"] and time.time() - deb < 7 * 86400 and (not v or deb > h(v["createdAt"]) + v["lengthSeconds"] + 600)
-              avis = {"rediff_absente": deb if manque else None}
               vieux = json.load(open("data/avis.json")) if os.path.exists("data/avis.json") else {"rediff_absente": None}
+              non = vieux.get("laisser", [])     # lives dont M2 ne veut pas publier la rediff : on ne lui redemande pas
+              avis = {"rediff_absente": deb if manque and not any(abs(deb - x) < 43200 for x in non) else None, "laisser": non}
               print("avis", avis)
               if avis != vieux:
                   json.dump(avis, open("data/avis.json", "w"))
