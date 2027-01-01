@@ -1,0 +1,52 @@
+{
+ "id": "c1230205805",
+ "vod": null,
+ "type": "fichier",
+ "titre": "clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/m2zoo/clip/InspiringPrettiestOryxMikeHogu-QstXwRfchzIu5SD2",
+ "date": 1798660685,
+ "duree": 30.016,
+ "chapitres": null,
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3094,
+  "h": 0.3093
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798829080.9434853,
+ "moments": [
+  {
+   "id": "c205805",
+   "rang": 1,
+   "debut": 13,
+   "fin": 30,
+   "pic": 22,
+   "titre": "Ce poisson est trop chiant à couper 😭",
+   "legende": "il est fou quoi frère",
+   "hashtags": [
+    "#m2zoo",
+    "#jeuvideo",
+    "#gamingfr",
+    "#twitchfr",
+    "#pourtoi"
+   ],
+   "jeu_nom": "",
+   "corrections": {},
+   "silences": false,
+   "visage": {
+    "x": 0.5063,
+    "y": 0.5463,
+    "l": 0.2229,
+    "h": 0.3963,
+    "vus": 8
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": []
+  }
+ ],
+ "reserve": [],
+ "titres_claude": true
+}

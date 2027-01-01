@@ -1,0 +1,55 @@
+{
+ "id": "c1230195154",
+ "vod": null,
+ "type": "fichier",
+ "titre": "clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/m2zoo/clip/IcyResoluteDonkeyPMSTwin-UJfpVplFvwTEUE9d",
+ "date": 1798656714,
+ "duree": 30.016,
+ "chapitres": null,
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3094,
+  "h": 0.3093
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798829115.0314639,
+ "moments": [
+  {
+   "id": "c195154",
+   "rang": 1,
+   "debut": 6.4,
+   "fin": 29.9,
+   "pic": 18,
+   "titre": "Left left link link… et on perd 13-5 😭",
+   "legende": "mais les gars c'est pas possible",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitchfr",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "corrections": {
+    "14.08": " ",
+    "14.24": " ",
+    "28.18": "Sélem"
+   },
+   "visage": {
+    "x": 0.525,
+    "y": 0.5426,
+    "l": 0.2271,
+    "h": 0.4037,
+    "vus": 7
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": []
+  }
+ ],
+ "reserve": [],
+ "titres_claude": true
+}

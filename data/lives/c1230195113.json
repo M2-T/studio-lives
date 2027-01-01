@@ -1,0 +1,61 @@
+{
+ "id": "c1230195113",
+ "vod": null,
+ "type": "fichier",
+ "titre": "clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/m2zoo/clip/FaithfulSincerePandaPMSTwin-lEznlcYTxVzNtfB1",
+ "date": 1798656673,
+ "duree": 30.016,
+ "chapitres": null,
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3094,
+  "h": 0.3093
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798828908.4342809,
+ "moments": [
+  {
+   "id": "c195113",
+   "rang": 1,
+   "debut": 6.9,
+   "fin": 29.6,
+   "pic": 18,
+   "titre": "On est serveur Paris, parlez français 😭",
+   "legende": "dis-moi, je t'écoute",
+   "hashtags": [
+    "#m2zoo",
+    "#valorant",
+    "#valorantfr",
+    "#twitchfr",
+    "#pourtoi"
+   ],
+   "jeu_nom": "VALORANT",
+   "corrections": {
+    "8.56": "sélem",
+    "10.40": " ",
+    "10.64": " ",
+    "13.36": "ferme-la",
+    "13.60": " ",
+    "14.16": "Paris",
+    "14.40": "parlons",
+    "20.80": "Avec"
+   },
+   "silences": false,
+   "visage": {
+    "x": 0.5063,
+    "y": 0.5759,
+    "l": 0.2396,
+    "h": 0.4259,
+    "vus": 8
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": []
+  }
+ ],
+ "reserve": [],
+ "titres_claude": true
+}

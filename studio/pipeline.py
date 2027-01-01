@@ -66,11 +66,20 @@ def publier(lid):
     t = S.dossier(lid) / "transcription.json"
     if t.exists():
         shutil.copy(t, DATA / f"{lid}-mots.json")
-    idx = M.lire_json(RACINE / "data" / "index.json", {"lives": []}) or {"lives": []}
-    idx["lives"] = [x for x in idx["lives"] if x["id"] != lid] + [{"id": lid, "vod": res["vod"], "titre": res["titre"], "date": res["date"]}]
-    idx["lives"].sort(key=lambda x: -(x.get("date") or 0))
-    idx["maj"] = time.time()
-    M.ecrire_json(RACINE / "data" / "index.json", idx)
+    indexer()
+
+
+def indexer():
+    """Refait la liste des lives à partir des fichiers : deux montages en même temps ne peuvent plus s'effacer l'un l'autre."""
+    L = []
+    for f in DATA.glob("*.json"):
+        if f.name.endswith("-mots.json"):
+            continue
+        d = M.lire_json(f, {}) or {}
+        if d.get("id"):
+            L.append({"id": d["id"], "vod": d.get("vod"), "titre": d.get("titre"), "date": d.get("date")})
+    L.sort(key=lambda x: -(x["date"] or 0))
+    M.ecrire_json(RACINE / "data" / "index.json", {"lives": L, "maj": time.time()})
 
 
 def nouveau(source, titre=None, date=None, auto=False):
@@ -83,6 +92,12 @@ def nouveau(source, titre=None, date=None, auto=False):
     S.dossier(lid).mkdir(parents=True)
     base = {"id": lid, "cree": time.time(), "cam": M.reglages()["cam"], "moments": [], "reserve": [], "auto": False,
             "etat": {"etape": "attente"}, "date_live": date}
+    if vid and not date:                                     # la vraie date du live, pas celle de l'ajout
+        try:
+            d = M.infos_vod(vid).get("date")
+            base["date_live"] = d if isinstance(d, (int, float)) else None
+        except Exception:  # noqa
+            pass
     if vid:
         lv = {**base, "type": "twitch", "vod": vid, "nom": titre or f"Live {vid}", "titre": titre, "url": f"https://www.twitch.tv/videos/{vid}"}
     elif (RACINE / source).is_file():                        # clip déposé sur le site (dossier depot/)
@@ -251,5 +266,7 @@ if __name__ == "__main__":
         lid = nouveau(a[1])
         if lid:
             traiter(lid)
+    elif a[0] == "index":
+        indexer()
     elif a[0] == "refaire":
         refaire(a[1], a[2] if len(a) > 2 else "tout")

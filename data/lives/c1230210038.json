@@ -1,0 +1,51 @@
+{
+ "id": "c1230210038",
+ "vod": null,
+ "type": "fichier",
+ "titre": "clique ou jte nike !discord !maxesport !airup",
+ "url": "https://www.twitch.tv/m2zoo/clip/PlayfulLittleVelociraptorShadyLulu-VRfOmEg83TK112e2",
+ "date": 1798660838,
+ "duree": 30.016,
+ "chapitres": null,
+ "cam": {
+  "x": 0.0,
+  "y": 0.0,
+  "l": 0.3094,
+  "h": 0.3093
+ },
+ "w": 1920,
+ "h": 1080,
+ "maj": 1798829258.153298,
+ "moments": [
+  {
+   "id": "c210038",
+   "rang": 1,
+   "debut": 1.1,
+   "fin": 28.3,
+   "pic": 15,
+   "titre": "Laissez-moi jouer au poisson frère 🐟",
+   "legende": "fin de live, on s'attrape au prochain",
+   "hashtags": [
+    "#m2zoo",
+    "#jeuvideo",
+    "#gamingfr",
+    "#twitchfr",
+    "#pourtoi"
+   ],
+   "jeu_nom": "",
+   "corrections": {},
+   "visage": {
+    "x": 0.5099,
+    "y": 0.5491,
+    "l": 0.201,
+    "h": 0.3574,
+    "vus": 8
+   },
+   "accroche": false,
+   "ambiance": "drole",
+   "sans_visage": []
+  }
+ ],
+ "reserve": [],
+ "titres_claude": true
+}
