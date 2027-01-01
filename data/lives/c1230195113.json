@@ -15,7 +15,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798828908.4342809,
+ "maj": 1798829617.6910355,
  "moments": [
   {
    "id": "c195113",
@@ -53,7 +53,10 @@
    },
    "accroche": false,
    "ambiance": "drole",
-   "sans_visage": []
+   "sans_visage": [],
+   "video": "1-on-est-serveur-paris-parlez-francais.mp4",
+   "duree": 25.0,
+   "rendu_le": 1798829617.690355
   }
  ],
  "reserve": [],
