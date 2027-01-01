@@ -15,7 +15,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798829115.0314639,
+ "maj": 1798829616.5835385,
  "moments": [
   {
    "id": "c195154",
@@ -47,7 +47,10 @@
    },
    "accroche": false,
    "ambiance": "drole",
-   "sans_visage": []
+   "sans_visage": [],
+   "video": "1-left-left-link-link-et-on-perd-13-5.mp4",
+   "duree": 20.73,
+   "rendu_le": 1798829616.5826883
   }
  ],
  "reserve": [],
