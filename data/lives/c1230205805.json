@@ -15,7 +15,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798829080.9434853,
+ "maj": 1798829572.7126591,
  "moments": [
   {
    "id": "c205805",
@@ -44,7 +44,10 @@
    },
    "accroche": false,
    "ambiance": "drole",
-   "sans_visage": []
+   "sans_visage": [],
+   "video": "1-ce-poisson-est-trop-chiant-a-couper.mp4",
+   "duree": 19.3,
+   "rendu_le": 1798829572.7121758
   }
  ],
  "reserve": [],
