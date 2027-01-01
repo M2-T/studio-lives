@@ -15,7 +15,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798828879.5566678,
+ "maj": 1798829620.0289721,
  "moments": [
   {
    "id": "c205730",
@@ -48,7 +48,10 @@
    },
    "accroche": false,
    "ambiance": "drole",
-   "sans_visage": []
+   "sans_visage": [],
+   "video": "1-je-suis-trop-fort-au-jeu-du-poisson.mp4",
+   "duree": 22.45,
+   "rendu_le": 1798829620.0285594
   }
  ],
  "reserve": [],
