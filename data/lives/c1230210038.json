@@ -15,7 +15,7 @@
  },
  "w": 1920,
  "h": 1080,
- "maj": 1798829258.153298,
+ "maj": 1798829572.001271,
  "moments": [
   {
    "id": "c210038",
@@ -43,7 +43,10 @@
    },
    "accroche": false,
    "ambiance": "drole",
-   "sans_visage": []
+   "sans_visage": [],
+   "video": "1-laissez-moi-jouer-au-poisson-frere.mp4",
+   "duree": 20.36,
+   "rendu_le": 1798829572.0006397
   }
  ],
  "reserve": [],
